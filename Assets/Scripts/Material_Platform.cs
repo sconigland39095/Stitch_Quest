@@ -1,0 +1,42 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Material_Platform : MonoBehaviour
+{
+    private BoxCollider2D coll;
+    private Renderer render;
+    public bool playerInArea;
+    // Start is called before the first frame update
+    void Start()
+    {
+        coll = GetComponent<BoxCollider2D>();
+        render = GetComponent<Renderer>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(playerInArea){
+            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+            if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0){
+                player.decrementMaterial();
+                coll.enabled = true;
+                render.material.color = new Color(0, 0, 0);
+            }
+        }
+    }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            playerInArea = true;
+        }
+    }
+    void OnTriggerExit2D(Collider2D other){
+        if (other.CompareTag("Player"))
+        {
+            playerInArea = false;
+        }
+    }
+}
