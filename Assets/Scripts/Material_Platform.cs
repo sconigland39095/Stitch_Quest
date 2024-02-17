@@ -7,11 +7,17 @@ public class Material_Platform : MonoBehaviour
     private BoxCollider2D coll;
     private Renderer render;
     public bool playerInArea;
+
+    private bool isSolid;
+
+    [SerializeField] private GameObject indicator;
     // Start is called before the first frame update
     void Start()
     {
         coll = GetComponent<BoxCollider2D>();
         render = GetComponent<Renderer>();
+        indicator.SetActive(false);
+        isSolid = false;
     }
 
     // Update is called once per frame
@@ -19,24 +25,28 @@ public class Material_Platform : MonoBehaviour
     {
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
-            if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0){
+            if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false){
                 player.decrementMaterial();
                 coll.enabled = true;
                 render.material.color = new Color(0, 0, 0);
+                isSolid = true;
+                indicator.SetActive(false);
             }
         }
     }
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && isSolid == false)
         {
             playerInArea = true;
+            indicator.SetActive(true);
         }
     }
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
             playerInArea = false;
+            indicator.SetActive(false);
         }
     }
 }
