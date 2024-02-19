@@ -79,4 +79,8 @@ public class Player_Movement : MonoBehaviour
     public int checkMaterial(){
         return material_count;
     }
+
+    public void die(){ // Where player death is handled, will have animation and respawn later
+        Debug.Log("Death occurs");
+    }
 }
