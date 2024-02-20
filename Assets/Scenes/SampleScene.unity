@@ -9036,7 +9036,7 @@ GameObject:
   - component: {fileID: 1409020107}
   - component: {fileID: 1409020106}
   - component: {fileID: 1409020110}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Test Material Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}

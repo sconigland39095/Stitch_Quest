@@ -25,8 +25,8 @@ public class Player_Movement : MonoBehaviour
     private float dirX = 0f;
     
     // Defines move speed and jump force
-    [SerializeField] private float moveSpeed = 7f;
-    [SerializeField] private float jumpForce = 14f;
+    [SerializeField] private float moveSpeed;
+    [SerializeField] private float jumpForce;
 
     //public Direction direction = Direction.Still;
 
