@@ -22,6 +22,8 @@ public class Player_Movement : MonoBehaviour
 
     private Animator anim;
 
+    [SerializeField]public GameObject SpawnPoint;
+
     private float dirX = 0f;
     
     // Defines move speed and jump force
@@ -82,5 +84,12 @@ public class Player_Movement : MonoBehaviour
 
     public void die(){ // Where player death is handled, will have animation and respawn later
         Debug.Log("Death occurs");
+        rb.bodyType = RigidbodyType2D.Static;
+        Respawn();
+    }
+
+    private void Respawn(){
+        rb.transform.position = SpawnPoint.transform.position;
+        rb.bodyType = RigidbodyType2D.Dynamic;
     }
 }
