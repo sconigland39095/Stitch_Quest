@@ -18,6 +18,7 @@ public class Material_Platform : MonoBehaviour
         render = GetComponent<Renderer>();
         indicator.SetActive(false);
         isSolid = false;
+        coll.enabled = false;
     }
 
     // Update is called once per frame
@@ -25,8 +26,8 @@ public class Material_Platform : MonoBehaviour
     {
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
-            if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false){
-                player.decrementMaterial();
+            if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false && player.isGrounded()){
+                player.Place();
                 coll.enabled = true;
                 render.material.color = new Color(0, 0, 0);
                 isSolid = true;

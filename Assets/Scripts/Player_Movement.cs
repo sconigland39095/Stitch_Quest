@@ -1,17 +1,29 @@
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Player_Movement : MonoBehaviour
 {
-
+    public enum action // Currently uses idle for anything that isn't collect or attack, will change if need to detect moving or jumping
+    {
+        idle,
+        move,
+        jump,
+        collect,
+        attack
+    }
+    public action Act;
     /*public enum Direction
     {
         Left,
         Right,
         Still
     }*/
+
+    //public bool isCollecting;
     [SerializeField] private Text materialCount;
     private Rigidbody2D rb;
     private BoxCollider2D coll;
@@ -24,11 +36,20 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField]public GameObject SpawnPoint;
 
+    [SerializeField] public GameObject Attack_Right_Hitbox;
+
+    [SerializeField] public GameObject Attack_Left_Hitbox;
+
     private float dirX = 0f;
     
     // Defines move speed and jump force
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
+
+    public float jumpTime = 0;
+    public float collectTime = 0;
+
+    public float attackTime = 0;
 
     //public Direction direction = Direction.Still;
 
@@ -38,33 +59,82 @@ public class Player_Movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
+        Attack_Right_Hitbox.SetActive(false);
+        Attack_Left_Hitbox.SetActive(false);
     }
 
     // Update is called once per frame
     private void Update()
     {
-        // Checks for horizontal movement and applies it
-        float dirX = Input.GetAxisRaw("Horizontal");
-        rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+        //Debug.Log(jumpTime);
+        //Debug.Log(isCollecting);
+        Debug.Log(isGrounded());
+        if(jumpTime > 0){
+            jumpTime--;
+        }
+        if(collectTime > 0){
+            collectTime--;
+        }
+        if(attackTime > 0){
+            attackTime--;
+        }
 
-        if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
-        {
-            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+        if(collectTime == 0 && Act == action.collect){
+            anim.SetBool("Collecting", false);
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            Act = action.idle;
         }
-        // Checks for directions and sets appropriate animation bools
-        if(dirX > 0f){
-            anim.SetBool("Move_Right", true);
+        if(attackTime == 0 && Act == action.attack){
+            anim.SetBool("Attacking", false);
+            Act = action.idle;
+            Attack_Right_Hitbox.SetActive(false);
+            Attack_Left_Hitbox.SetActive(false);
         }
-        else if(dirX < 0f){
-            anim.SetBool("Move_Left", true);
-        }
-        else{
-            anim.SetBool("Move_Left", false);
-            anim.SetBool("Move_Right", false);
+        if(Act == action.idle){
+            // Checks for horizontal movement and applies it
+            float dirX = Input.GetAxisRaw("Horizontal");
+            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+
+            if(isGrounded() && jumpTime == 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
+                anim.SetBool("Jump", false);
+            }
+
+            if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
+            {
+                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                anim.SetBool("Jump", true);
+            // Act = action.jump;
+                jumpTime = 30;
+            }
+            else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
+                anim.SetBool("Attacking", true);
+                Act = action.attack;
+                attackTime = 1000;
+                if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
+                    Attack_Right_Hitbox.SetActive(true);
+                }
+                else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
+                    Attack_Left_Hitbox.SetActive(true);
+                }
+            }
+            // Checks for directions and sets appropriate animation bools
+            if(dirX > 0f){
+                anim.SetBool("Move_Right", true);
+                //Act = action.move;
+            }
+            else if(dirX < 0f){
+                anim.SetBool("Move_Left", true);
+                //Act = action.move;
+            }
+            else{
+                anim.SetBool("Move_Left", false);
+                anim.SetBool("Move_Right", false);
+                //Act = action.idle;
+            }
         }
     }
 
-    private bool isGrounded(){ // Check if jumpable ground is below the player
+    public bool isGrounded(){ // Check if jumpable ground is below the player
         return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
     }
 
@@ -91,5 +161,23 @@ public class Player_Movement : MonoBehaviour
     private void Respawn(){
         rb.transform.position = SpawnPoint.transform.position;
         rb.bodyType = RigidbodyType2D.Dynamic;
+    }
+
+    public void Collect(){
+        incrementMaterial();
+        rb.bodyType = RigidbodyType2D.Static;
+        collectTime = 1000;
+        anim.SetBool("Collecting", true);
+        //isCollecting = true;
+        Act = action.collect;
+    }
+
+    public void Place(){
+        decrementMaterial();
+        rb.bodyType = RigidbodyType2D.Static;
+        collectTime = 1000;
+        anim.SetBool("Collecting", true);
+        //isCollecting = true;
+        Act = action.collect;
     }
 }
