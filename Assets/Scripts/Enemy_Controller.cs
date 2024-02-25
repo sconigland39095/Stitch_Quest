@@ -1,15 +1,25 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class Enemy_Controller : MonoBehaviour
 {
 
     public bool playerInArea;
+    private Rigidbody2D rb;
+    private CapsuleCollider2D coll;
+
+    private Renderer render;
+
+    private Animator anim;
     // Start is called before the first frame update
     void Start()
     {
-        
+        anim = GetComponent<Animator>();
+        rb = GetComponent<Rigidbody2D>();
+        coll = GetComponent<CapsuleCollider2D>();
+        render = GetComponent<Renderer>();
     }
 
     // Update is called once per frame
@@ -18,6 +28,10 @@ public class Enemy_Controller : MonoBehaviour
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Place attack animation here, figure out what enemy should do with group
+            anim.SetBool("Attacking", true);
+        }
+        else{
+            anim.SetBool("Attacking", false);
         }
     }
     void OnTriggerEnter2D(Collider2D other)
@@ -25,6 +39,9 @@ public class Enemy_Controller : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInArea = true;
+        }
+        else if(other.CompareTag("Attack")){
+            die();
         }
     }
 
@@ -41,5 +58,10 @@ public class Enemy_Controller : MonoBehaviour
         {
             player.die();
         }
+    }
+    private void die(){ // Where player death is handled, will have animation and respawn later
+        Debug.Log("Enemy death occurs");
+        render.enabled = false;
+        coll.enabled = false;
     }
 }

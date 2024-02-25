@@ -46,6 +46,12 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
 
+    [SerializeField] private AudioSource stitchSoundEffect;
+    [SerializeField] private AudioSource attackSoundEffect;
+
+    [SerializeField] private int stitchLength;
+    [SerializeField] private int attackLength;
+
     public float jumpTime = 0;
     public float collectTime = 0;
 
@@ -68,7 +74,7 @@ public class Player_Movement : MonoBehaviour
     {
         //Debug.Log(jumpTime);
         //Debug.Log(isCollecting);
-        Debug.Log(isGrounded());
+        //Debug.Log(isGrounded());
         if(jumpTime > 0){
             jumpTime--;
         }
@@ -108,8 +114,9 @@ public class Player_Movement : MonoBehaviour
             }
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attacking", true);
+                attackSoundEffect.Play();
                 Act = action.attack;
-                attackTime = 1000;
+                attackTime = attackLength;
                 if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
                     Attack_Right_Hitbox.SetActive(true);
                 }
@@ -134,7 +141,8 @@ public class Player_Movement : MonoBehaviour
         }
     }
 
-    public bool isGrounded(){ // Check if jumpable ground is below the player
+    public bool isGrounded(){ // Check if jumpable ground is below the player.
+        //Debug.Log(Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround));
         return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
     }
 
@@ -166,7 +174,8 @@ public class Player_Movement : MonoBehaviour
     public void Collect(){
         incrementMaterial();
         rb.bodyType = RigidbodyType2D.Static;
-        collectTime = 1000;
+        collectTime = stitchLength;
+        stitchSoundEffect.Play();
         anim.SetBool("Collecting", true);
         //isCollecting = true;
         Act = action.collect;
@@ -175,9 +184,21 @@ public class Player_Movement : MonoBehaviour
     public void Place(){
         decrementMaterial();
         rb.bodyType = RigidbodyType2D.Static;
-        collectTime = 1000;
+        collectTime = stitchLength;
+        stitchSoundEffect.Play();
         anim.SetBool("Collecting", true);
         //isCollecting = true;
         Act = action.collect;
     }
+
+    public void Unravel(){
+        incrementMaterial();
+        rb.bodyType = RigidbodyType2D.Static;
+        collectTime = stitchLength;
+        stitchSoundEffect.Play();
+        anim.SetBool("Collecting", true);
+        //isCollecting = true;
+        Act = action.collect;
+    }
+
 }

@@ -19,6 +19,7 @@ public class Material_Platform : MonoBehaviour
         indicator.SetActive(false);
         isSolid = false;
         coll.enabled = false;
+        render.enabled = false;
     }
 
     // Update is called once per frame
@@ -29,15 +30,22 @@ public class Material_Platform : MonoBehaviour
             if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false && player.isGrounded()){
                 player.Place();
                 coll.enabled = true;
-                render.material.color = new Color(0, 0, 0);
+                render.enabled = true;
                 isSolid = true;
+                indicator.SetActive(false);
+            }
+            else if(Input.GetButtonDown("Fire1") && isSolid == true && player.isGrounded()){
+                player.Unravel();
+                coll.enabled = false;
+                render.enabled = false;
+                isSolid = false;
                 indicator.SetActive(false);
             }
         }
     }
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") && isSolid == false)
+        if (other.CompareTag("Player"))
         {
             playerInArea = true;
             indicator.SetActive(true);
