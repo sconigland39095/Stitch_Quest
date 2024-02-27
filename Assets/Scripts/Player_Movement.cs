@@ -148,12 +148,12 @@ public class Player_Movement : MonoBehaviour
 
     public void incrementMaterial(){
         material_count++;
-        materialCount.text = "Material: " + material_count;
+        materialCount.text = "" + material_count;
     }
     public void decrementMaterial(){
         if(material_count > 0){
             material_count--;
-            materialCount.text = "Material: " + material_count;
+            materialCount.text = "" + material_count;
         }
     }
     public int checkMaterial(){
