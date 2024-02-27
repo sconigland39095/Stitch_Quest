@@ -9,9 +9,11 @@ public class Material_Collector : MonoBehaviour
     private CircleCollider2D cb;
     public bool playerInArea;
     private bool canCollect;
-    private Renderer render;
+    private SpriteRenderer render;
 
     [SerializeField] private GameObject indicator;
+
+    [SerializeField] private Sprite usedSprite;
     
     
     // Start is called before the first frame update
@@ -19,7 +21,7 @@ public class Material_Collector : MonoBehaviour
     {
         cb = GetComponent<CircleCollider2D>();
         canCollect = true;
-        render = GetComponent<Renderer>();
+        render = GetComponent<SpriteRenderer>();
         indicator.SetActive(false);
     }
 
@@ -34,7 +36,7 @@ public class Material_Collector : MonoBehaviour
                 canCollect = false;
                 //Debug.Log("Collected Material");
                 indicator.SetActive(false);
-                render.material.color = new Color(0, 0, 0);
+                render.sprite = usedSprite;
             }
         }
     }
