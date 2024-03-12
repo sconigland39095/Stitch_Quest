@@ -521,8 +521,8 @@ MonoBehaviour:
   jumpForce: 7
   stitchSoundEffect: {fileID: 3244341131170575652}
   attackSoundEffect: {fileID: 5472780236284045712}
-  stitchLength: 800
-  attackLength: 800
+  stitchLength: 100
+  attackLength: 100
   jumpTime: 0
   collectTime: 0
   attackTime: 0
