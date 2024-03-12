@@ -171357,8 +171357,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 822437088918435590, guid: dbc8e4372a5cb7c44b9b3edd094b53cd, type: 3}
   m_PrefabInstance: {fileID: 3996206261493872496}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1439943713
 GameObject:
   m_ObjectHideFlags: 0
@@ -171579,7 +171577,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6520482a58b7749a0b2e83ab796c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
->>>>>>> Stashed changes
 --- !u!1001 &1466324590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -172538,8 +172535,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!1 &2124504919
 GameObject:
   m_ObjectHideFlags: 0
@@ -172559,7 +172554,7 @@ GameObject:
   - component: {fileID: 2124504928}
   - component: {fileID: 2124504929}
   m_Layer: 0
-  m_Name: Player
+  m_Name: Player Testing Grappling
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -172626,14 +172621,11 @@ Transform:
   m_GameObject: {fileID: 2124504919}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.83, y: 7.88, z: 0}
+  m_LocalPosition: {x: -9.48, y: 7.67, z: 0}
   m_LocalScale: {x: 0.5415, y: 0.5777, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1027575021}
-  - {fileID: 519420032}
   - {fileID: 1439943714}
-  - {fileID: 1233110175}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &2124504922
@@ -172728,7 +172720,7 @@ MonoBehaviour:
     m_Bits: 64
   SpawnPoint: {fileID: 1981113839}
   Attack_Right_Hitbox: {fileID: 1439943713}
-  Attack_Left_Hitbox: {fileID: 1233110174}
+  Attack_Left_Hitbox: {fileID: 0}
   moveSpeed: 7
   jumpForce: 7
   stitchSoundEffect: {fileID: 2124504926}
@@ -173070,7 +173062,6 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
->>>>>>> Stashed changes
 --- !u!1001 &3996206261493872496
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -173416,9 +173407,6 @@ SceneRoots:
   - {fileID: 1233709455}
   - {fileID: 1467433576}
   - {fileID: 128877940}
-<<<<<<< Updated upstream
-=======
-  - {fileID: 691669397}
   - {fileID: 1451877625}
   - {fileID: 425039782}
->>>>>>> Stashed changes
+  - {fileID: 2124504921}
