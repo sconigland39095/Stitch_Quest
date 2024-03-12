@@ -4,8 +4,8 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEditor.Rendering;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
+//using UnityEngine.InputSystem;
+//using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
@@ -54,8 +54,8 @@ public class PlayerController : MonoBehaviour
 
     // Calling of Other Scripts
     // Player's Inventory
-    public Inventory inventory;
-    public CraftingScreen craftingScreen;
+    //public Inventory inventory;
+    //public CraftingScreen craftingScreen;
     public Timer timer;
     
     // Start is called before the first frame update
@@ -98,7 +98,7 @@ public class PlayerController : MonoBehaviour
         }
         */
         
-        if (!inventory.GetInventoryUp() || !craftingScreen.GetCraftingUp()) {
+        /*if (!inventory.GetInventoryUp() || !craftingScreen.GetCraftingUp()) {
             if (moveInput != Vector2.zero) {
                 playerPos = rb.position;
                 playerPos = playerPos + moveSpeed * moveInput * Time.deltaTime;
@@ -135,15 +135,15 @@ public class PlayerController : MonoBehaviour
                 animator.SetBool("isMovingUp", false);
                 animator.SetBool("isMovingSide", false);
             }
-        }
+        }*/
     }
 
     // Grab the directional input the player has given
-    void OnMove(InputValue movementVal) 
+    /*void OnMove(InputValue movementVal) 
     {
         moveInput = movementVal.Get<Vector2>();
         //Debug.Log("Moving...")
-    }
+    }*/
 
     // Check if the player has hit the "Interact" button
     void OnInteract() 
@@ -170,7 +170,7 @@ public class PlayerController : MonoBehaviour
     }
 
     void OnInventory() {
-        inventory.ToggleInventory();
+        //inventory.ToggleInventory();
     }
 
     // Change Player's Health
@@ -194,7 +194,7 @@ public class PlayerController : MonoBehaviour
         if (curHealth == 0) {
             //rb.MovePosition(respawnPt.position);
             rb.transform.position = respawnPt.position;
-            timer.DetractTime();
+            //timer.DetractTime();
             curHealth = maxHealth;
         }
     }
