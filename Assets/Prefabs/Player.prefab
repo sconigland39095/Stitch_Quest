@@ -524,8 +524,10 @@ MonoBehaviour:
   stitchLength: 100
   attackLength: 100
   jumpTime: 0
-  collectTime: 0
-  attackTime: 0
+  collectTime: 100
+  attackTime: 100
+  maxHealth: 3
+  timeInvincible: 0.5
 --- !u!95 &937150090621960446
 Animator:
   serializedVersion: 5

@@ -27,8 +27,7 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] private Text materialCount;
     private Rigidbody2D rb;
     private BoxCollider2D coll;
-    [SerializeField] private int material_count; // Amount of material, can adjust starting amount in editor
-
+    [SerializeField] int material_count; // Amount of material, can adjust starting amount in editor
 
     [SerializeField] private LayerMask jumpableGround;
 
@@ -57,6 +56,21 @@ public class Player_Movement : MonoBehaviour
 
     public float attackTime = 0;
 
+    // Player Health
+    [SerializeField] int maxHealth = 3;
+    int curHealth;
+    public int GetCurHealth() {
+        return curHealth;
+    }
+
+    // Player Invincibility
+    public float timeInvincible = 0.5f;
+    bool ifInvincible = false;
+    public bool GetIfInvincible() {
+        return ifInvincible;
+    }
+    float invincibleTimer;
+
     //public Direction direction = Direction.Still;
 
     // Start is called before the first frame update
@@ -67,6 +81,8 @@ public class Player_Movement : MonoBehaviour
         anim = GetComponent<Animator>();
         Attack_Right_Hitbox.SetActive(false);
         Attack_Left_Hitbox.SetActive(false);
+        materialCount.text = "" + material_count;
+        curHealth = maxHealth;
     }
 
     // Update is called once per frame
@@ -96,6 +112,14 @@ public class Player_Movement : MonoBehaviour
             Attack_Right_Hitbox.SetActive(false);
             Attack_Left_Hitbox.SetActive(false);
         }
+
+        if (ifInvincible) {
+            invincibleTimer -= Time.deltaTime;
+            if (invincibleTimer < 0) {
+                ifInvincible = false;
+            }
+        }
+
         if(Act == action.idle){
             // Checks for horizontal movement and applies it
             float dirX = Input.GetAxisRaw("Horizontal");
@@ -146,18 +170,26 @@ public class Player_Movement : MonoBehaviour
         return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
     }
 
-    public void incrementMaterial(){
-        material_count++;
-        materialCount.text = "" + material_count;
-    }
-    public void decrementMaterial(){
-        if(material_count > 0){
-            material_count--;
-            materialCount.text = "" + material_count;
+    public void ChangeHealth(int amount) 
+    {
+        // if take damage
+        if (amount < 0) {
+            if (ifInvincible) {
+                return;
+            }
+
+            ifInvincible = true;
+            invincibleTimer = timeInvincible;
         }
-    }
-    public int checkMaterial(){
-        return material_count;
+
+        // ensures health does not go above or below min/max
+        curHealth = Mathf.Clamp(curHealth + amount, 0, maxHealth);
+        Debug.Log(curHealth + "/" + maxHealth);
+
+        // if dead
+        if (curHealth == 0) {
+            die();
+        }
     }
 
     public void die(){ // Where player death is handled, will have animation and respawn later
@@ -169,6 +201,38 @@ public class Player_Movement : MonoBehaviour
     private void Respawn(){
         rb.transform.position = SpawnPoint.transform.position;
         rb.bodyType = RigidbodyType2D.Dynamic;
+        curHealth = maxHealth;
+    }
+
+    /*
+    public void ChangeMaterialCount(int amount) 
+    {
+        // no material lost if invincible
+        if (ifInvincible) {
+            return;
+        }
+
+        // ensures health does not go above or below min/max
+        if (material_count != 0 && material_count !< 0) {
+            material_count += amount;
+            Debug.Log("Subtrated Material: " + material_count);
+        }
+    }
+    */
+
+    public void incrementMaterial(){
+        material_count++;
+        materialCount.text = "" + material_count;
+    }
+    public void decrementMaterial(){
+        if(material_count > 0){
+            material_count--;
+            materialCount.text = "" + material_count;
+            Debug.Log("Subtrated Material: " + material_count);
+        }
+    }
+    public int checkMaterial(){
+        return material_count;
     }
 
     public void Collect(){

@@ -3,8 +3,16 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using UnityEngine;
 
+// How Enemy Interacts w/ Wimpa
+public enum EnemyType {
+    NONE, 
+    HURT,
+    STEAL_THREAD
+}
+
 public class Enemy_Controller : MonoBehaviour
 {
+    public EnemyType enemyType;
 
     public bool playerInArea;
     private Rigidbody2D rb;
@@ -34,6 +42,8 @@ public class Enemy_Controller : MonoBehaviour
             anim.SetBool("Attacking", false);
         }
     }
+    
+    // Setting enemy to attack
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -45,6 +55,7 @@ public class Enemy_Controller : MonoBehaviour
         }
     }
 
+    // Player left so enemy no longer attacks
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
@@ -52,13 +63,23 @@ public class Enemy_Controller : MonoBehaviour
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision){
+    // Enemy [INTERACTS] w/ Player
+    // was OnCollisionenter2D
+    void OnCollisionStay2D(Collision2D collision){
         var player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
-            player.die();
+            if (enemyType == EnemyType.HURT) {
+                player.ChangeHealth(-1);
+            }
+            else if (enemyType == EnemyType.STEAL_THREAD) {
+                if (!player.GetIfInvincible()) {
+                    player.decrementMaterial();
+                }
+            }
         }
     }
+
     private void die(){ // Where player death is handled, will have animation and respawn later
         Debug.Log("Enemy death occurs");
         render.enabled = false;
