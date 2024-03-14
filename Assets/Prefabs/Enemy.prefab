@@ -198,6 +198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40ff654adc09685468dc022789111305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyType: 1
   playerInArea: 0
 --- !u!95 &8773258141487645289
 Animator:
