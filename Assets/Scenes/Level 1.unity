@@ -172424,7 +172424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HookFrequency: 0.7
-  HookDampeningRatio: 0.5
+  HookDampeningRatio: 1
   hookShooter: {fileID: 1889860666}
   maxHookFrameCount: 1000
   lineRenderer: {fileID: 1889860668}
