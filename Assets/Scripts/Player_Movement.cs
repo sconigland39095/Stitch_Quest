@@ -64,12 +64,14 @@ public class Player_Movement : MonoBehaviour
     }
 
     // Player Invincibility
-    public float timeInvincible = 0.5f;
-    bool ifInvincible = false;
-    public bool GetIfInvincible() {
-        return ifInvincible;
-    }
-    float invincibleTimer;
+    public float playerTimeInvincible = 0.5f;
+    bool playerIfInvincible = false;
+    float playerInvincibleTimer;
+
+    // Material Invincibility
+    public float materialTimeInvincible = 0.5f;
+    bool materialIfInvincible = false;
+    float materialInvincibleTimer;
 
     //public Direction direction = Direction.Still;
 
@@ -113,10 +115,17 @@ public class Player_Movement : MonoBehaviour
             Attack_Left_Hitbox.SetActive(false);
         }
 
-        if (ifInvincible) {
-            invincibleTimer -= Time.deltaTime;
-            if (invincibleTimer < 0) {
-                ifInvincible = false;
+        if (playerIfInvincible) {
+            playerInvincibleTimer -= Time.deltaTime;
+            if (playerInvincibleTimer < 0) {
+                playerIfInvincible = false;
+            }
+        }
+
+        if (materialIfInvincible) {
+            materialInvincibleTimer -= Time.deltaTime;
+            if (materialInvincibleTimer < 0) {
+                materialIfInvincible = false;
             }
         }
 
@@ -174,12 +183,12 @@ public class Player_Movement : MonoBehaviour
     {
         // if take damage
         if (amount < 0) {
-            if (ifInvincible) {
+            if (playerIfInvincible) {
                 return;
             }
 
-            ifInvincible = true;
-            invincibleTimer = timeInvincible;
+            playerIfInvincible = true;
+            playerInvincibleTimer = playerTimeInvincible;
         }
 
         // ensures health does not go above or below min/max
@@ -204,21 +213,24 @@ public class Player_Movement : MonoBehaviour
         curHealth = maxHealth;
     }
 
-    /*
     public void ChangeMaterialCount(int amount) 
     {
         // no material lost if invincible
-        if (ifInvincible) {
-            return;
+        // if take damage
+        if (amount < 0) {
+            if (materialIfInvincible) {
+                return;
+            }
+
+            materialIfInvincible = true;
+            materialInvincibleTimer = materialTimeInvincible;
         }
 
-        // ensures health does not go above or below min/max
-        if (material_count != 0 && material_count !< 0) {
-            material_count += amount;
-            Debug.Log("Subtrated Material: " + material_count);
-        }
+        // ensures material_count does not go above or below min/max
+        material_count = Mathf.Clamp(material_count + amount, 0, 100);
+        materialCount.text = "" + material_count;
+        Debug.Log("Subtrated Material: " + material_count);
     }
-    */
 
     public void incrementMaterial(){
         material_count++;
@@ -228,7 +240,7 @@ public class Player_Movement : MonoBehaviour
         if(material_count > 0){
             material_count--;
             materialCount.text = "" + material_count;
-            Debug.Log("Subtrated Material: " + material_count);
+            //Debug.Log("Subtrated Material: " + material_count);
         }
     }
     public int checkMaterial(){

@@ -73,9 +73,7 @@ public class Enemy_Controller : MonoBehaviour
                 player.ChangeHealth(-1);
             }
             else if (enemyType == EnemyType.STEAL_THREAD) {
-                if (!player.GetIfInvincible()) {
-                    player.decrementMaterial();
-                }
+                player.ChangeMaterialCount(-1);
             }
         }
     }
