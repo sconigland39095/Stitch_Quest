@@ -18,6 +18,8 @@ public class Rope_Controller : MonoBehaviour
     public int maxHookFrameCount;
     private int hookFrameCount;
 
+    RaycastHit2D hit;
+
     public LineRenderer lineRenderer;
     // Start is called before the first frame update
     void Start()
@@ -39,6 +41,8 @@ public class Rope_Controller : MonoBehaviour
     void LateUpdate()
     {
         if(hook != null){
+            hook.connectedAnchor = hit.point;
+            //hook.distance = 1;
             //Debug.Log("Rope shows");
             lineRenderer.enabled = true;
             lineRenderer.positionCount = 2;
@@ -67,15 +71,26 @@ public class Rope_Controller : MonoBehaviour
 
         LayerMask ground = LayerMask.GetMask("Ground");
 
-        RaycastHit2D hit = Physics2D.Raycast(position, direction, 10.0f, ground); //ensures it only grapples to ground
-        Debug.Log(hit);
-        if(hit.collider != null){
+        hit = Physics2D.Raycast(position, direction, 10.0f, ground); //ensures it only grapples to ground
+        
+        //Debug.Log(hit.transform.name);
+        if (hit.collider != null)
+        {
             SpringJoint2D newHook = hookShooter.AddComponent<SpringJoint2D>();
             newHook.enableCollision = true;
             newHook.frequency = HookFrequency;
             newHook.dampingRatio = HookDampeningRatio;
-            newHook.connectedAnchor = hit.point;
+            if (hit.transform.gameObject.CompareTag("Object") == true) // Hits an object and connects to it
+            {
+                newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
+                newHook.connectedAnchor = hit.point;
+                //newHook.distance = 1;
+            }
+            else { // Hits terrain and connects to point
+                newHook.connectedAnchor = hit.point;
+            }
             newHook.autoConfigureDistance = true;
+            
             
             newHook.enabled = true;
 

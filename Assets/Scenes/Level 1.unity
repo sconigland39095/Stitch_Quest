@@ -142598,7 +142598,7 @@ GameObject:
   - component: {fileID: 264610040}
   m_Layer: 6
   m_Name: Test Drag Circle
-  m_TagString: Untagged
+  m_TagString: Object
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -143319,7 +143319,7 @@ GameObject:
   - component: {fileID: 520858135}
   m_Layer: 6
   m_Name: Alpha Terrain
-  m_TagString: Untagged
+  m_TagString: Terrain
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -172423,7 +172423,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6af3eca5a20d6ce4b9ffbb0543765954, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HookFrequency: 0.2
+  HookFrequency: 0.7
   HookDampeningRatio: 0.5
   hookShooter: {fileID: 1889860666}
   maxHookFrameCount: 1000
