@@ -201,4 +201,10 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
+    public void changeMoveSpeed(float factor){ // Ajdusts move speed when on certain platforms
+        moveSpeed = moveSpeed * factor;
+    }
+    public void changeJumpHeight(float factor){ // Adjusts jump height when on certain platforms
+        jumpForce = jumpForce * factor;
+    }
 }

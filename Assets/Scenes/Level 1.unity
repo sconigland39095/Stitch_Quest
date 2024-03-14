@@ -143120,7 +143120,7 @@ GameObject:
   - component: {fileID: 425039782}
   - component: {fileID: 425039781}
   - component: {fileID: 425039780}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Test Bouncy Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -171648,6 +171648,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6520482a58b7749a0b2e83ab796c4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SlowdownFactor: 0.5
+  JumpHeightFactor: 0.5
 --- !u!1001 &1466324590
 PrefabInstance:
   m_ObjectHideFlags: 0
