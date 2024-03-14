@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Attack
   - Enemy
+  - Terrain
+  - Object
   layers:
   - Default
   - TransparentFX
