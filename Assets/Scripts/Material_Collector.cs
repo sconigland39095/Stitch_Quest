@@ -31,7 +31,7 @@ public class Material_Collector : MonoBehaviour
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Debug.Log("In area");
-            if(Input.GetButtonDown("Fire1") && canCollect && player.isGrounded()){
+            if(Input.GetButtonDown("Fire2") && canCollect && player.isGrounded()){
                 player.Collect();
                 canCollect = false;
                 //Debug.Log("Collected Material");

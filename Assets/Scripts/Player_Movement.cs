@@ -51,6 +51,8 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
 
+    [SerializeField] public GameObject platformPrefab; // Platform
+
     public float jumpTime = 0;
     public float collectTime = 0;
 
@@ -85,11 +87,13 @@ public class Player_Movement : MonoBehaviour
         Attack_Left_Hitbox.SetActive(false);
         materialCount.text = "" + material_count;
         curHealth = maxHealth;
+        Physics2D.queriesHitTriggers = false; // Set to false to avoid the ground check hitting triggers
     }
 
     // Update is called once per frame
     private void Update()
     {
+        //Debug.Log(collectTime);
         //Debug.Log(jumpTime);
         //Debug.Log(isCollecting);
         //Debug.Log(isGrounded());
@@ -144,6 +148,11 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Jump", true);
             // Act = action.jump;
                 jumpTime = 30;
+            }
+            else if(Input.GetButtonDown("Fire1") && material_count > 0){ // Place a platform at mouse location
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+                Place();
+                GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
             }
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attacking", true);

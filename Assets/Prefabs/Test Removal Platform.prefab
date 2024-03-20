@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 19852067095260339}
   - component: {fileID: 5723101508997394089}
   - component: {fileID: 4432277151798271777}
-  - component: {fileID: 3465430077250236678}
   - component: {fileID: 5024669401907840179}
+  - component: {fileID: 3923952022340870259}
   m_Layer: 6
   m_Name: Test Removal Platform
   m_TagString: Untagged
@@ -132,8 +132,22 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.6557434, y: 1}
   m_EdgeRadius: 0
---- !u!58 &3465430077250236678
-CircleCollider2D:
+--- !u!114 &5024669401907840179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3124784030710236553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 076c9957caf750242ae9a210bb10c675, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerInArea: 0
+  indicator: {fileID: 0}
+--- !u!70 &3923952022340870259
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -164,20 +178,6 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -1.0643665, y: 0.838513}
-  serializedVersion: 2
-  m_Radius: 0.19059452
---- !u!114 &5024669401907840179
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3124784030710236553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 076c9957caf750242ae9a210bb10c675, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerInArea: 0
-  indicator: {fileID: 0}
+  m_Offset: {x: -0.0000013118175, y: 0.2436441}
+  m_Size: {x: 2.294957, y: 5.801716}
+  m_Direction: 1

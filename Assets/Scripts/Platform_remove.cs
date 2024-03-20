@@ -26,7 +26,7 @@ public class Platform_remove : MonoBehaviour
     {
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
-            if(Input.GetButtonDown("Fire1") && isSolid == true && player.isGrounded()){
+            if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
                 player.Unravel();
                 coll.enabled = false;
                 render.enabled = false;
