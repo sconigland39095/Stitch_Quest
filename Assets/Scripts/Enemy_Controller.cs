@@ -50,7 +50,7 @@ public class Enemy_Controller : MonoBehaviour
         {
             playerInArea = true;
         }
-        else if(other.CompareTag("Attack")){
+        else if(other.CompareTag("Attack") && other.IsTouching(coll)){ 
             die();
         }
     }
@@ -64,9 +64,9 @@ public class Enemy_Controller : MonoBehaviour
     }
 
     // Enemy [INTERACTS] w/ Player
-    // was OnCollisionenter2D
-    void OnCollisionStay2D(Collision2D collision){
-        var player = collision.gameObject.GetComponent<Player_Movement>();
+    // was OnCollisionEnter2D
+    void OnCollisionStay2D(Collision2D other){
+        var player = other.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
             if (enemyType == EnemyType.HURT) {

@@ -172659,10 +172659,6 @@ PrefabInstance:
       propertyPath: materialCount
       value: 
       objectReference: {fileID: 776383327}
-    - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: material_count
-      value: 3
-      objectReference: {fileID: 0}
     - target: {fileID: 6734219130893331706, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.83

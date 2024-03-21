@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+//using System.Diagnostics;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -54,9 +55,17 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] public GameObject platformPrefab; // Platform
 
     public float jumpTime = 0;
-    public float collectTime = 0;
 
-    public float attackTime = 0;
+    // Time delay before player can collect material again
+    public float collectTime = 0.5f;
+    bool ifCollecting = false;
+    float collectTimer;
+
+    // Time delay before player can attack again
+    public float attackTime = 0.5f;
+    public bool ifAttacking = false;
+    public float attackTimer;
+    public bool canMove = true;
 
     // Player Health
     [SerializeField] int maxHealth = 3;
@@ -65,12 +74,12 @@ public class Player_Movement : MonoBehaviour
         return curHealth;
     }
 
-    // Player Invincibility
+    // Player Invincibility (for enemy taking health from player)
     public float playerTimeInvincible = 0.5f;
     bool playerIfInvincible = false;
     float playerInvincibleTimer;
 
-    // Material Invincibility
+    // Material Invincibility (for enemy taking material from player)
     public float materialTimeInvincible = 0.5f;
     bool materialIfInvincible = false;
     float materialInvincibleTimer;
@@ -100,19 +109,30 @@ public class Player_Movement : MonoBehaviour
         if(jumpTime > 0){
             jumpTime--;
         }
-        if(collectTime > 0){
-            collectTime--;
-        }
-        if(attackTime > 0){
-            attackTime--;
+
+        if (ifCollecting) {
+            collectTimer -= Time.deltaTime;
+            if (collectTimer < 0) {
+                collectTimer = 0f;
+                ifCollecting = false;
+            }
         }
 
-        if(collectTime == 0 && Act == action.collect){
+        if (ifAttacking) {
+            attackTimer -= Time.deltaTime;
+            if (attackTimer < 0) {
+                attackTimer = 0f;
+                ifAttacking = false;
+                canMove = true;
+            }
+        }
+
+        if(collectTimer == 0 && Act == action.collect){
             anim.SetBool("Collecting", false);
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
         }
-        if(attackTime == 0 && Act == action.attack){
+        if(attackTimer == 0 && Act == action.attack){
             anim.SetBool("Attacking", false);
             Act = action.idle;
             Attack_Right_Hitbox.SetActive(false);
@@ -133,11 +153,36 @@ public class Player_Movement : MonoBehaviour
             }
         }
 
-        if(Act == action.idle){
-            // Checks for horizontal movement and applies it
+        // Checks for horizontal movement and applies it
+        // as long as player isn't attacking
+        if (ifAttacking) {
+            float dirX = 0;
+            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            anim.SetBool("Move_Left", false);
+            anim.SetBool("Move_Right", false);
+            anim.SetBool("Attacking", true);
+        }
+        else {
             float dirX = Input.GetAxisRaw("Horizontal");
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
 
+            // Checks for directions and sets appropriate animation bools
+            if(dirX > 0f){
+                anim.SetBool("Move_Right", true);
+                //Act = action.move;
+            }
+            else if(dirX < 0f){
+                anim.SetBool("Move_Left", true);
+                //Act = action.move;
+            }
+            else{
+                anim.SetBool("Move_Left", false);
+                anim.SetBool("Move_Right", false);
+                //Act = action.idle;
+            }
+        }
+
+        if(Act == action.idle){
             if(isGrounded() && jumpTime == 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
                 anim.SetBool("Jump", false);
             }
@@ -158,7 +203,9 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Attacking", true);
                 attackSoundEffect.Play();
                 Act = action.attack;
-                attackTime = attackLength;
+                ifAttacking = true;
+                canMove = false;
+                attackTimer = attackTime;
                 if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
                     Attack_Right_Hitbox.SetActive(true);
                 }
@@ -166,6 +213,8 @@ public class Player_Movement : MonoBehaviour
                     Attack_Left_Hitbox.SetActive(true);
                 }
             }
+
+            /*
             // Checks for directions and sets appropriate animation bools
             if(dirX > 0f){
                 anim.SetBool("Move_Right", true);
@@ -180,6 +229,7 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Move_Right", false);
                 //Act = action.idle;
             }
+            */
         }
     }
 
@@ -259,7 +309,8 @@ public class Player_Movement : MonoBehaviour
     public void Collect(){
         incrementMaterial();
         rb.bodyType = RigidbodyType2D.Static;
-        collectTime = stitchLength;
+        ifCollecting = true;
+        collectTimer = collectTime;
         stitchSoundEffect.Play();
         anim.SetBool("Collecting", true);
         //isCollecting = true;
@@ -269,7 +320,8 @@ public class Player_Movement : MonoBehaviour
     public void Place(){
         decrementMaterial();
         rb.bodyType = RigidbodyType2D.Static;
-        collectTime = stitchLength;
+        ifCollecting = true;
+        collectTimer = collectTime;
         stitchSoundEffect.Play();
         anim.SetBool("Collecting", true);
         //isCollecting = true;
@@ -279,7 +331,8 @@ public class Player_Movement : MonoBehaviour
     public void Unravel(){
         incrementMaterial();
         rb.bodyType = RigidbodyType2D.Static;
-        collectTime = stitchLength;
+        ifCollecting = true;
+        collectTimer = collectTime;
         stitchSoundEffect.Play();
         anim.SetBool("Collecting", true);
         //isCollecting = true;

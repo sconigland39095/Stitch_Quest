@@ -523,11 +523,13 @@ MonoBehaviour:
   attackSoundEffect: {fileID: 5472780236284045712}
   stitchLength: 100
   attackLength: 100
+  platformPrefab: {fileID: 0}
   jumpTime: 0
-  collectTime: 100
-  attackTime: 100
+  collectTime: 0.7
+  attackTime: 0.7
   maxHealth: 3
-  timeInvincible: 0.5
+  playerTimeInvincible: 0.5
+  materialTimeInvincible: 0.5
 --- !u!95 &937150090621960446
 Animator:
   serializedVersion: 5
