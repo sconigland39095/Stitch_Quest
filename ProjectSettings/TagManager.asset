@@ -60,3 +60,6 @@ TagManager:
   - name: UI
     uniqueID: 2086262807
     locked: 0
+  - name: NPC
+    uniqueID: 954449511
+    locked: 0

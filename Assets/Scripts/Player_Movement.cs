@@ -205,12 +205,14 @@ public class Player_Movement : MonoBehaviour
             // Act = action.jump;
                 jumpTime = 30;
             }
+            /*
             else if(Input.GetButtonDown("Fire1") && material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
                 // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnController.YarnType.STANDARD);
+                //Place(YarnController.YarnType.STANDARD);
                 GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
             }
+            */
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attacking", true);
                 attackSoundEffect.Play();
@@ -328,8 +330,8 @@ public class Player_Movement : MonoBehaviour
             materialCount.text = "" + material_count;
             
             if (yarnType == YarnController.YarnType.STANDARD) {
-            standard_material_count--;
-            standardMaterialCount.text = "" + standard_material_count;
+                standard_material_count--;
+                standardMaterialCount.text = "" + standard_material_count;
             }
             else if (yarnType == YarnController.YarnType.BOUNCY) {
                 bouncy_material_count--;
