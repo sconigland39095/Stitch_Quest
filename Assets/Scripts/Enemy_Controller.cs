@@ -19,13 +19,14 @@ public class Enemy_Controller : MonoBehaviour
     private CapsuleCollider2D coll;
 
     private Renderer render;
-
+    private SpriteRenderer sprite;
     private Animator anim;
     // Start is called before the first frame update
     void Start()
     {
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
+        sprite = GetComponent<SpriteRenderer>();
         coll = GetComponent<CapsuleCollider2D>();
         render = GetComponent<Renderer>();
     }
