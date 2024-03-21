@@ -10,6 +10,8 @@ public class Platform_remove : MonoBehaviour
 
     private bool isSolid;
 
+    YarnController yarnController;
+
     [SerializeField] private GameObject indicator;
     // Start is called before the first frame update
     void Start()
@@ -19,6 +21,8 @@ public class Platform_remove : MonoBehaviour
         indicator.SetActive(false);
         isSolid = true;
         coll.enabled = true;
+
+        yarnController = GetComponent<YarnController>();
     }
 
     // Update is called once per frame
@@ -27,14 +31,14 @@ public class Platform_remove : MonoBehaviour
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
-                player.Unravel();
+                player.Unravel(yarnController.GetYarnType());
                 coll.enabled = false;
                 render.enabled = false;
                 isSolid = false;
                 indicator.SetActive(false);
             }
             else if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false && player.isGrounded()){
-                player.Place();
+                player.Place(yarnController.GetYarnType());
                 coll.enabled = true;
                 render.enabled = true;
                 isSolid = true;

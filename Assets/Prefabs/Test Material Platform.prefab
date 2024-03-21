@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 8995081648962442561}
   - component: {fileID: 3887795529061237261}
   - component: {fileID: 9090745158488329905}
+  - component: {fileID: 8414604893262946249}
   m_Layer: 6
   m_Name: Test Material Platform
   m_TagString: Untagged
@@ -230,7 +231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInArea: 0
-  indicator: {fileID: 233516965500488273}
+  indicator: {fileID: 0}
   selfPlatform: {fileID: 6049733295355434672}
 --- !u!70 &9090745158488329905
 CapsuleCollider2D:
@@ -267,3 +268,16 @@ CapsuleCollider2D:
   m_Offset: {x: -0.025623234, y: 0.4025305}
   m_Size: {x: 3.6662233, y: 5.639745}
   m_Direction: 1
+--- !u!114 &8414604893262946249
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6049733295355434672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f291c520da298419620048f2ffa6ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yarnType: 1

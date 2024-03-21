@@ -26,9 +26,17 @@ public class Player_Movement : MonoBehaviour
 
     //public bool isCollecting;
     [SerializeField] private Text materialCount;
+    [SerializeField] private Text standardMaterialCount;
+    [SerializeField] private Text bouncyMaterialCount;
+    [SerializeField] private Text stickyMaterialCount;
+
+    [SerializeField] int material_count; // Amount of material, can adjust starting amount in editor
+    int standard_material_count;
+    int bouncy_material_count;
+    int sticky_material_count;
+
     private Rigidbody2D rb;
     private BoxCollider2D coll;
-    [SerializeField] int material_count; // Amount of material, can adjust starting amount in editor
 
     [SerializeField] private LayerMask jumpableGround;
 
@@ -94,7 +102,10 @@ public class Player_Movement : MonoBehaviour
         anim = GetComponent<Animator>();
         Attack_Right_Hitbox.SetActive(false);
         Attack_Left_Hitbox.SetActive(false);
+
         materialCount.text = "" + material_count;
+
+
         curHealth = maxHealth;
         Physics2D.queriesHitTriggers = false; // Set to false to avoid the ground check hitting triggers
     }
@@ -196,7 +207,8 @@ public class Player_Movement : MonoBehaviour
             }
             else if(Input.GetButtonDown("Fire1") && material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-                Place();
+                // PLAYER SHOULD BE ABLE TO CHOOSE
+                Place(YarnController.YarnType.STANDARD);
                 GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
             }
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
@@ -291,23 +303,50 @@ public class Player_Movement : MonoBehaviour
         Debug.Log("Subtrated Material: " + material_count);
     }
 
-    public void incrementMaterial(){
+    public void incrementMaterial(YarnController.YarnType yarnType){
         material_count++;
         materialCount.text = "" + material_count;
+
+        
+        if (yarnType == YarnController.YarnType.STANDARD) {
+            standard_material_count++;
+            standardMaterialCount.text = "" + standard_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.BOUNCY) {
+            bouncy_material_count++;
+            bouncyMaterialCount.text = "" + bouncy_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.STICKY) {
+            sticky_material_count++;
+            stickyMaterialCount.text = "" + sticky_material_count;
+        }
     }
-    public void decrementMaterial(){
+
+    public void decrementMaterial(YarnController.YarnType yarnType){
         if(material_count > 0){
             material_count--;
             materialCount.text = "" + material_count;
-            //Debug.Log("Subtrated Material: " + material_count);
+            
+            if (yarnType == YarnController.YarnType.STANDARD) {
+            standard_material_count--;
+            standardMaterialCount.text = "" + standard_material_count;
+            }
+            else if (yarnType == YarnController.YarnType.BOUNCY) {
+                bouncy_material_count--;
+                bouncyMaterialCount.text = "" + bouncy_material_count;
+            }
+            else if (yarnType == YarnController.YarnType.STICKY) {
+                sticky_material_count--;
+                stickyMaterialCount.text = "" + sticky_material_count;
+            }
         }
     }
     public int checkMaterial(){
         return material_count;
     }
 
-    public void Collect(){
-        incrementMaterial();
+    public void Collect(YarnController.YarnType yarnType){
+        incrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;
@@ -317,8 +356,8 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
-    public void Place(){
-        decrementMaterial();
+    public void Place(YarnController.YarnType yarnType){
+        decrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;
@@ -328,8 +367,8 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
-    public void Unravel(){
-        incrementMaterial();
+    public void Unravel(YarnController.YarnType yarnType){
+        incrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;

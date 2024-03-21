@@ -11,6 +11,8 @@ public class Material_Platform : MonoBehaviour
 
     private bool isSolid;
 
+    YarnController yarnController;
+
     [SerializeField] private GameObject indicator;
 
     [SerializeField] private GameObject selfPlatform;
@@ -23,6 +25,8 @@ public class Material_Platform : MonoBehaviour
         isSolid = true;
         coll.enabled = true;
         render.enabled = true;
+
+        yarnController = GetComponent<YarnController>();
     }
 
     // Update is called once per frame
@@ -38,7 +42,7 @@ public class Material_Platform : MonoBehaviour
                 indicator.SetActive(false);
             }*/
             if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
-                player.Unravel();
+                player.Unravel(yarnController.GetYarnType());
                 coll.enabled = false;
                 render.enabled = false;
                 isSolid = false;

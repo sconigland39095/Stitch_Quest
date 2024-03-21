@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4940638724090100575}
   - component: {fileID: 623745974066746080}
   - component: {fileID: 6908707407489697640}
+  - component: {fileID: 520184389904944499}
   m_Layer: 0
   m_Name: Test Mateiral Collector
   m_TagString: Untagged
@@ -164,3 +165,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &520184389904944499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3949971524439949228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f291c520da298419620048f2ffa6ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yarnType: 1

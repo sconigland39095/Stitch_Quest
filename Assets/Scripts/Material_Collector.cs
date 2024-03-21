@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-
 public class Material_Collector : MonoBehaviour
 {
-    
     private CircleCollider2D cb;
     public bool playerInArea;
     private bool canCollect;
     private SpriteRenderer render;
+
+    YarnController yarnController;
 
     [SerializeField] private GameObject indicator;
 
@@ -23,6 +23,8 @@ public class Material_Collector : MonoBehaviour
         canCollect = true;
         render = GetComponent<SpriteRenderer>();
         indicator.SetActive(false);
+
+        yarnController = GetComponent<YarnController>();
     }
 
     // Update is called once per frame
@@ -32,7 +34,7 @@ public class Material_Collector : MonoBehaviour
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Debug.Log("In area");
             if(Input.GetButtonDown("Fire2") && canCollect && player.isGrounded()){
-                player.Collect();
+                player.Collect(yarnController.GetYarnType());
                 canCollect = false;
                 //Debug.Log("Collected Material");
                 indicator.SetActive(false);
