@@ -36,7 +36,7 @@ public class Player_Movement : MonoBehaviour
     int sticky_material_count;
 
     private Rigidbody2D rb;
-    private BoxCollider2D coll;
+    public BoxCollider2D coll;
 
     [SerializeField] private LayerMask jumpableGround;
 
