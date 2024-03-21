@@ -13,6 +13,8 @@ public class EnemyPursue : MonoBehaviour
     [SerializeField] BoxCollider2D pursueRange;
     [SerializeField] Player_Movement player;
     bool inPursuit = false;
+    public float pursuitCooldownTime = 1f;
+    float pursuitCooldownTimer;
 
     // Start is called before the first frame update
     void Start()
@@ -35,9 +37,18 @@ public class EnemyPursue : MonoBehaviour
         else if (!player.coll.IsTouching(pursueRange) && inPursuit == true) {
             aiPath.canMove = false;
             inPursuit = false;
+            pursuitCooldownTimer = pursuitCooldownTime;
             //Debug.Log(startingPosition.position);
-            rb.transform.position = startingPosition.position;
+            //rb.transform.position = startingPosition.position;
             Debug.Log("no touch");
+        }
+
+        if (!inPursuit) {
+            pursuitCooldownTimer -= Time.deltaTime;
+            if (pursuitCooldownTimer < 0) {
+                rb.transform.position = startingPosition.position;
+                Debug.Log("despawn");
+            }
         }
 
         // moving right

@@ -170618,7 +170618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1986382505989255315, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 25.9
+      value: 25.39
       objectReference: {fileID: 0}
     - target: {fileID: 1986382505989255315, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
       propertyPath: m_LocalPosition.z
@@ -172212,7 +172212,7 @@ MonoBehaviour:
   radius: 0.5
   height: 2
   canMove: 1
-  maxSpeed: 3
+  maxSpeed: 1
   gravity: {x: 0, y: 0, z: 0}
   groundMask:
     serializedVersion: 2
@@ -172295,6 +172295,7 @@ MonoBehaviour:
   startingPosition: {fileID: 1851348680}
   pursueRange: {fileID: 1851348681}
   player: {fileID: 776040284}
+  pursuitCooldownTime: 1
 --- !u!1001 &1627399693
 PrefabInstance:
   m_ObjectHideFlags: 0
