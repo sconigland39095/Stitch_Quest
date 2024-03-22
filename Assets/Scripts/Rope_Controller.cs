@@ -20,6 +20,8 @@ public class Rope_Controller : MonoBehaviour
 
     RaycastHit2D hit;
 
+    public bool hitObject;
+
     public LineRenderer lineRenderer;
     // Start is called before the first frame update
     void Start()
@@ -41,13 +43,21 @@ public class Rope_Controller : MonoBehaviour
     void LateUpdate()
     {
         if(hook != null){
-            hook.connectedAnchor = hit.point;
-            //hook.distance = 1;
-            //Debug.Log("Rope shows");
             lineRenderer.enabled = true;
             lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, hookShooter.transform.position);
-            lineRenderer.SetPosition(1, hook.connectedAnchor);
+            if(hitObject == true){
+                lineRenderer.SetPosition(1, hook.connectedAnchor + hook.connectedBody.position);
+            }
+            else{
+                hook.connectedAnchor = hit.point;
+                lineRenderer.SetPosition(1, hook.connectedAnchor);
+            }
+            //hook.connectedAnchor = hit.point;
+            //hook.distance = 1;
+            //Debug.Log("Rope shows");
+            
+            
         }
         else{
             lineRenderer.enabled = false;
@@ -82,11 +92,16 @@ public class Rope_Controller : MonoBehaviour
             newHook.dampingRatio = HookDampeningRatio;
             if (hit.transform.gameObject.CompareTag("Object") == true) // Hits an object and connects to it
             {
+                hitObject = true;
+                //Debug.Log("Hits object");
                 newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
-                newHook.connectedAnchor = hit.point;
+                //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
+                newHook.connectedAnchor = Vector2.zero;
                 //newHook.distance = 1;
             }
             else { // Hits terrain and connects to point
+                hitObject = false;
+                //Debug.Log("Else bit runs");
                 newHook.connectedAnchor = hit.point;
             }
             newHook.autoConfigureDistance = true;
