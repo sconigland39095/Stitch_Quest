@@ -8,7 +8,8 @@ public class YarnController : MonoBehaviour
     NONE, 
     STANDARD,
     BOUNCY,
-    STICKY
+    STICKY,
+    TOTAL
     }
 
     [SerializeField] YarnType yarnType;

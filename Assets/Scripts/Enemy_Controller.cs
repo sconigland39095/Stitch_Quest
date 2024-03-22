@@ -13,6 +13,8 @@ public enum EnemyType {
 public class Enemy_Controller : MonoBehaviour
 {
     public EnemyType enemyType;
+    // if steals thread, which thread steal
+    public YarnController.YarnType yarnType;
 
     public bool playerInArea;
     private Rigidbody2D rb;
@@ -74,7 +76,7 @@ public class Enemy_Controller : MonoBehaviour
                 player.ChangeHealth(-1);
             }
             else if (enemyType == EnemyType.STEAL_THREAD) {
-                player.ChangeMaterialCount(-1);
+                player.ChangeMaterialCount(-1, yarnType);
             }
         }
     }

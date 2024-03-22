@@ -286,7 +286,7 @@ public class Player_Movement : MonoBehaviour
         curHealth = maxHealth;
     }
 
-    public void ChangeMaterialCount(int amount) 
+    public void ChangeMaterialCount(int amount, YarnController.YarnType yarnType) 
     {
         // no material lost if invincible
         // if take damage
@@ -299,10 +299,33 @@ public class Player_Movement : MonoBehaviour
             materialInvincibleTimer = materialTimeInvincible;
         }
 
-        // ensures material_count does not go above or below min/max
-        material_count = Mathf.Clamp(material_count + amount, 0, 100);
-        materialCount.text = "" + material_count;
-        Debug.Log("Subtrated Material: " + material_count);
+        if (yarnType == YarnController.YarnType.STANDARD && standard_material_count > 0) {
+            // ensures material_count does not go above or below min/max
+            material_count = Mathf.Clamp(material_count + amount, 0, 100);
+            materialCount.text = "" + material_count;
+            //Debug.Log("Subtrated Material: " + material_count);
+            
+            standard_material_count = Mathf.Clamp(standard_material_count + amount, 0, 100);
+            standardMaterialCount.text = "" + standard_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.BOUNCY && bouncy_material_count > 0) {
+            // ensures material_count does not go above or below min/max
+            material_count = Mathf.Clamp(material_count + amount, 0, 100);
+            materialCount.text = "" + material_count;
+            //Debug.Log("Subtrated Material: " + material_count);
+            
+            bouncy_material_count = Mathf.Clamp(bouncy_material_count + amount, 0, 100);
+            bouncyMaterialCount.text = "" + bouncy_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.STICKY && sticky_material_count > 0) {
+            // ensures material_count does not go above or below min/max
+            material_count = Mathf.Clamp(material_count + amount, 0, 100);
+            materialCount.text = "" + material_count;
+            //Debug.Log("Subtrated Material: " + material_count);
+            
+            sticky_material_count = Mathf.Clamp(sticky_material_count + amount, 0, 100);
+            stickyMaterialCount.text = "" + sticky_material_count;
+        }
     }
 
     public void incrementMaterial(YarnController.YarnType yarnType){
@@ -343,8 +366,19 @@ public class Player_Movement : MonoBehaviour
             }
         }
     }
-    public int checkMaterial(){
-        return material_count;
+    public int checkMaterial(YarnController.YarnType yarnType){
+        if (yarnType == YarnController.YarnType.STANDARD) {
+            return standard_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.BOUNCY) {
+            return bouncy_material_count;
+        }
+        else if (yarnType == YarnController.YarnType.STICKY) {
+            return sticky_material_count;
+        }
+        else {
+            return material_count;
+        }
     }
 
     public void Collect(YarnController.YarnType yarnType){

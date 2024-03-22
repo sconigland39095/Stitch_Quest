@@ -30,7 +30,7 @@ public class EnemyPursue : MonoBehaviour
     void Update()
     {
         if (player.coll.IsTouching(pursueRange)) {
-            Debug.Log("touching");
+            //Debug.Log("touching");
             aiPath.canMove = true;
             inPursuit = true;
         }
@@ -40,14 +40,14 @@ public class EnemyPursue : MonoBehaviour
             pursuitCooldownTimer = pursuitCooldownTime;
             //Debug.Log(startingPosition.position);
             //rb.transform.position = startingPosition.position;
-            Debug.Log("no touch");
+            //Debug.Log("no touch");
         }
 
         if (!inPursuit) {
             pursuitCooldownTimer -= Time.deltaTime;
             if (pursuitCooldownTimer < 0) {
                 rb.transform.position = startingPosition.position;
-                Debug.Log("despawn");
+                //Debug.Log("despawn");
             }
         }
 
