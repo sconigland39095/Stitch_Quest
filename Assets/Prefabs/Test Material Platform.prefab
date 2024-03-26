@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6086014017336725041
 Transform:
   m_ObjectHideFlags: 0
@@ -231,7 +231,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInArea: 0
-  indicator: {fileID: 233516965500488273}
   selfPlatform: {fileID: 6049733295355434672}
 --- !u!70 &9090745158488329905
 CapsuleCollider2D:

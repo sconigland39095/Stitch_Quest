@@ -13,7 +13,7 @@ public class Material_Platform : MonoBehaviour
 
     YarnController yarnController;
 
-    [SerializeField] private GameObject indicator;
+    //[SerializeField] private GameObject indicator;
 
     [SerializeField] private GameObject selfPlatform;
     // Start is called before the first frame update
@@ -21,7 +21,7 @@ public class Material_Platform : MonoBehaviour
     {
         coll = GetComponent<BoxCollider2D>();
         render = GetComponent<Renderer>();
-        indicator.SetActive(false);
+        //indicator.SetActive(false);
         isSolid = true;
         coll.enabled = true;
         render.enabled = true;
@@ -46,7 +46,7 @@ public class Material_Platform : MonoBehaviour
                 coll.enabled = false;
                 render.enabled = false;
                 isSolid = false;
-                indicator.SetActive(false);
+                player.interactIndicator.SetActive(false);
                 GameObject.DestroyImmediate(selfPlatform);
             }
         }
@@ -55,15 +55,17 @@ public class Material_Platform : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             playerInArea = true;
-            indicator.SetActive(true);
+            player.interactIndicator.SetActive(true);
         }
     }
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
+            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             playerInArea = false;
-            indicator.SetActive(false);
+            player.interactIndicator.SetActive(false);
         }
     }
 }
