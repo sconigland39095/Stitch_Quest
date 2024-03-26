@@ -35,12 +35,14 @@ public class Player_Movement : MonoBehaviour
     int bouncy_material_count;
     int sticky_material_count;
 
-    private Rigidbody2D rb;
+    // private -> public so npc can access
+    public Rigidbody2D rb;
     public BoxCollider2D coll;
 
     [SerializeField] private LayerMask jumpableGround;
 
-    private Animator anim;
+    // private -> public so npc can access
+    public Animator anim;
 
     [SerializeField]public GameObject SpawnPoint;
 
@@ -54,7 +56,8 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
 
-    [SerializeField] private AudioSource stitchSoundEffect;
+    // private -> public so npc can access
+    [SerializeField] public AudioSource stitchSoundEffect;
     [SerializeField] private AudioSource attackSoundEffect;
 
     [SerializeField] private int stitchLength;
@@ -70,8 +73,10 @@ public class Player_Movement : MonoBehaviour
 
     // Time delay before player can collect material again
     public float collectTime = 0.5f;
-    bool ifCollecting = false;
-    float collectTimer;
+    // made public so NPC can access
+    public bool ifCollecting = false;
+    // made public so NPC can access
+    public float collectTimer;
 
     // Time delay before player can attack again
     public float attackTime = 0.5f;
@@ -108,7 +113,9 @@ public class Player_Movement : MonoBehaviour
         Attack_Left_Hitbox.SetActive(false);
 
         materialCount.text = "" + material_count;
-
+        standardMaterialCount.text = "" + standard_material_count;
+        bouncyMaterialCount.text = "" + bouncy_material_count;
+        stickyMaterialCount.text = "" + sticky_material_count;
 
         curHealth = maxHealth;
         Physics2D.queriesHitTriggers = false; // Set to false to avoid the ground check hitting triggers

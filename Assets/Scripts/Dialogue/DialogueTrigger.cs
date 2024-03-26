@@ -48,7 +48,16 @@ public class DialogueTrigger : MonoBehaviour
         if (playerInArea && canCompleteQuest) {
             if(Input.GetButtonDown("Fire1")){
                 //player.decrementMaterial(YarnController.YarnType.STICKY);
-                player.Place(YarnController.YarnType.STANDARD);
+                //player.Place(YarnController.YarnType.STANDARD);
+                player.ChangeMaterialCount(-1 * messages[dialogueController.getCurrentMessageIndex()].itemAmount, messages[dialogueController.getCurrentMessageIndex()].yarnType);
+                player.rb.bodyType = RigidbodyType2D.Static;
+                player.ifCollecting = true;
+                player.collectTimer = player.collectTime;
+                player.stitchSoundEffect.Play();
+                player.anim.SetBool("Collecting", true);
+                //isCollecting = true;
+                player.Act = Player_Movement.action.collect;
+
                 spriteRenderer.color = Color.white;
                 questComplete = true;
                 //dialogueBox.SetActive(false);
