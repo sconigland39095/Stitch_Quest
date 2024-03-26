@@ -142635,6 +142635,14 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1209480193652511764, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
+      propertyPath: yarnType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1209480193652511764, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
+      propertyPath: enemyType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1209480193652511764, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
       propertyPath: patrolPoint1
       value: 
       objectReference: {fileID: 1023240638}
@@ -170629,7 +170637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1209480193652511764, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
       propertyPath: enemyType
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1986382505989255315, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
       propertyPath: m_LocalPosition.x
