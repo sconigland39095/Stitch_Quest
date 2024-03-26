@@ -69,6 +69,8 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public GameObject bouncyPlatformPrefab; // Platform
 
+    [SerializeField] public GameObject interactIndicator;
+
     public float jumpTime = 0;
 
     // Time delay before player can collect material again
