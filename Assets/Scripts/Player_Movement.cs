@@ -62,6 +62,10 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public GameObject platformPrefab; // Platform
 
+    [SerializeField] public GameObject stickyPlatformPrefab; // Platform
+
+    [SerializeField] public GameObject bouncyPlatformPrefab; // Platform
+
     public float jumpTime = 0;
 
     // Time delay before player can collect material again
@@ -205,14 +209,26 @@ public class Player_Movement : MonoBehaviour
             // Act = action.jump;
                 jumpTime = 30;
             }
-            /*
-            else if(Input.GetButtonDown("Fire1") && material_count > 0){ // Place a platform at mouse location
+            
+            else if(Input.GetKeyDown("1") && standard_material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
                 // PLAYER SHOULD BE ABLE TO CHOOSE
-                //Place(YarnController.YarnType.STANDARD);
+                Place(YarnController.YarnType.STANDARD);
                 GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
             }
-            */
+            else if(Input.GetKeyDown("2") && bouncy_material_count > 0){ // Place a platform at mouse location
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+                // PLAYER SHOULD BE ABLE TO CHOOSE
+                Place(YarnController.YarnType.BOUNCY);
+                GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if(Input.GetKeyDown("3") && sticky_material_count > 0){ // Place a platform at mouse location
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+                // PLAYER SHOULD BE ABLE TO CHOOSE
+                Place(YarnController.YarnType.STICKY);
+                GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attacking", true);
                 attackSoundEffect.Play();

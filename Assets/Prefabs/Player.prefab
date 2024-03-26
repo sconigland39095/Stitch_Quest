@@ -530,6 +530,8 @@ MonoBehaviour:
   stitchLength: 100
   attackLength: 100
   platformPrefab: {fileID: 6049733295355434672, guid: dbc8e4372a5cb7c44b9b3edd094b53cd, type: 3}
+  stickyPlatformPrefab: {fileID: 6049733295355434672, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
+  bouncyPlatformPrefab: {fileID: 6049733295355434672, guid: 53cbbcd83162d2b4db9c7192425bd5aa, type: 3}
   jumpTime: 0
   collectTime: 0.7
   attackTime: 0.7
