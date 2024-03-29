@@ -23,45 +23,10 @@ public class SettingsMenu : MonoBehaviour
 
     // Start is called before the first frame update
     void Awake() {
-        /*
-        Debug.Log(SceneManager.GetActiveScene().name);
-        if (!(SceneManager.GetActiveScene().name == "Main Menu")) {
-            Debug.Log(transform.root.gameObject.name);
-            //mainMenu.SetActive(false);
-            transform.root.gameObject.SetActive(false);
-        }
-
-        if (instance != null) {
-            Destroy(transform.root.gameObject);
-            return;
-        }
-        
-        instance = this;
-        DontDestroyOnLoad(transform.root.gameObject);
-        */
-        
         Slider[] sliders = FindObjectsOfType<Slider>();
-        //DontDestroyOnLoad(sliders[2]);
-        //DontDestroyOnLoad(sliders[1]);
-        //DontDestroyOnLoad(sliders[0]);
-        /*
-        for (int i = 0; i < sliders.Length; i++) {
-            Debug.Log(i + sliders[i].name);
-        }
-        */
         masterSlider = sliders[2];
-        //audioMixer.GetFloat("MasterVolume", out masterVol);
-        //masterSlider.value = masterVol;
-
         bgSlider = sliders[1];
-        //audioMixer.GetFloat("BGVolume", out bgVol);
-        //bgSlider.value = bgVol;
-
-
         sfxSlider = sliders[0];
-        //audioMixer.GetFloat("SoundEffectVolume", out sfxVol);
-        //sfxSlider.value = sfxVol;
-
 
         settingsMenu.SetActive(false);
     }
@@ -98,7 +63,7 @@ public class SettingsMenu : MonoBehaviour
 
         audioMixer.GetFloat("SoundEffectVolume", out sfxVol);
         sfxSlider.value = sfxVol;
-        Debug.Log(masterVol + " " + bgVol + " " + sfxVol);
+        //Debug.Log(masterVol + " " + bgVol + " " + sfxVol);
     }
     
     /*

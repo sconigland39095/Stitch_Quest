@@ -6,16 +6,11 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] SettingsMenu settingsMenu;
-    public GameObject mainMenu;
     
     // Start is called before the first frame update
     void Start()
     {
         settingsMenu.LoadVolumeOptions();
-        //settingsMenu.isMainMenu = true;
-        //if (SceneManager.GetActiveScene().name != "Main Menu") {
-            //mainMenu.SetActive(false);
-        //}
     }
 
     // Update is called once per frame
