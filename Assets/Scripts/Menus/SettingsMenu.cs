@@ -10,9 +10,9 @@ using UnityEngine.UI;
 
 public class SettingsMenu : MonoBehaviour
 {
-    public static SettingsMenu instance;
+    //public static SettingsMenu instance;
     [SerializeField] GameObject settingsMenu;
-    [SerializeField] GameObject mainMenu;
+    //[SerializeField] GameObject mainMenu;
     public AudioMixer audioMixer;
     static float masterVol;
     Slider masterSlider;
