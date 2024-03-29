@@ -10,27 +10,36 @@ public class PauseMenu : MonoBehaviour
     public static bool gamePaused = false;
     public GameObject pauseScreen;
     [SerializeField] SettingsMenu settingsMenu;
+    public GameObject settingsScreen;
+    bool isSettingsUp = false;
+    public GameObject confirmMainMenuScreen;
+    public GameObject confirmQuitScreen;
+    bool isConfirmUp = false;
+    bool canTogglePauseScreen;
 
     // Start is called before the first frame update
     void Start()
     {
         //settingsMenu.isMainMenu = false;
         pauseScreen.SetActive(false);
+        canTogglePauseScreen = true;
         settingsMenu.LoadVolumeOptions();   
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetButtonDown("Cancel")) {
-        //if(Input.GetKeyDown(KeyCode.KeypadEnter)) {
-            Debug.Log("escape key pressed");
+        if (canTogglePauseScreen) {
+            if (Input.GetButtonDown("Cancel")) {
+            //if(Input.GetKeyDown(KeyCode.KeypadEnter)) {
+                Debug.Log("escape key pressed");
 
-            if(gamePaused) {
-                ResumeGame();
-            }
-            else {
-                PauseGame();
+                if(gamePaused) {
+                    ResumeGame();
+                }
+                else {
+                    PauseGame();
+                }
             }
         }
     }
@@ -49,12 +58,61 @@ public class PauseMenu : MonoBehaviour
         gamePaused = true;
     }
 
+    public void ToggleOptions() {
+        // if the screen is up, want to turn off and allow toggle pause menu
+        if (isSettingsUp) {
+            canTogglePauseScreen = true;
+            settingsScreen.SetActive(false);
+            isSettingsUp = false;
+
+            // bring back pause menu
+            pauseScreen.SetActive(true);
+        }
+        else {
+            canTogglePauseScreen = false;
+            settingsScreen.SetActive(true);
+            isSettingsUp = true;
+
+            // retract pause menu
+            pauseScreen.SetActive(false);
+        }
+        Debug.Log(canTogglePauseScreen);
+    }
+
+    public void ToggleConfirmMainMenu() {
+        if (isConfirmUp) {
+            canTogglePauseScreen = true;
+            confirmMainMenuScreen.SetActive(false);
+            isConfirmUp = false;
+        }
+        else {
+            canTogglePauseScreen = false;
+            confirmMainMenuScreen.SetActive(true);
+            isConfirmUp = true;
+        }
+    }
+
+    public void ToggleConfirmQuit() {
+        if (isConfirmUp) {
+            canTogglePauseScreen = true;
+            confirmQuitScreen.SetActive(false);
+            isConfirmUp = false;
+        }
+        else {
+            canTogglePauseScreen = false;
+            confirmQuitScreen.SetActive(true);
+            isConfirmUp = true;
+        }
+    }
+
     public void ReturnToMainMenu() {
+        confirmMainMenuScreen.SetActive(false);
         SceneManager.LoadScene("Main Menu");
     }
 
     public void QuitQame() {
+        confirmQuitScreen.SetActive(false);
         Debug.Log("Game Exited");
         Application.Quit();
-    } 
+    }
 }
