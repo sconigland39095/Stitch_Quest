@@ -9,11 +9,14 @@ public class PauseMenu : MonoBehaviour
     // static makes this function not changeable by other scripts
     public static bool gamePaused = false;
     public GameObject pauseScreen;
+    [SerializeField] SettingsMenu settingsMenu;
 
     // Start is called before the first frame update
     void Start()
     {
-        pauseScreen.SetActive(false);   
+        //settingsMenu.isMainMenu = false;
+        pauseScreen.SetActive(false);
+        settingsMenu.LoadVolumeOptions();   
     }
 
     // Update is called once per frame
