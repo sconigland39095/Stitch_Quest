@@ -6,13 +6,16 @@ using Pathfinding;
 
 public class EnemyPursue : MonoBehaviour
 {
-    AIPath aiPath;
+    public AIPath aiPath;
+    Enemy_Controller enemyController;
+
     private Rigidbody2D rb;
     SpriteRenderer sprite;
     [SerializeField] Transform startingPosition;
     [SerializeField] BoxCollider2D pursueRange;
     [SerializeField] Player_Movement player;
     bool inPursuit = false;
+    bool wasPursueing = false;
     public float pursuitCooldownTime = 1f;
     float pursuitCooldownTimer;
 
@@ -20,6 +23,7 @@ public class EnemyPursue : MonoBehaviour
     void Start()
     {
         aiPath = GetComponent<AIPath>();
+        enemyController = GetComponent<Enemy_Controller>();
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         //Debug.Log(startingPosition.position);
@@ -37,17 +41,18 @@ public class EnemyPursue : MonoBehaviour
         else if (!player.coll.IsTouching(pursueRange) && inPursuit == true) {
             aiPath.canMove = false;
             inPursuit = false;
+            wasPursueing = true;
             pursuitCooldownTimer = pursuitCooldownTime;
             //Debug.Log(startingPosition.position);
             //rb.transform.position = startingPosition.position;
             //Debug.Log("no touch");
         }
 
-        if (!inPursuit) {
+        if (!inPursuit && wasPursueing) {
             pursuitCooldownTimer -= Time.deltaTime;
             if (pursuitCooldownTimer < 0) {
-                rb.transform.position = startingPosition.position;
-                //Debug.Log("despawn");
+                enemyController.anim.SetBool("isDead", true);
+                Invoke("Respawn", pursuitCooldownTime +0.5f);
             }
         }
 
@@ -59,5 +64,14 @@ public class EnemyPursue : MonoBehaviour
         else {
             sprite.flipX = false;
         }
+    }
+
+    void Respawn() {
+        enemyController.anim.SetBool("isDead", false);
+        rb.transform.position = startingPosition.position;
+        aiPath.canMove = false;
+        inPursuit = false;
+        wasPursueing = false;
+        pursuitCooldownTimer = 0f;
     }
 }

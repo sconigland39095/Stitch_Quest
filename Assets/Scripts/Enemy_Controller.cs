@@ -15,6 +15,8 @@ public class Enemy_Controller : MonoBehaviour
     public EnemyType enemyType;
     // if steals thread, which thread steal
     public YarnController.YarnType yarnType;
+    EnemyPursue enemyPursue;
+    EnemyPatrol enemyPatrol;
 
     public bool playerInArea;
     private Rigidbody2D rb;
@@ -22,7 +24,9 @@ public class Enemy_Controller : MonoBehaviour
 
     private Renderer render;
     private SpriteRenderer sprite;
-    private Animator anim;
+    public Animator anim;
+    float killEnemyTime = 1f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +35,9 @@ public class Enemy_Controller : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         coll = GetComponent<CapsuleCollider2D>();
         render = GetComponent<Renderer>();
+
+        enemyPursue = GetComponent<EnemyPursue>();
+        enemyPatrol = GetComponent<EnemyPatrol>();
     }
 
     // Update is called once per frame
@@ -82,8 +89,20 @@ public class Enemy_Controller : MonoBehaviour
     }
 
     private void die(){ // Where player death is handled, will have animation and respawn later
-        Debug.Log("Enemy death occurs");
-        render.enabled = false;
-        coll.enabled = false;
+        //Debug.Log("Enemy death occurs");
+        //render.enabled = false;
+        //coll.enabled = false;
+
+        if (enemyPursue != null) {
+            enemyPursue.aiPath.maxSpeed = 0;
+        }
+        else if (enemyPatrol != null) {
+            //rb.MovePosition(Vector2.zero);
+            //rb.velocity = new Vector2(0, 0);
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+
+        anim.SetBool("isDead", true);
+        Destroy(this.gameObject, killEnemyTime);
     }
 }
