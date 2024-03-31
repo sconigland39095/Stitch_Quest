@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class EnemyPatrol : MonoBehaviour
 {
+    Enemy_Controller enemyController;
     // For patroling (like a Goomba)
     public GameObject patrolPointLeft;
     public GameObject patrolPointRight;
@@ -20,6 +21,7 @@ public class EnemyPatrol : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        enemyController = GetComponent<Enemy_Controller>();
         //anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();

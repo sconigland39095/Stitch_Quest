@@ -52,6 +52,12 @@ public class EnemyPursue : MonoBehaviour
             pursuitCooldownTimer -= Time.deltaTime;
             if (pursuitCooldownTimer < 0) {
                 enemyController.anim.SetBool("isDead", true);
+                if (sprite.flipX) {
+                    enemyController.anim.SetBool("Right", true);
+                }
+                else {
+                    enemyController.anim.SetBool("Left", true);
+                }
                 Invoke("Respawn", pursuitCooldownTime +0.5f);
             }
         }
@@ -68,6 +74,9 @@ public class EnemyPursue : MonoBehaviour
 
     void Respawn() {
         enemyController.anim.SetBool("isDead", false);
+        enemyController.anim.SetBool("Right", false);
+        enemyController.anim.SetBool("Left", false);
+
         rb.transform.position = startingPosition.position;
         aiPath.canMove = false;
         inPursuit = false;

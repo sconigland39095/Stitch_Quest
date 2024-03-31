@@ -92,16 +92,22 @@ public class Enemy_Controller : MonoBehaviour
         //Debug.Log("Enemy death occurs");
         //render.enabled = false;
         //coll.enabled = false;
+        if (sprite.flipX) {
+            anim.SetBool("Right", true);
+        }
+        else {
+            anim.SetBool("Left", true);
+        }
 
         if (enemyPursue != null) {
             enemyPursue.aiPath.maxSpeed = 0;
         }
         else if (enemyPatrol != null) {
-            //rb.MovePosition(Vector2.zero);
-            //rb.velocity = new Vector2(0, 0);
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            sprite.flipX = false;
         }
 
+        Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
         Destroy(this.gameObject, killEnemyTime);
     }
