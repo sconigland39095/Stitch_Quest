@@ -35,6 +35,8 @@ public class Player_Movement : MonoBehaviour
     int bouncy_material_count;
     int sticky_material_count;
 
+    Platform_Craft platformCraft;
+
     // private -> public so npc can access
     public Rigidbody2D rb;
     public BoxCollider2D coll;
@@ -108,6 +110,7 @@ public class Player_Movement : MonoBehaviour
     // Start is called before the first frame update
     private void Start()
     {
+        platformCraft = GetComponent<Platform_Craft>();
         rb = GetComponent<Rigidbody2D>();
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
@@ -218,24 +221,66 @@ public class Player_Movement : MonoBehaviour
             // Act = action.jump;
                 jumpTime = 30;
             }
-            
+
+            /*
             else if(Input.GetKeyDown("1") && standard_material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
                 // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnController.YarnType.STANDARD);
+                Place(YarnType.STANDARD);
                 GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
             }
             else if(Input.GetKeyDown("2") && bouncy_material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
                 // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnController.YarnType.BOUNCY);
+                Place(YarnType.BOUNCY);
                 GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
             }
             else if(Input.GetKeyDown("3") && sticky_material_count > 0){ // Place a platform at mouse location
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
                 // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnController.YarnType.STICKY);
+                Place(YarnType.STICKY);
                 GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            */
+            else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+
+                Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                
+                // KYLE - need to change how this platform prefab works
+                if (platformCraft.GetCurrentCraftYarn() == YarnType.STANDARD) {
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                        GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                    }
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                        
+                    }
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        
+                    }
+                }
+                else if (platformCraft.GetCurrentCraftYarn() == YarnType.BOUNCY) {
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                        GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                    }
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                        
+                    }
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        
+                    }
+                }
+                else if (platformCraft.GetCurrentCraftYarn() == YarnType.STICKY) {
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                        GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+                    }
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                        
+                    }
+                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        
+                    }
+                }
             }
             
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
@@ -311,7 +356,22 @@ public class Player_Movement : MonoBehaviour
         curHealth = maxHealth;
     }
 
-    public void ChangeMaterialCount(int amount, YarnController.YarnType yarnType) 
+    public int checkMaterial(YarnType yarnType){
+        if (yarnType == YarnType.STANDARD) {
+            return standard_material_count;
+        }
+        else if (yarnType == YarnType.BOUNCY) {
+            return bouncy_material_count;
+        }
+        else if (yarnType == YarnType.STICKY) {
+            return sticky_material_count;
+        }
+        else {
+            return material_count;
+        }
+    }
+
+    public void ChangeMaterialCount(int amount, YarnType yarnType) 
     {
         // no material lost if invincible
         // if take damage
@@ -324,7 +384,7 @@ public class Player_Movement : MonoBehaviour
             materialInvincibleTimer = materialTimeInvincible;
         }
 
-        if (yarnType == YarnController.YarnType.STANDARD && standard_material_count > 0) {
+        if (yarnType == YarnType.STANDARD && standard_material_count > 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -333,7 +393,7 @@ public class Player_Movement : MonoBehaviour
             standard_material_count = Mathf.Clamp(standard_material_count + amount, 0, 100);
             standardMaterialCount.text = "" + standard_material_count;
         }
-        else if (yarnType == YarnController.YarnType.BOUNCY && bouncy_material_count > 0) {
+        else if (yarnType == YarnType.BOUNCY && bouncy_material_count > 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -342,7 +402,7 @@ public class Player_Movement : MonoBehaviour
             bouncy_material_count = Mathf.Clamp(bouncy_material_count + amount, 0, 100);
             bouncyMaterialCount.text = "" + bouncy_material_count;
         }
-        else if (yarnType == YarnController.YarnType.STICKY && sticky_material_count > 0) {
+        else if (yarnType == YarnType.STICKY && sticky_material_count > 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -353,60 +413,46 @@ public class Player_Movement : MonoBehaviour
         }
     }
 
-    public void incrementMaterial(YarnController.YarnType yarnType){
+    public void incrementMaterial(YarnType yarnType){
         material_count++;
         materialCount.text = "" + material_count;
 
         
-        if (yarnType == YarnController.YarnType.STANDARD) {
+        if (yarnType == YarnType.STANDARD) {
             standard_material_count++;
             standardMaterialCount.text = "" + standard_material_count;
         }
-        else if (yarnType == YarnController.YarnType.BOUNCY) {
+        else if (yarnType == YarnType.BOUNCY) {
             bouncy_material_count++;
             bouncyMaterialCount.text = "" + bouncy_material_count;
         }
-        else if (yarnType == YarnController.YarnType.STICKY) {
+        else if (yarnType == YarnType.STICKY) {
             sticky_material_count++;
             stickyMaterialCount.text = "" + sticky_material_count;
         }
     }
 
-    public void decrementMaterial(YarnController.YarnType yarnType){
+    public void decrementMaterial(YarnType yarnType){
         if(material_count > 0){
             material_count--;
             materialCount.text = "" + material_count;
             
-            if (yarnType == YarnController.YarnType.STANDARD) {
+            if (yarnType == YarnType.STANDARD) {
                 standard_material_count--;
                 standardMaterialCount.text = "" + standard_material_count;
             }
-            else if (yarnType == YarnController.YarnType.BOUNCY) {
+            else if (yarnType == YarnType.BOUNCY) {
                 bouncy_material_count--;
                 bouncyMaterialCount.text = "" + bouncy_material_count;
             }
-            else if (yarnType == YarnController.YarnType.STICKY) {
+            else if (yarnType == YarnType.STICKY) {
                 sticky_material_count--;
                 stickyMaterialCount.text = "" + sticky_material_count;
             }
         }
     }
-    public int checkMaterial(YarnController.YarnType yarnType){
-        if (yarnType == YarnController.YarnType.STANDARD) {
-            return standard_material_count;
-        }
-        else if (yarnType == YarnController.YarnType.BOUNCY) {
-            return bouncy_material_count;
-        }
-        else if (yarnType == YarnController.YarnType.STICKY) {
-            return sticky_material_count;
-        }
-        else {
-            return material_count;
-        }
-    }
-
-    public void Collect(YarnController.YarnType yarnType){
+    
+    public void Collect(YarnType yarnType){
         incrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
@@ -417,7 +463,8 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
-    public void Place(YarnController.YarnType yarnType){
+    public void Place(YarnType yarnType, PlatformType platformType){
+        // needs to check if have enough of the yarn
         decrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
@@ -428,7 +475,7 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
-    public void Unravel(YarnController.YarnType yarnType){
+    public void Unravel(YarnType yarnType){
         incrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;

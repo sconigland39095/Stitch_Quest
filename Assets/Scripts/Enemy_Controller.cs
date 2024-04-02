@@ -14,7 +14,7 @@ public class Enemy_Controller : MonoBehaviour
 {
     public EnemyType enemyType;
     // if steals thread, which thread steal
-    public YarnController.YarnType yarnType;
+    public YarnType yarnType;
     EnemyPursue enemyPursue;
     EnemyPatrol enemyPatrol;
 

@@ -37,8 +37,8 @@ public class Platform_remove : MonoBehaviour
                 isSolid = false;
                 indicator.SetActive(false);
             }
-            else if(Input.GetButtonDown("Fire1") && player.checkMaterial(YarnController.YarnType.TOTAL) > 0 && isSolid == false && player.isGrounded()){
-                player.Place(yarnController.GetYarnType());
+            else if(Input.GetButtonDown("Fire1") && player.checkMaterial(YarnType.TOTAL) > 0 && isSolid == false && player.isGrounded()){
+                player.Place(yarnController.GetYarnType(), PlatformType.NONE);
                 coll.enabled = true;
                 render.enabled = true;
                 isSolid = true;

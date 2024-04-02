@@ -133,7 +133,7 @@ public class Message{
     //public string speaker;
     public string message;
     public Sprite neededItem;
-    public YarnController.YarnType yarnType;
+    public YarnType yarnType;
     public int itemAmount = 0;
 }
 
