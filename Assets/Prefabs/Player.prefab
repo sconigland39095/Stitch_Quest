@@ -348,6 +348,7 @@ GameObject:
   - component: {fileID: 5472780236284045712}
   - component: {fileID: 3110018765507158022}
   - component: {fileID: 6674158036922472357}
+  - component: {fileID: 5927539358118645868}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -516,10 +517,12 @@ MonoBehaviour:
   bouncyMaterialCount: {fileID: 0}
   stickyMaterialCount: {fileID: 0}
   material_count: 0
+  rb: {fileID: 0}
   coll: {fileID: 0}
   jumpableGround:
     serializedVersion: 2
     m_Bits: 64
+  anim: {fileID: 0}
   SpawnPoint: {fileID: 0}
   Attack_Right_Hitbox: {fileID: 592366010771097328}
   Attack_Left_Hitbox: {fileID: 2699458862931121521}
@@ -535,6 +538,8 @@ MonoBehaviour:
   interactIndicator: {fileID: 7052416640881019867}
   jumpTime: 0
   collectTime: 0.7
+  ifCollecting: 0
+  collectTimer: 0
   attackTime: 0.7
   ifAttacking: 0
   attackTimer: 0
@@ -769,6 +774,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HookFrequency: 1000000
   HookDampeningRatio: 1
+  ValidGrappleLayer: Grapple Point
+  GrapplePoints: []
   hookShooter: {fileID: 8382998724118753209}
   maxHookFrameCount: 1000
   hitObject: 0
@@ -877,3 +884,38 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!58 &5927539358118645868
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8382998724118753209}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 4

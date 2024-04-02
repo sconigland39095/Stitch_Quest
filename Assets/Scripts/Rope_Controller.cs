@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -11,6 +12,11 @@ public class Rope_Controller : MonoBehaviour
     [SerializeField] float HookFrequency;
 
     [SerializeField] float HookDampeningRatio;
+
+    [SerializeField] string ValidGrappleLayer;
+
+
+    public List<Collider2D> GrapplePoints = new List<Collider2D>();
     public GameObject hookShooter;
 
     private SpringJoint2D hook;
@@ -75,43 +81,76 @@ public class Rope_Controller : MonoBehaviour
     }
 
     void Fire(){
-        Vector3 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-        Vector3 position = hookShooter.transform.position;
-        Vector3 direction = mousePosition - position;
+        //Vector3 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+        Vector2 position = hookShooter.transform.position;
+        //Vector3 direction = mousePosition - position;
 
-        LayerMask ground = LayerMask.GetMask("Ground");
+        LayerMask grapplePoint = LayerMask.GetMask("Grapple Point");
+        //Debug.Log(LayerMask.LayerToName(grapplePoint));
 
-        hit = Physics2D.Raycast(position, direction, 10.0f, ground); //ensures it only grapples to ground
-        
-        //Debug.Log(hit.transform.name);
-        if (hit.collider != null)
-        {
-            SpringJoint2D newHook = hookShooter.AddComponent<SpringJoint2D>();
-            newHook.enableCollision = true;
-            newHook.frequency = HookFrequency;
-            newHook.dampingRatio = HookDampeningRatio;
-            if (hit.transform.gameObject.CompareTag("Object") == true) // Hits an object and connects to it
+        float closest = 10000;
+        Collider2D closestPoint = null;
+        for(int i = 0; i < GrapplePoints.Count; i++){ // Find closest grapple point
+            float dist = Vector2.Distance(GrapplePoints[i].transform.position, position);
+            if (dist < closest){
+                closest = dist;
+                closestPoint = GrapplePoints[i];
+            }
+        }
+        if(closestPoint != null){
+            //Debug.Log(closestPoint.ClosestPoint(position));
+            //Debug.Log(position);
+            Vector2 direction = closestPoint.ClosestPoint(position) - position;
+            //Debug.Log(direction);
+            Vector2 DebugEndpoint = position + (direction.normalized*10.0f);
+            //Debug.DrawLine(position, DebugEndpoint, Color.white, 10.0f);
+
+            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //ensures it only grapples to ground
+            
+            //Debug.Log(hit.transform.name);
+            if (hit.collider != null)
             {
-                hitObject = true;
-                //Debug.Log("Hits object");
-                newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
-                //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
-                newHook.connectedAnchor = Vector2.zero;
-                //newHook.distance = 1;
-            }
-            else { // Hits terrain and connects to point
-                hitObject = false;
-                //Debug.Log("Else bit runs");
-                newHook.connectedAnchor = hit.point;
-            }
-            newHook.autoConfigureDistance = true;
-            
-            
-            newHook.enabled = true;
+                //Debug.Log("Hits something");
+                SpringJoint2D newHook = hookShooter.AddComponent<SpringJoint2D>();
+                newHook.enableCollision = true;
+                newHook.frequency = HookFrequency;
+                newHook.dampingRatio = HookDampeningRatio;
+                if (hit.transform.gameObject.CompareTag("Object") == true) // Hits an object and connects to it
+                {
+                    hitObject = true;
+                    //Debug.Log("Hits object");
+                    newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
+                    //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
+                    newHook.connectedAnchor = Vector2.zero;
+                    //newHook.distance = 1;
+                }
+                else { // Hits terrain and connects to point
+                    hitObject = false;
+                    //Debug.Log("Else bit runs");
+                    newHook.connectedAnchor = hit.point;
+                }
+                newHook.autoConfigureDistance = true;
+                
+                
+                newHook.enabled = true;
 
-            GameObject.DestroyImmediate(hook);
-            hook = newHook;
-            hookFrameCount = 0;
+                GameObject.DestroyImmediate(hook);
+                hook = newHook;
+                hookFrameCount = 0;
+            }
+        }
+    }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        LayerMask layer = other.gameObject.layer;
+        if (LayerMask.LayerToName(layer) == ValidGrappleLayer){
+            GrapplePoints.Add(other);
+        }
+    }
+
+    void OnTriggerExit2D(Collider2D other){
+        if(GrapplePoints.Contains(other)){
+            GrapplePoints.Remove(other);
         }
     }
 }
