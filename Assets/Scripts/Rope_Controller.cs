@@ -26,6 +26,8 @@ public class Rope_Controller : MonoBehaviour
 
     RaycastHit2D hit;
 
+    RaycastHit2D lineOfSightCheck;
+
     public bool hitObject;
 
     public LineRenderer lineRenderer;
@@ -86,13 +88,20 @@ public class Rope_Controller : MonoBehaviour
         //Vector3 direction = mousePosition - position;
 
         LayerMask grapplePoint = LayerMask.GetMask("Grapple Point");
+        LayerMask ground = LayerMask.GetMask("Ground");
         //Debug.Log(LayerMask.LayerToName(grapplePoint));
 
         float closest = 10000;
         Collider2D closestPoint = null;
         for(int i = 0; i < GrapplePoints.Count; i++){ // Find closest grapple point
             float dist = Vector2.Distance(GrapplePoints[i].transform.position, position);
-            if (dist < closest){
+            lineOfSightCheck = Physics2D.Linecast(position, GrapplePoints[i].ClosestPoint(position), ground); // Line of sight check
+            Vector2 direction = GrapplePoints[i].ClosestPoint(position) - position;
+            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //check potential grapple
+            //Debug.Log(lineOfSightCheck);
+            //Debug.Log(hit.transform.name);
+            //Debug.Log(lineOfSightCheck.transform.name);
+            if (dist < closest && lineOfSightCheck.transform == null){
                 closest = dist;
                 closestPoint = GrapplePoints[i];
             }
@@ -102,10 +111,13 @@ public class Rope_Controller : MonoBehaviour
             //Debug.Log(position);
             Vector2 direction = closestPoint.ClosestPoint(position) - position;
             //Debug.Log(direction);
-            Vector2 DebugEndpoint = position + (direction.normalized*10.0f);
+            //Vector2 DebugEndpoint = position + (direction.normalized*10.0f);
             //Debug.DrawLine(position, DebugEndpoint, Color.white, 10.0f);
 
-            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //ensures it only grapples to ground
+            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //ensures it only grapples to valid grapple points
+
+            
+
             
             //Debug.Log(hit.transform.name);
             if (hit.collider != null)

@@ -17,12 +17,11 @@ public class Player_Movement : MonoBehaviour
         attack
     }
     public action Act;
-    /*public enum Direction
+    public enum Direction
     {
         Left,
-        Right,
-        Still
-    }*/
+        Right
+    }
 
     //public bool isCollecting;
     [SerializeField] private Text materialCount;
@@ -105,7 +104,7 @@ public class Player_Movement : MonoBehaviour
     bool materialIfInvincible = false;
     float materialInvincibleTimer;
 
-    //public Direction direction = Direction.Still;
+    public Direction direction;
 
     // Start is called before the first frame update
     private void Start()
@@ -196,10 +195,12 @@ public class Player_Movement : MonoBehaviour
             // Checks for directions and sets appropriate animation bools
             if(dirX > 0f){
                 anim.SetBool("Move_Right", true);
+                direction = Direction.Right;
                 //Act = action.move;
             }
             else if(dirX < 0f){
                 anim.SetBool("Move_Left", true);
+                direction = Direction.Left;
                 //Act = action.move;
             }
             else{
