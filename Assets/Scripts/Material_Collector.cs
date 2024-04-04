@@ -8,13 +8,11 @@ public class Material_Collector : MonoBehaviour
     public bool playerInArea;
     private bool canCollect;
     private SpriteRenderer render;
-
     YarnController yarnController;
-
+    // list of all colliders in a level
+    Collider2D[] colliders;
     [SerializeField] private GameObject indicator;
-
     [SerializeField] private Sprite usedSprite;
-    
     
     // Start is called before the first frame update
     void Start()
@@ -23,8 +21,8 @@ public class Material_Collector : MonoBehaviour
         canCollect = true;
         render = GetComponent<SpriteRenderer>();
         indicator.SetActive(false);
-
         yarnController = GetComponent<YarnController>();
+        colliders = FindObjectsOfType<Collider2D>();
     }
 
     // Update is called once per frame
@@ -54,8 +52,24 @@ public class Material_Collector : MonoBehaviour
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
-            playerInArea = false;
-            indicator.SetActive(false);
+            bool touchingAnyColliders = false;
+            Player_Movement player = other.GetComponent<Player_Movement>();
+            
+            foreach (Collider2D collider in colliders) {
+                //Debug.Log(collider.gameObject.name);
+                // check if the player is still touching a material tree collider.
+                if (collider.gameObject.CompareTag("Material")) {
+                    //Debug.Log(collider.gameObject.name + "is a material tree");
+                    if (player.coll.IsTouching(collider)) {
+                        touchingAnyColliders = true;
+                    }
+                }
+            }
+            
+            if (!touchingAnyColliders) {
+                playerInArea = false;
+                indicator.SetActive(false);
+            }
         }
     }
 }

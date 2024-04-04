@@ -135,6 +135,20 @@ public class Message{
     public Sprite neededItem;
     public YarnType yarnType;
     public int itemAmount = 0;
+    /*
+    public Sprite neededYarn;
+    public YarnType yarnType;
+    public int yarnAmount = 0;
+    public Sprite neededKeyItem;
+    public int keyItemAmount = 0;
+    */
+    public QuestItem[] neededItems;
+}
+
+public class QuestItem {
+    public Sprite itemSprite = null;
+    public YarnType yarnType = YarnType.NONE;
+    public int itemAmount = 0;
 }
 
 /*

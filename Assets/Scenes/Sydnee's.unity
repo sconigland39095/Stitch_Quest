@@ -190495,6 +190495,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sticky - Test Mateiral Collector (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 5347314038862914382, guid: 8c7ef205d41925642a0c6f45714f939b, type: 3}
+      propertyPath: m_TagString
+      value: Material
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -190512,9 +190516,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bouncy - Test Mateiral Collector (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5715347687855320887, guid: 2c500089d422dc644b3ccf857d23d22d, type: 3}
+      propertyPath: m_TagString
+      value: Material
+      objectReference: {fileID: 0}
     - target: {fileID: 6131344154747756150, guid: 2c500089d422dc644b3ccf857d23d22d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -39.34
+      value: -39.87
       objectReference: {fileID: 0}
     - target: {fileID: 6131344154747756150, guid: 2c500089d422dc644b3ccf857d23d22d, type: 3}
       propertyPath: m_LocalPosition.y
