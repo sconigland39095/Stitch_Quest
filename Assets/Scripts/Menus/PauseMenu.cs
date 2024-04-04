@@ -20,10 +20,15 @@ public class PauseMenu : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //settingsMenu.isMainMenu = false;
         pauseScreen.SetActive(false);
+        //settingsScreen.SetActive(false);
+        confirmMainMenuScreen.SetActive(false);
+        confirmQuitScreen.SetActive(false);
+
         canTogglePauseScreen = true;
-        settingsMenu.LoadVolumeOptions();   
+        settingsMenu.LoadVolumeOptions();
+        // to unpause the game, if reloading scene
+        ResumeGame();   
     }
 
     // Update is called once per frame
@@ -31,7 +36,6 @@ public class PauseMenu : MonoBehaviour
     {
         if (canTogglePauseScreen) {
             if (Input.GetButtonDown("Cancel")) {
-            //if(Input.GetKeyDown(KeyCode.KeypadEnter)) {
                 Debug.Log("escape key pressed");
 
                 if(gamePaused) {
@@ -106,12 +110,12 @@ public class PauseMenu : MonoBehaviour
     }
 
     public void ReturnToMainMenu() {
-        confirmMainMenuScreen.SetActive(false);
+        //confirmMainMenuScreen.SetActive(false);
         SceneManager.LoadScene("Main Menu");
     }
 
     public void QuitQame() {
-        confirmQuitScreen.SetActive(false);
+        //confirmQuitScreen.SetActive(false);
         Debug.Log("Game Exited");
         Application.Quit();
     }

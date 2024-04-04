@@ -105,7 +105,18 @@ public class Player_Movement : MonoBehaviour
     float materialInvincibleTimer;
 
     public Direction direction;
+/*
+    public static Player_Movement playerInstance;
+    void Awake() {
+        if (playerInstance != null) {
+            Destroy(gameObject);
+            return;
+        }
 
+        playerInstance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+*/
     // Start is called before the first frame update
     private void Start()
     {

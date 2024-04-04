@@ -24,6 +24,9 @@ public class SettingsMenu : MonoBehaviour
     // Start is called before the first frame update
     void Awake() {
         Slider[] sliders = FindObjectsOfType<Slider>();
+        foreach (Slider slider in sliders) {
+            Debug.Log(slider.name);
+        }
         masterSlider = sliders[2];
         bgSlider = sliders[1];
         sfxSlider = sliders[0];

@@ -187769,7 +187769,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
   m_PrefabInstance: {fileID: 8516467466872602525}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1039332065}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 90c5a31d0854f344c8ce98ed21468a26, type: 3}
@@ -188315,23 +188315,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7052416640881019867, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
   m_PrefabInstance: {fileID: 8516467466872602525}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1039332065 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8382998724118753209, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-  m_PrefabInstance: {fileID: 8516467466872602525}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1039332066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1039332065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 170e7298334d81f488fa1511f3797e4c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1048204971
 GameObject:
   m_ObjectHideFlags: 0
@@ -191126,10 +191109,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 776383327}
     - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: material_count
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: bouncyMaterialCount
       value: 
       objectReference: {fileID: 516699339}
@@ -191141,17 +191120,13 @@ PrefabInstance:
       propertyPath: standardMaterialCount
       value: 
       objectReference: {fileID: 1422962609}
-    - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: standard_material_count
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6734219130893331706, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.69
       objectReference: {fileID: 0}
     - target: {fileID: 6734219130893331706, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 7.6
+      value: 7.66
       objectReference: {fileID: 0}
     - target: {fileID: 6734219130893331706, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -191192,10 +191167,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8382998724118753209, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1039332066}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
 --- !u!1 &8561220568382820960 stripped
 GameObject:
@@ -191390,6 +191362,10 @@ PrefabInstance:
     - target: {fileID: 5789789507200755798, guid: 595555c1c6245c845ab76b206d73734b, type: 3}
       propertyPath: m_Name
       value: Pause Screen
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789789507200755798, guid: 595555c1c6245c845ab76b206d73734b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9047684592288513752, guid: 595555c1c6245c845ab76b206d73734b, type: 3}
       propertyPath: m_Pivot.x

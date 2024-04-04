@@ -349,6 +349,7 @@ GameObject:
   - component: {fileID: 3110018765507158022}
   - component: {fileID: 6674158036922472357}
   - component: {fileID: 5927539358118645868}
+  - component: {fileID: 1522769858522304464}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -517,8 +518,8 @@ MonoBehaviour:
   bouncyMaterialCount: {fileID: 0}
   stickyMaterialCount: {fileID: 0}
   material_count: 0
-  rb: {fileID: 0}
-  coll: {fileID: 0}
+  rb: {fileID: 7383069103144083635}
+  coll: {fileID: 1357979375116970759}
   jumpableGround:
     serializedVersion: 2
     m_Bits: 64
@@ -547,6 +548,7 @@ MonoBehaviour:
   maxHealth: 3
   playerTimeInvincible: 0.5
   materialTimeInvincible: 1
+  direction: 0
 --- !u!95 &937150090621960446
 Animator:
   serializedVersion: 5
@@ -919,3 +921,15 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 4
+--- !u!114 &1522769858522304464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8382998724118753209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 170e7298334d81f488fa1511f3797e4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
