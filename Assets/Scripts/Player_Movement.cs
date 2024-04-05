@@ -109,6 +109,8 @@ public class Player_Movement : MonoBehaviour
     float materialInvincibleTimer;
 
     public Direction direction;
+
+    public Vector3 animScale;
 /*
     public static Player_Movement playerInstance;
     void Awake() {
@@ -130,6 +132,7 @@ public class Player_Movement : MonoBehaviour
         anim = GetComponent<Animator>();
         Attack_Right_Hitbox.SetActive(false);
         Attack_Left_Hitbox.SetActive(false);
+        direction = Direction.Right;
 
         materialCount.text = "" + material_count;
         standardMaterialCount.text = "" + standard_material_count;
@@ -199,15 +202,13 @@ public class Player_Movement : MonoBehaviour
         if (ifAttacking)  {
             float dirX = 0;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
-            anim.SetBool("Move_Left", false);
-            anim.SetBool("Move_Right", false);
+            anim.SetBool("Move", false);
             anim.SetBool("Attacking", true);
         }
         else if (ifCollecting) {
             float dirX = 0;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
-            anim.SetBool("Move_Left", false);
-            anim.SetBool("Move_Right", false);
+            anim.SetBool("Move", false);
             anim.SetBool("Collecting", true);
         }
         else {
@@ -216,18 +217,23 @@ public class Player_Movement : MonoBehaviour
 
             // Checks for directions and sets appropriate animation bools
             if(dirX > 0f){
-                anim.SetBool("Move_Right", true);
+                anim.SetBool("Move", true);
+                if(direction == Direction.Left){ // Direction is changing
+                    Flip();
+                }
                 direction = Direction.Right;
                 //Act = action.move;
             }
             else if(dirX < 0f){
-                anim.SetBool("Move_Left", true);
+                anim.SetBool("Move", true);
+                if(direction == Direction.Right){ // Direction is changing
+                    Flip();
+                }
                 direction = Direction.Left;
                 //Act = action.move;
             }
             else{
-                anim.SetBool("Move_Left", false);
-                anim.SetBool("Move_Right", false);
+                anim.SetBool("Move", false);
                 //Act = action.idle;
             }
         }
@@ -313,12 +319,19 @@ public class Player_Movement : MonoBehaviour
                 ifAttacking = true;
                 canMove = false;
                 attackTimer = attackTime;
-                if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
+                // Check which direction to attack in
+                if(direction == Direction.Right){
+                    Attack_Right_Hitbox.SetActive(true);
+                }
+                else if(direction == Direction.Left){
+                    Attack_Left_Hitbox.SetActive(true);
+                }
+                /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
                     Attack_Right_Hitbox.SetActive(true);
                 }
                 else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
                     Attack_Left_Hitbox.SetActive(true);
-                }
+                }*/
             }
 
             /*
@@ -514,5 +527,11 @@ public class Player_Movement : MonoBehaviour
     }
     public void changeJumpHeight(float factor){ // Adjusts jump height when on certain platforms
         jumpForce = jumpForce * factor;
+    }
+
+    public void Flip(){ // Flip animation 
+        animScale = transform.localScale;
+        animScale.x *= -1;
+        transform.localScale = animScale;
     }
 }
