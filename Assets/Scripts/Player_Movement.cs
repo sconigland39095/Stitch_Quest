@@ -24,6 +24,9 @@ public class Player_Movement : MonoBehaviour
         Right
     }
 
+    // Player Inventory for Key Items
+    public List<string> keyItemInventory = new List<string>();
+
     //public bool isCollecting;
     [SerializeField] private Text materialCount;
     [SerializeField] private Text standardMaterialCount;
@@ -34,10 +37,6 @@ public class Player_Movement : MonoBehaviour
     int standard_material_count;
     int bouncy_material_count;
     int sticky_material_count;
-
-    // public List<GameObject> MyGem = new List<GameObject>()
-
-    public List<string> keyItemInventory = new List<string>();
 
     Platform_Craft platformCraft;
 
@@ -196,13 +195,20 @@ public class Player_Movement : MonoBehaviour
         }
 
         // Checks for horizontal movement and applies it
-        // as long as player isn't attacking
-        if (ifAttacking) {
+        // as long as player isn't attacking (or collecting)
+        if (ifAttacking)  {
             float dirX = 0;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
             anim.SetBool("Move_Left", false);
             anim.SetBool("Move_Right", false);
             anim.SetBool("Attacking", true);
+        }
+        else if (ifCollecting) {
+            float dirX = 0;
+            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            anim.SetBool("Move_Left", false);
+            anim.SetBool("Move_Right", false);
+            anim.SetBool("Collecting", true);
         }
         else {
             float dirX = Input.GetAxisRaw("Horizontal");
