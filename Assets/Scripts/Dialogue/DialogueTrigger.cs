@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 
@@ -49,7 +50,22 @@ public class DialogueTrigger : MonoBehaviour
             if(Input.GetButtonDown("Fire1")){
                 //player.decrementMaterial(YarnController.YarnType.STICKY);
                 //player.Place(YarnController.YarnType.STANDARD);
-                player.ChangeMaterialCount(-1 * messages[dialogueController.getCurrentMessageIndex()].itemAmount, messages[dialogueController.getCurrentMessageIndex()].yarnType);
+                foreach (QuestItem questItem in messages[dialogueController.getCurrentMessageIndex()].neededItems) {
+                    // removing yarn
+                    if (questItem.yarnType != YarnType.NONE) {
+                        player.ChangeMaterialCount(-1 * questItem.itemAmount, questItem.yarnType);
+                    }
+                    // removing key item
+                    else {
+                        player.keyItemInventory.Remove(questItem.itemName);
+                        //foreach (string inventoryItemName in player.keyItemInventory) {
+                            //if (inventoryItemName == questItem.itemName) {
+                                //player.keyItemInventory.Remove(inventoryItemName);
+                            //}
+                        //}
+                    }
+                }
+                
                 player.rb.bodyType = RigidbodyType2D.Static;
                 player.ifCollecting = true;
                 player.collectTimer = player.collectTime;
@@ -101,11 +117,35 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (!questComplete) {
             if(other.CompareTag("Player")) {
-                if (messages[dialogueController.getCurrentMessageIndex()].itemAmount <= player.checkMaterial(messages[dialogueController.getCurrentMessageIndex()].yarnType)) {
+                bool hasNeededItems = true;
+                foreach (QuestItem questItem in messages[dialogueController.getCurrentMessageIndex()].neededItems) {
+                    // if checking the yarn amount request
+                    if (questItem.yarnType != YarnType.NONE) {
+                        // if the player don't have enough yarn of a specfic type
+                        if (!(questItem.itemAmount <= player.checkMaterial(questItem.yarnType))) {
+                            hasNeededItems = false;
+                        }
+                    }
+                    // if checking the key item request
+                    else {
+                        hasNeededItems = false;
+                        foreach (string inventoryItemName in player.keyItemInventory) {
+                            if (inventoryItemName == questItem.itemName) {
+                                hasNeededItems = true;
+                            }
+                        }
+                    }
+                }
+
+                //if (messages[dialogueController.getCurrentMessageIndex()].itemAmount <= player.checkMaterial(messages[dialogueController.getCurrentMessageIndex()].yarnType)) {
+                if (hasNeededItems) {
                     indicator.SetActive(true);
                     canCompleteQuest = true;
-                } 
+                }
             }
+        }
+        else {
+            indicator.SetActive(false);
         }
     }
 
@@ -132,20 +172,12 @@ public class Message{
     //public int actorID;
     //public string speaker;
     public string message;
-    public Sprite neededItem;
-    public YarnType yarnType;
-    public int itemAmount = 0;
-    /*
-    public Sprite neededYarn;
-    public YarnType yarnType;
-    public int yarnAmount = 0;
-    public Sprite neededKeyItem;
-    public int keyItemAmount = 0;
-    */
     public QuestItem[] neededItems;
 }
 
+[Serializable]
 public class QuestItem {
+    public string itemName = null;
     public Sprite itemSprite = null;
     public YarnType yarnType = YarnType.NONE;
     public int itemAmount = 0;

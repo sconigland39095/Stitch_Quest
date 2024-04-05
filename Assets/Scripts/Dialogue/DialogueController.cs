@@ -48,8 +48,8 @@ public class DialogueController : MonoBehaviour
         messageText.text = msgToDisplay.message;
         //actorName.text = currentActors[curMsgIndex].name;
 
-        if (msgToDisplay.itemAmount > 0) {
-            neededItem.sprite = msgToDisplay.neededItem;
+        if (msgToDisplay.neededItems != null) {
+            neededItem.sprite = msgToDisplay.neededItems[0].itemSprite;
         }
         else {
             neededItem.sprite = null;

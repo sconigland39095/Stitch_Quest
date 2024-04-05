@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 //using System.Diagnostics;
@@ -33,6 +34,10 @@ public class Player_Movement : MonoBehaviour
     int standard_material_count;
     int bouncy_material_count;
     int sticky_material_count;
+
+    // public List<GameObject> MyGem = new List<GameObject>()
+
+    public List<string> keyItemInventory = new List<string>();
 
     Platform_Craft platformCraft;
 
