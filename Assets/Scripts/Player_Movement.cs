@@ -74,6 +74,18 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public GameObject bouncyPlatformPrefab; // Platform
 
+    [SerializeField] public GameObject donutPlatformPrefab;
+
+    [SerializeField] public GameObject stickyDonutPlatformPrefab;
+
+    [SerializeField] public GameObject bouncyDonutPlatformPrefab;
+
+    [SerializeField] public GameObject trianglePlatformPrefab;
+
+    [SerializeField] public GameObject stickyTrianglePlatformPrefab;
+
+    [SerializeField] public GameObject bouncyTrianglePlatformPrefab;
+
     [SerializeField] public GameObject interactIndicator;
 
     public float jumpTime = 0;
@@ -282,10 +294,10 @@ public class Player_Movement : MonoBehaviour
                         GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
                     }
                     else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        
+                        GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
                     }
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
                     }
                 }
                 else if (platformCraft.GetCurrentCraftYarn() == YarnType.BOUNCY) {
@@ -293,10 +305,10 @@ public class Player_Movement : MonoBehaviour
                         GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
                     }
                     else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        
+                        GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
                     }
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
                     }
                 }
                 else if (platformCraft.GetCurrentCraftYarn() == YarnType.STICKY) {
@@ -304,10 +316,10 @@ public class Player_Movement : MonoBehaviour
                         GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
                     }
                     else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        
+                        GameObject Platform = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
                     }
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        
+                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                        GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
                     }
                 }
             }

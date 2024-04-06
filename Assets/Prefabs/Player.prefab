@@ -537,6 +537,12 @@ MonoBehaviour:
   platformPrefab: {fileID: 6049733295355434672, guid: dbc8e4372a5cb7c44b9b3edd094b53cd, type: 3}
   stickyPlatformPrefab: {fileID: 6049733295355434672, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
   bouncyPlatformPrefab: {fileID: 6049733295355434672, guid: 53cbbcd83162d2b4db9c7192425bd5aa, type: 3}
+  donutPlatformPrefab: {fileID: 4080438074899601348, guid: bad712913471b374e80d31007201d096, type: 3}
+  stickyDonutPlatformPrefab: {fileID: 4061982395137875727, guid: cab2b50ae4eedb24dba706f971e377df, type: 3}
+  bouncyDonutPlatformPrefab: {fileID: 4061982395137875727, guid: 58fbcd9cf39b83246ba8d624ba416f21, type: 3}
+  trianglePlatformPrefab: {fileID: 4080438074899601348, guid: de296769930e8ce42bd408ab0c00e6bb, type: 3}
+  stickyTrianglePlatformPrefab: {fileID: 4080438074899601348, guid: 35e7b93a0e166004c9b1487ee81c175d, type: 3}
+  bouncyTrianglePlatformPrefab: {fileID: 4080438074899601348, guid: c575f750ada0c814688fb661dec9931e, type: 3}
   interactIndicator: {fileID: 7052416640881019867}
   jumpTime: 0
   collectTime: 0.7
