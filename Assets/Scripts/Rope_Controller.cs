@@ -44,6 +44,9 @@ public class Rope_Controller : MonoBehaviour
             Fire();
         }
         else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
+            if (hit.transform.gameObject.CompareTag("Object") == true){
+                hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
+            }
             hookFrameCount = maxHookFrameCount;
         }
     }
@@ -132,6 +135,7 @@ public class Rope_Controller : MonoBehaviour
                     hitObject = true;
                     //Debug.Log("Hits object");
                     newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
+                    hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Grabbed();
                     //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
                     newHook.connectedAnchor = Vector2.zero;
                     //newHook.distance = 1;

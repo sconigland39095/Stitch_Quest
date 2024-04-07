@@ -109,7 +109,6 @@ public class Player_Movement : MonoBehaviour
     public int GetCurHealth() {
         return curHealth;
     }
-
     // Player Invincibility (for enemy taking health from player)
     public float playerTimeInvincible = 0.5f;
     bool playerIfInvincible = false;
@@ -184,12 +183,15 @@ public class Player_Movement : MonoBehaviour
         }
 
         if(collectTimer == 0 && Act == action.collect){
-            anim.SetBool("Collecting", false);
+            anim.SetBool("Stitch_Normal", false);
+            anim.SetBool("Stitch_Sticky", false);
+            anim.SetBool("Stitch_Bouncy", false);
+            //anim.SetBool("Collecting", false);
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
         }
         if(attackTimer == 0 && Act == action.attack){
-            anim.SetBool("Attacking", false);
+            anim.SetBool("Attack", false);
             Act = action.idle;
             Attack_Right_Hitbox.SetActive(false);
             Attack_Left_Hitbox.SetActive(false);
@@ -215,13 +217,13 @@ public class Player_Movement : MonoBehaviour
             float dirX = 0;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
             anim.SetBool("Move", false);
-            anim.SetBool("Attacking", true);
+            anim.SetBool("Attack", true);
         }
         else if (ifCollecting) {
             float dirX = 0;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
             anim.SetBool("Move", false);
-            anim.SetBool("Collecting", true);
+            //anim.SetBool("Collecting", true);
         }
         else {
             float dirX = Input.GetAxisRaw("Horizontal");
@@ -325,7 +327,7 @@ public class Player_Movement : MonoBehaviour
             }
             
             else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
-                anim.SetBool("Attacking", true);
+                anim.SetBool("Attack", true);
                 attackSoundEffect.Play();
                 Act = action.attack;
                 ifAttacking = true;
@@ -375,6 +377,7 @@ public class Player_Movement : MonoBehaviour
     {
         // if take damage
         if (amount < 0) {
+            //anim.SetBool("Hurt", true);
             if (playerIfInvincible) {
                 return;
             }
@@ -395,11 +398,14 @@ public class Player_Movement : MonoBehaviour
 
     public void die(){ // Where player death is handled, will have animation and respawn later
         Debug.Log("Death occurs");
+        anim.SetBool("Death", true);
         rb.bodyType = RigidbodyType2D.Static;
-        Respawn();
+        Invoke("Respawn", 3);
+        //Respawn();
     }
 
     private void Respawn(){
+        anim.SetBool("Death", false);
         rb.transform.position = SpawnPoint.transform.position;
         rb.bodyType = RigidbodyType2D.Dynamic;
         curHealth = maxHealth;
@@ -507,7 +513,15 @@ public class Player_Movement : MonoBehaviour
         ifCollecting = true;
         collectTimer = collectTime;
         stitchSoundEffect.Play();
-        anim.SetBool("Collecting", true);
+        if(yarnType == YarnType.STANDARD){
+            anim.SetBool("Stitch_Normal", true);
+        }
+        else if(yarnType == YarnType.STICKY){
+            anim.SetBool("Stitch_Sticky", true);
+        }
+        else if(yarnType == YarnType.BOUNCY){
+            anim.SetBool("Stitch_Bouncy", true);
+        }
         //isCollecting = true;
         Act = action.collect;
     }
@@ -519,7 +533,15 @@ public class Player_Movement : MonoBehaviour
         ifCollecting = true;
         collectTimer = collectTime;
         stitchSoundEffect.Play();
-        anim.SetBool("Collecting", true);
+        if(yarnType == YarnType.STANDARD){
+            anim.SetBool("Stitch_Normal", true);
+        }
+        else if(yarnType == YarnType.STICKY){
+            anim.SetBool("Stitch_Sticky", true);
+        }
+        else if(yarnType == YarnType.BOUNCY){
+            anim.SetBool("Stitch_Bouncy", true);
+        }
         //isCollecting = true;
         Act = action.collect;
     }
@@ -530,7 +552,15 @@ public class Player_Movement : MonoBehaviour
         ifCollecting = true;
         collectTimer = collectTime;
         stitchSoundEffect.Play();
-        anim.SetBool("Collecting", true);
+        if(yarnType == YarnType.STANDARD){
+            anim.SetBool("Stitch_Normal", true);
+        }
+        else if(yarnType == YarnType.STICKY){
+            anim.SetBool("Stitch_Sticky", true);
+        }
+        else if(yarnType == YarnType.BOUNCY){
+            anim.SetBool("Stitch_Bouncy", true);
+        }
         //isCollecting = true;
         Act = action.collect;
     }

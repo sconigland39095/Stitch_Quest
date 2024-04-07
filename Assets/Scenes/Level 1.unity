@@ -190749,14 +190749,6 @@ PrefabInstance:
       value: Test Grapple Point
       objectReference: {fileID: 0}
     - target: {fileID: 8814320490730250088, guid: e1aa56d0453918040b434d7af0425f0c, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5848
-      objectReference: {fileID: 0}
-    - target: {fileID: 8814320490730250088, guid: e1aa56d0453918040b434d7af0425f0c, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.6448
-      objectReference: {fileID: 0}
-    - target: {fileID: 8814320490730250088, guid: e1aa56d0453918040b434d7af0425f0c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.05
       objectReference: {fileID: 0}
