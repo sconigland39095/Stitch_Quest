@@ -331,13 +331,14 @@ public class Player_Movement : MonoBehaviour
                 ifAttacking = true;
                 canMove = false;
                 attackTimer = attackTime;
+                //Debug.Log(direction);
                 // Check which direction to attack in
-                if(direction == Direction.Right){
-                    Attack_Right_Hitbox.SetActive(true);
-                }
-                else if(direction == Direction.Left){
-                    Attack_Left_Hitbox.SetActive(true);
-                }
+                //if(direction == Direction.Right){
+                Attack_Right_Hitbox.SetActive(true);
+                //}
+                //else if(direction == Direction.Left){
+                //    Attack_Left_Hitbox.SetActive(true);
+                //}
                 /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
                     Attack_Right_Hitbox.SetActive(true);
                 }
