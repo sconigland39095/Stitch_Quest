@@ -22,7 +22,7 @@ public class Material_Collector : MonoBehaviour
         render = GetComponent<SpriteRenderer>();
         indicator.SetActive(false);
         yarnController = GetComponent<YarnController>();
-        colliders = FindObjectsOfType<Collider2D>();
+        //colliders = FindObjectsOfType<Collider2D>();
     }
 
     // Update is called once per frame
@@ -54,6 +54,7 @@ public class Material_Collector : MonoBehaviour
         {
             bool touchingAnyColliders = false;
             Player_Movement player = other.GetComponent<Player_Movement>();
+            colliders = FindObjectsOfType<Collider2D>();
             
             foreach (Collider2D collider in colliders) {
                 //Debug.Log(collider.gameObject.name);
