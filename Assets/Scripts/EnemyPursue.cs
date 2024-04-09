@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Pathfinding;
+using UnityEditor;
 //using System.Diagnostics;
 
 public class EnemyPursue : MonoBehaviour
@@ -69,6 +70,18 @@ public class EnemyPursue : MonoBehaviour
         // moving left
         else {
             sprite.flipX = false;
+            if (enemyController.hasYarn) {
+                if (enemyController.yarnType == YarnType.STANDARD) {
+                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowpink.png", typeof(Sprite));
+                }
+                else if (enemyController.yarnType == YarnType.BOUNCY) {
+                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowmint.png", typeof(Sprite));
+                }
+                else if (enemyController.yarnType == YarnType.STICKY) {
+                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowyellow.png", typeof(Sprite));
+                }
+                enemyController.leftYarn.sprite = null;
+            }
         }
     }
 
