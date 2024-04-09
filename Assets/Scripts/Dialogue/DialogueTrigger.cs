@@ -13,6 +13,7 @@ Goals:
 */
 public class DialogueTrigger : MonoBehaviour
 {
+    Animator anim;
     public DialogueController dialogueController;
     public GameObject dialogueBox;
     public Player_Movement player;
@@ -36,6 +37,7 @@ public class DialogueTrigger : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        anim = GetComponent<Animator>();
         dialogueBox.SetActive(false);
         //curMsgIndex = 0;
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -74,7 +76,8 @@ public class DialogueTrigger : MonoBehaviour
                 //isCollecting = true;
                 player.Act = Player_Movement.action.collect;
 
-                spriteRenderer.color = Color.white;
+                //spriteRenderer.color = Color.white;
+                anim.SetBool("isHealed", true);
                 questComplete = true;
                 //dialogueBox.SetActive(false);
                 dialogueController.NextMessage();
@@ -117,23 +120,43 @@ public class DialogueTrigger : MonoBehaviour
     {
         if (!questComplete) {
             if(other.CompareTag("Player")) {
+                int curItemListCount = 0;
+                int maxItemListCount = messages[dialogueController.getCurrentMessageIndex()].neededItems.Length;
+                List<bool> inventoryCheckList = new List<bool>();
+                for (int i = 0; i < maxItemListCount; i++) {
+                    inventoryCheckList.Add(false);
+                }
                 bool hasNeededItems = true;
+
                 foreach (QuestItem questItem in messages[dialogueController.getCurrentMessageIndex()].neededItems) {
                     // if checking the yarn amount request
                     if (questItem.yarnType != YarnType.NONE) {
                         // if the player don't have enough yarn of a specfic type
-                        if (!(questItem.itemAmount <= player.checkMaterial(questItem.yarnType))) {
-                            hasNeededItems = false;
+                        //Debug.Log(questItem.itemAmount + " " + player.checkMaterial(questItem.yarnType));
+                        if (player.checkMaterial(questItem.yarnType) >= questItem.itemAmount) {
+                            //Debug.Log("item trigger");
+                            inventoryCheckList[curItemListCount] = true;
+                            //hasNeededItems = false;
                         }
+                        //Debug.Log(hasNeededItems);
                     }
                     // if checking the key item request
                     else {
-                        hasNeededItems = false;
+                        //hasNeededItems = false;
                         foreach (string inventoryItemName in player.keyItemInventory) {
                             if (inventoryItemName == questItem.itemName) {
-                                hasNeededItems = true;
+                                //Debug.Log("item trigger - key");
+                                //hasNeededItems = true;
+                                inventoryCheckList[curItemListCount] = true;
                             }
                         }
+                    }
+                    curItemListCount += 1;
+                }
+
+                foreach (bool boolean in inventoryCheckList) {
+                    if (boolean == false) {
+                        hasNeededItems = false;
                     }
                 }
 

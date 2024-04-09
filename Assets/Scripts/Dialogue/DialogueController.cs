@@ -48,6 +48,7 @@ public class DialogueController : MonoBehaviour
         messageText.text = msgToDisplay.message;
         //actorName.text = currentActors[curMsgIndex].name;
 
+        /*
         if (msgToDisplay.neededItems != null) {
             neededItem.sprite = msgToDisplay.neededItems[0].itemSprite;
         }
@@ -55,6 +56,7 @@ public class DialogueController : MonoBehaviour
             neededItem.sprite = null;
             neededItem.color = Color.white;
         }
+        */
     }
 
     public void NextMessage() {
