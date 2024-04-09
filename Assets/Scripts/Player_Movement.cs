@@ -157,6 +157,12 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        if(isGrounded()){
+            anim.SetBool("Grounded", true);
+        }
+        else{
+            anim.SetBool("Grounded", false);
+        }
         //Debug.Log(collectTime);
         //Debug.Log(jumpTime);
         //Debug.Log(isCollecting);

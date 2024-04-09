@@ -9,6 +9,7 @@ using UnityEngine;
 public class Rope_Controller : MonoBehaviour
 {
 
+    public Animator anim;
     [SerializeField] float HookFrequency;
 
     [SerializeField] float HookDampeningRatio;
@@ -34,7 +35,7 @@ public class Rope_Controller : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -42,11 +43,13 @@ public class Rope_Controller : MonoBehaviour
     {
         if(Input.GetMouseButtonDown(0)){
             Fire();
+            anim.SetBool("Swinging", true);
         }
         else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
             if (hit.transform.gameObject.CompareTag("Object") == true){
                 hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
             }
+            anim.SetBool("Swinging", false);
             hookFrameCount = maxHookFrameCount;
         }
     }
