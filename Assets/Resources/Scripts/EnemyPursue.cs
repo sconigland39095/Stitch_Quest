@@ -72,13 +72,13 @@ public class EnemyPursue : MonoBehaviour
             sprite.flipX = false;
             if (enemyController.hasYarn) {
                 if (enemyController.yarnType == YarnType.STANDARD) {
-                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowpink.png", typeof(Sprite));
+                    enemyController.rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowpink.png");
                 }
                 else if (enemyController.yarnType == YarnType.BOUNCY) {
-                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowmint.png", typeof(Sprite));
+                    enemyController.rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowmint.png");
                 }
                 else if (enemyController.yarnType == YarnType.STICKY) {
-                    enemyController.rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowyellow.png", typeof(Sprite));
+                    enemyController.rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowyellow.png");
                 }
                 enemyController.leftYarn.sprite = null;
             }

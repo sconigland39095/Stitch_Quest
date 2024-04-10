@@ -83,13 +83,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = true;
                 if (yarnType == YarnType.STANDARD) {
-                    leftYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowpink.png", typeof(Sprite));
+                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowpink.png");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    leftYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowmint.png", typeof(Sprite));
+                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowmint.png");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    leftYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowyellow.png", typeof(Sprite));
+                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowyellow.png");
                 }
                 rightYarn.sprite = null;
             }
@@ -98,13 +98,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = false;
                 if (yarnType == YarnType.STANDARD) {
-                    rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowpink.png", typeof(Sprite));
+                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowpink.png");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowmint.png", typeof(Sprite));
+                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowmint.png");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    rightYarn.sprite = (Sprite)AssetDatabase.LoadAssetAtPath("Assets/Sprites/Enemies/yarnballshadowyellow.png", typeof(Sprite));
+                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowyellow.png");
                 }
                 leftYarn.sprite = null;
             }

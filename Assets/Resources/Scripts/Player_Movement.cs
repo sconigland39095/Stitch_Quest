@@ -55,7 +55,7 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public GameObject Attack_Left_Hitbox;
 
-    private float dirX = 0f;
+   // private float dirX = 0f;
     
     // Defines move speed and jump force
     [SerializeField] private float moveSpeed;
