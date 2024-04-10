@@ -143,12 +143,18 @@ public class DialogueTrigger : MonoBehaviour
                     // if checking the key item request
                     else {
                         //hasNeededItems = false;
+                        int itemCounter = 0;
                         foreach (string inventoryItemName in player.keyItemInventory) {
                             if (inventoryItemName == questItem.itemName) {
                                 //Debug.Log("item trigger - key");
                                 //hasNeededItems = true;
-                                inventoryCheckList[curItemListCount] = true;
+                                itemCounter += 1;
+                                //inventoryCheckList[curItemListCount] = true;
                             }
+                        }
+
+                        if (itemCounter >= questItem.itemAmount) {
+                            inventoryCheckList[curItemListCount] = true; 
                         }
                     }
                     curItemListCount += 1;

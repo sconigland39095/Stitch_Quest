@@ -265,7 +265,7 @@ Transform:
   m_GameObject: {fileID: 7157292867969910986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: 0, y: 2.53, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -782,6 +782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6af3eca5a20d6ce4b9ffbb0543765954, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  anim: {fileID: 0}
   HookFrequency: 1000000
   HookDampeningRatio: 1
   ValidGrappleLayer: Grapple Point
