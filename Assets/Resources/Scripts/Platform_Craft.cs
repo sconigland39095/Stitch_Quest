@@ -49,110 +49,110 @@ public class Platform_Craft : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.PageDown)) {
             if (curYarnType == YarnType.STANDARD) {
                 curYarnType = YarnType.BOUNCY;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelBouncy.png");
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelBouncy");
                 // Center Image - bouncy
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
                 // Right Image - sticky
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
                 // Left Image - standard
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
             
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                 }
             }
             else if (curYarnType == YarnType.BOUNCY) {
                 curYarnType = YarnType.STICKY;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelSticky.png");
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelSticky");
                 // Center Image - sticky
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
                 // Right Image - standard
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
                 // Left Image - bouncy
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
 
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                 }            
             }
             else if (curYarnType == YarnType.STICKY) {
                 curYarnType = YarnType.STANDARD;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelNormalColor.png"); 
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelNormalColor"); 
                 // Center Image - standard
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
                 // Right Image - bouncy
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
                 // Left Image - sticky
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
 
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                 }  
             }
 
@@ -163,110 +163,110 @@ public class Platform_Craft : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.PageUp)) {
             if (curYarnType == YarnType.STANDARD) {
                 curYarnType = YarnType.STICKY;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelSticky.png");
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelSticky");
                 // Center Image - sticky
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
                 // Right Image - standard
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
                 // Left Image - bouncy
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
 
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                 }
             }
             else if (curYarnType == YarnType.BOUNCY) {
                 curYarnType = YarnType.STANDARD;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelNormalColor.png");
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelNormalColor");
                 // Center Image - standard
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
                 // Right Image - bouncy
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
                 // Left Image - sticky
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
 
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                 }
             }
             else if (curYarnType == YarnType.STICKY) {
                 curYarnType = YarnType.BOUNCY;
-                yarnLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelBouncy.png");
+                yarnLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelBouncy");
                 // Center Image - bouncy
-                centerYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconMint.png");
+                centerYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconMint");
                 // Right Image - sticky
-                rightYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIconYellow.png");
+                rightYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIconYellow");
                 // Left Image - standard
-                leftYarnImg.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/YarnCountIcon.png");
+                leftYarnImg.sprite = Resources.Load<Sprite>("Sprites/UI/YarnCountIcon");
             
                 // current center platform
                 if (curPlatformType == PlatformType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                 }
                 else if (curPlatformType == PlatformType.TRIANGLE) {
                     // Center Image - Triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Right Image - Donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Left Image - Standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                 }
                 else if (curPlatformType == PlatformType.DONUT) {
                     // Center Image - Donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Right Image - Standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Left Image - Triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                 }
             }
 
@@ -279,90 +279,90 @@ public class Platform_Craft : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.DownArrow)) {
             if (curPlatformType == PlatformType.STANDARD) {
                 curPlatformType = PlatformType.TRIANGLE;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelTriangle.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelTriangle");
 
                 if (curYarnType == YarnType.STANDARD) {    
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                 }
             }
             else if (curPlatformType == PlatformType.TRIANGLE) {
                 curPlatformType = PlatformType.DONUT;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelDonut.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelDonut");
 
                 if (curYarnType == YarnType.STANDARD) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                 }
             }
 
             else if (curPlatformType == PlatformType.DONUT) {
                 curPlatformType = PlatformType.STANDARD;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelNormalShape.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelNormalShape");
                 
                 if (curYarnType == YarnType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                 }
             }
 
@@ -373,89 +373,89 @@ public class Platform_Craft : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.UpArrow)) {
             if (curPlatformType == PlatformType.STANDARD) {
                 curPlatformType = PlatformType.DONUT;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelDonut.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelDonut");
 
                 if (curYarnType == YarnType.STANDARD) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - donut
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Right Image - standard
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Left Image - triangle
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                 }
             }
             else if (curPlatformType == PlatformType.TRIANGLE) {
                 curPlatformType = PlatformType.STANDARD;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelNormalShape.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelNormalShape");
                 
                 if (curYarnType == YarnType.STANDARD) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - standard
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                     // Right Image - triangle
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Left Image - donut
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                 }
             }
             else if (curPlatformType == PlatformType.DONUT) {
                 curPlatformType = PlatformType.TRIANGLE;
-                platformLabel.sprite = Resources.Load<Sprite>("Assets/Sprites/UI/LabelTriangle.png");
+                platformLabel.sprite = Resources.Load<Sprite>("Sprites/UI/LabelTriangle");
 
                 if (curYarnType == YarnType.STANDARD) {    
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatform.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatform");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatform.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatform");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatform.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatform");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformMint.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformMint");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformMint.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformMint");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformMint.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformMint");
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     // Center Image - triangle
-                    centerPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/TrianglePlatformYellow.png");
+                    centerPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/TrianglePlatformYellow");
                     // Right Image - donut
-                    rightPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/DonutPlatformYellow.png");
+                    rightPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/DonutPlatformYellow");
                     // Left Image - standard
-                    leftPlatformImg.sprite = Resources.Load<Sprite>("Assets/Sprites/Level Assets/YarnPlatformYellow.png");
+                    leftPlatformImg.sprite = Resources.Load<Sprite>("Sprites/Level Assets/YarnPlatformYellow");
                 }
             }
 
