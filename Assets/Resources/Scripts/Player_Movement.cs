@@ -271,26 +271,11 @@ public class Player_Movement : MonoBehaviour
                 jumpTime = 30;
             }
 
-            /*
-            else if(Input.GetKeyDown("1") && standard_material_count > 0){ // Place a platform at mouse location
-                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-                // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnType.STANDARD);
-                GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+            // Place Platforms
+            if (Input.GetKey(KeyCode.LeftShift)) {
+                Debug.Log("get key");
             }
-            else if(Input.GetKeyDown("2") && bouncy_material_count > 0){ // Place a platform at mouse location
-                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-                // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnType.BOUNCY);
-                GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
-            }
-            else if(Input.GetKeyDown("3") && sticky_material_count > 0){ // Place a platform at mouse location
-                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-                // PLAYER SHOULD BE ABLE TO CHOOSE
-                Place(YarnType.STICKY);
-                GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
-            }
-            */
+
             else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
 

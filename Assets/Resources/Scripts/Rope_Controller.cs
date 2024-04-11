@@ -41,11 +41,15 @@ public class Rope_Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetMouseButtonDown(0)){
+        // Hook
+        //if(Input.GetMouseButtonDown(0)){
+        if(Input.GetMouseButtonDown(1)){
             Fire();
             
         }
-        else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
+        // UnHook
+        //else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
+        else if(Input.GetMouseButtonUp(1)){
             if (hit.transform.gameObject.CompareTag("Object") == true){
                 hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
             }
