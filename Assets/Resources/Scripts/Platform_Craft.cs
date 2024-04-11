@@ -24,7 +24,8 @@ public class Platform_Craft : MonoBehaviour
     [SerializeField] Image centerYarnImg;
     [SerializeField] Image rightYarnImg;
     [SerializeField] Image leftYarnImg;
-    bool craftUp = false;
+    bool craftUp = true;
+    public bool tryingToPlacePlat = false;
 
     // Yarn Rotation: standard -> bouncy -> sticky
     YarnType curYarnType = YarnType.STANDARD;
@@ -49,8 +50,9 @@ public class Platform_Craft : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift)) {
-            Debug.Log("key down");
+        // Toggle the craft screen, if the player isn't currently trying to place a platform
+        if (Input.GetKeyUp(KeyCode.LeftShift) && !tryingToPlacePlat) {
+            //Debug.Log("key down");
             // if craft is up, put it down
             if(craftUp) {
                 craftUp = false;

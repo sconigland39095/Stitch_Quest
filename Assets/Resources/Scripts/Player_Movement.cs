@@ -118,6 +118,9 @@ public class Player_Movement : MonoBehaviour
     public float materialTimeInvincible = 0.5f;
     bool materialIfInvincible = false;
     float materialInvincibleTimer;
+    // Hold Button Timer
+    float holdKeyTimer;
+    float holdKeyDur = 1f;
 
     public Direction direction;
 
@@ -272,16 +275,31 @@ public class Player_Movement : MonoBehaviour
             }
 
             // Place Platforms
-            if (Input.GetKey(KeyCode.LeftShift)) {
-                Debug.Log("get key");
+            if (Input.GetKeyDown(KeyCode.LeftShift)) {
+                holdKeyTimer = Time.time;
             }
+            else if (Input.GetKey(KeyCode.LeftShift)) {
+                if (Time.time - holdKeyTimer > holdKeyDur) {
+                    Debug.Log("Can Place");
+                    platformCraft.tryingToPlacePlat = true;
 
-            else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                    if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                        Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                    }  
+                }
+            }
+            // if the player was trying to previously place a platform
+            else if (Input.GetKeyUp(KeyCode.LeftShift) && platformCraft.tryingToPlacePlat) {
+                Debug.Log("Stop Place");
+                platformCraft.tryingToPlacePlat = false;
+            }
+            /*
+            if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+            //else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
                 Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
 
                 Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
                 
-                // KYLE - need to change how this platform prefab works
                 if (platformCraft.GetCurrentCraftYarn() == YarnType.STANDARD) {
                     if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
                         GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
@@ -316,8 +334,9 @@ public class Player_Movement : MonoBehaviour
                     }
                 }
             }
-            
-            else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
+            */
+            else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
+            //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attack", true);
                 attackSoundEffect.Play();
                 Act = action.attack;
@@ -518,7 +537,6 @@ public class Player_Movement : MonoBehaviour
     }
 
     public void Place(YarnType yarnType, PlatformType platformType){
-        // needs to check if have enough of the yarn
         decrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
@@ -535,6 +553,42 @@ public class Player_Movement : MonoBehaviour
         }
         //isCollecting = true;
         Act = action.collect;
+
+        Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+                
+        if (yarnType == YarnType.STANDARD) {
+            if (platformType == PlatformType.STANDARD) {
+                GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.DONUT) {
+                GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+        }
+        else if (yarnType == YarnType.BOUNCY) {
+            if (platformType == PlatformType.STANDARD) {
+                GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.DONUT) {
+                GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+        }
+        else if (yarnType == YarnType.STICKY) {
+            if (platformType == PlatformType.STANDARD) {
+                GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                GameObject Platform = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.DONUT) {
+                GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+        }
     }
 
     public void Unravel(YarnType yarnType){
