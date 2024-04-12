@@ -83,13 +83,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = true;
                 if (yarnType == YarnType.STANDARD) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowpink.png");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowpink");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowmint.png");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowmint");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowyellow.png");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowyellow");
                 }
                 rightYarn.sprite = null;
             }
@@ -98,13 +98,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = false;
                 if (yarnType == YarnType.STANDARD) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowpink.png");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowpink");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowmint.png");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowmint");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Assets/Sprites/Enemies/yarnballshadowyellow.png");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowyellow");
                 }
                 leftYarn.sprite = null;
             }

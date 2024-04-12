@@ -1,16 +1,26 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum ItemType {
+        NONE, 
+        YARN,
+        BARN_PARTS,
+        HAIR
+}
+
 public class KeyItem : MonoBehaviour
 {
-
     BoxCollider2D collision;
+    public Sprite sprite;
+    public ItemType itemType;
 
     // Start is called before the first frame update
     void Start()
     {
         collision = GetComponent<BoxCollider2D>();
+        //sprite = GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -23,7 +33,7 @@ public class KeyItem : MonoBehaviour
         if (other.CompareTag("Player") && other.GetComponent<BoxCollider2D>().IsTouching(collision))
         {
             Player_Movement player = other.GetComponent<Player_Movement>();
-            player.keyItemInventory.Add(this.gameObject.name);
+            player.playerInventory.AddItem(sprite, itemType);
             Destroy(this.gameObject);
         }
     }

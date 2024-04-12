@@ -59,7 +59,7 @@ public class DialogueTrigger : MonoBehaviour
                     }
                     // removing key item
                     else {
-                        player.keyItemInventory.Remove(questItem.itemName);
+                        player.playerInventory.SubtractItem(questItem.itemType, questItem.itemAmount);
                         //foreach (string inventoryItemName in player.keyItemInventory) {
                             //if (inventoryItemName == questItem.itemName) {
                                 //player.keyItemInventory.Remove(inventoryItemName);
@@ -144,8 +144,8 @@ public class DialogueTrigger : MonoBehaviour
                     else {
                         //hasNeededItems = false;
                         int itemCounter = 0;
-                        foreach (string inventoryItemName in player.keyItemInventory) {
-                            if (inventoryItemName == questItem.itemName) {
+                        foreach (Slot inventoryItem in player.playerInventory.keyItemInventory) {
+                            if (inventoryItem.itemType == questItem.itemType) {
                                 //Debug.Log("item trigger - key");
                                 //hasNeededItems = true;
                                 itemCounter += 1;
@@ -206,8 +206,10 @@ public class Message{
 
 [Serializable]
 public class QuestItem {
-    public string itemName = null;
-    public Sprite itemSprite = null;
+    //public string itemName = null;
+    //public Sprite itemSprite = null;
+    public GameObject item = null;
+    public ItemType itemType = ItemType.NONE;
     public YarnType yarnType = YarnType.NONE;
     public int itemAmount = 0;
 }

@@ -25,7 +25,8 @@ public class Player_Movement : MonoBehaviour
     }
 
     // Player Inventory for Key Items
-    public List<string> keyItemInventory = new List<string>();
+    //public List<string> keyItemInventory = new List<string>();
+    public Inventory playerInventory;
 
     //public bool isCollecting;
     [SerializeField] private Text materialCount;
@@ -140,6 +141,7 @@ public class Player_Movement : MonoBehaviour
     // Start is called before the first frame update
     private void Start()
     {
+        playerInventory = GetComponent<Inventory>();
         platformCraft = GetComponent<Platform_Craft>();
         rb = GetComponent<Rigidbody2D>();
         coll = GetComponent<BoxCollider2D>();
