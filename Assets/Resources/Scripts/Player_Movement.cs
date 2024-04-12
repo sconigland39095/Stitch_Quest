@@ -121,7 +121,7 @@ public class Player_Movement : MonoBehaviour
     float materialInvincibleTimer;
     // Hold Button Timer
     float holdKeyTimer;
-    float holdKeyDur = 1f;
+    float holdKeyDur = 0.5f;
 
     public Direction direction;
 
