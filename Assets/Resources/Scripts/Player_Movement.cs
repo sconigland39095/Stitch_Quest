@@ -382,7 +382,8 @@ public class Player_Movement : MonoBehaviour
 
     public bool isGrounded(){ // Check if jumpable ground is below the player.
         //Debug.Log(Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround));
-        return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
+        print(Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Physics2D.gravity, .1f, jumpableGround));
+        return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Physics2D.gravity.normalized, .1f, jumpableGround);
     }
 
     public void ChangeHealth(int amount) 

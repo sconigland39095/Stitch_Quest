@@ -1,12 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Principal;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Android;
 
 public class StickyPlatform : MonoBehaviour
 {
     [SerializeField] float SlowdownFactor;
     [SerializeField] float JumpHeightFactor;
+
+    public GameObject self;
     // Adjusts how much the sticky platform reduces speed and jump height respectively.
+
+    //bool playerOn;
+
+    public Player_Movement player;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,20 +28,29 @@ public class StickyPlatform : MonoBehaviour
         
     }
 
-    private void OnCollisionEnter2D(Collision2D collision){
-        var player = collision.gameObject.GetComponent<Player_Movement>();
+    private void OnCollisionStay2D(Collision2D collision){
+        player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
+            var prevGravity = Physics2D.gravity;
+            var newGravVector = self.transform.position - player.transform.position;
+            Physics2D.gravity = newGravVector.normalized * 9.8f;
+            //print(Physics2D.gravity);
             collision.gameObject.transform.SetParent(transform);
+            player.transform.Rotate(0, 0, Vector2.Angle(Physics2D.gravity, prevGravity));
+            //print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));
             player.changeMoveSpeed(SlowdownFactor);
             player.changeJumpHeight(JumpHeightFactor);
         }
     }
 
     private void OnCollisionExit2D(Collision2D collision){
-        var player = collision.gameObject.GetComponent<Player_Movement>();
+        player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
+            var prevGravity = Physics2D.gravity;
+            Physics2D.gravity = new Vector2(0, -9.8f);
+            player.transform.rotation = Quaternion.identity;
             collision.gameObject.transform.SetParent(null);
             player.changeMoveSpeed(1/SlowdownFactor);
             player.changeJumpHeight(1/JumpHeightFactor);

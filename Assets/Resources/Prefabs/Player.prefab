@@ -350,6 +350,7 @@ GameObject:
   - component: {fileID: 6674158036922472357}
   - component: {fileID: 5927539358118645868}
   - component: {fileID: 1522769858522304464}
+  - component: {fileID: 4602212678763604321}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -513,7 +514,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Act: 0
-  keyItemInventory: []
+  playerInventory: {fileID: 0}
   materialCount: {fileID: 0}
   standardMaterialCount: {fileID: 0}
   bouncyMaterialCount: {fileID: 0}
@@ -942,6 +943,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 170e7298334d81f488fa1511f3797e4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  platformUI: {fileID: 0}
+  yarnUI: {fileID: 0}
   platformLabel: {fileID: 0}
   centerPlatformImg: {fileID: 0}
   rightPlatformImg: {fileID: 0}
@@ -950,3 +953,25 @@ MonoBehaviour:
   centerYarnImg: {fileID: 0}
   rightYarnImg: {fileID: 0}
   leftYarnImg: {fileID: 0}
+  tryingToPlacePlat: 0
+--- !u!114 &4602212678763604321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8382998724118753209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51168b5eb448d6d4fbd767a654183b9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inventoryScreen: {fileID: 0}
+  keyItemInventory: []
+  uiSlots:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
