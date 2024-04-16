@@ -32,13 +32,15 @@ public class StickyPlatform : MonoBehaviour
         player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
-            var prevGravity = Physics2D.gravity;
+            /*var prevGravity = Physics2D.gravity;
             var newGravVector = self.transform.position - player.transform.position;
             Physics2D.gravity = newGravVector.normalized * 9.8f;
             //print(Physics2D.gravity);
-            collision.gameObject.transform.SetParent(transform);
             player.transform.Rotate(0, 0, Vector2.Angle(Physics2D.gravity, prevGravity));
-            //print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));
+            print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));*/
+            collision.gameObject.transform.SetParent(transform);
+            var new_down = self.transform.position - player.transform.position;
+            player.Stick(new_down.normalized * 100f);
             player.changeMoveSpeed(SlowdownFactor);
             player.changeJumpHeight(JumpHeightFactor);
         }
@@ -48,8 +50,8 @@ public class StickyPlatform : MonoBehaviour
         player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
         {
-            var prevGravity = Physics2D.gravity;
-            Physics2D.gravity = new Vector2(0, -9.8f);
+            /*var prevGravity = Physics2D.gravity;
+            Physics2D.gravity = new Vector2(0, -9.8f);*/
             player.transform.rotation = Quaternion.identity;
             collision.gameObject.transform.SetParent(null);
             player.changeMoveSpeed(1/SlowdownFactor);
