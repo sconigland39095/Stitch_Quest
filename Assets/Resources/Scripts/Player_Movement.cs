@@ -121,7 +121,7 @@ public class Player_Movement : MonoBehaviour
     float materialInvincibleTimer;
     // Hold Button Timer
     float holdKeyTimer;
-    float holdKeyDur = 0.5f;
+    float holdKeyDur = 0.25f;
 
     public Direction direction;
 
@@ -272,7 +272,7 @@ public class Player_Movement : MonoBehaviour
             {
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
-            // Act = action.jump;
+                // Act = action.jump;
                 jumpTime = 30;
             }
 
