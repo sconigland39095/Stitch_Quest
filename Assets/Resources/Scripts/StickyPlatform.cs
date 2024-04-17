@@ -40,7 +40,7 @@ public class StickyPlatform : MonoBehaviour
             print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));*/
             collision.gameObject.transform.SetParent(transform);
             var new_down = self.transform.position - player.transform.position;
-            player.Stick(new_down.normalized * 100f);
+            player.Stick(new_down.normalized);
             player.changeMoveSpeed(SlowdownFactor);
             player.changeJumpHeight(JumpHeightFactor);
         }
@@ -52,7 +52,8 @@ public class StickyPlatform : MonoBehaviour
         {
             /*var prevGravity = Physics2D.gravity;
             Physics2D.gravity = new Vector2(0, -9.8f);*/
-            player.transform.rotation = Quaternion.identity;
+            
+            player.Unstick();
             collision.gameObject.transform.SetParent(null);
             player.changeMoveSpeed(1/SlowdownFactor);
             player.changeJumpHeight(1/JumpHeightFactor);

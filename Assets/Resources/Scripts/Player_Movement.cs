@@ -6,6 +6,7 @@ using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 
 public class Player_Movement : MonoBehaviour
 {
@@ -61,6 +62,10 @@ public class Player_Movement : MonoBehaviour
     // Defines move speed and jump force
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpForce;
+
+    [SerializeField] private Vector2 defaultGravityForce;
+
+    private Vector2 gravityForce;
 
     // private -> public so npc can access
     [SerializeField] public AudioSource stitchSoundEffect;
@@ -157,11 +162,18 @@ public class Player_Movement : MonoBehaviour
 
         curHealth = maxHealth;
         Physics2D.queriesHitTriggers = false; // Set to false to avoid the ground check hitting triggers
+        gravityForce = defaultGravityForce;
     }
 
+
+    private void FixedUpdate(){  // Place physics related calculations in FixedUpdate
+        rb.AddForce(gravityForce); // Used instead of usual gravity for the purposes of sticking
+    }
     // Update is called once per frame
     private void Update()
     {
+        Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
+        Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
         if(isGrounded()){
             anim.SetBool("Grounded", true);
         }
@@ -238,7 +250,16 @@ public class Player_Movement : MonoBehaviour
         }
         else {
             float dirX = Input.GetAxisRaw("Horizontal");
+            //Debug.Log(transform.right);
+            //Vector2 vel = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            //vel = Quaternion.FromToRotation(-transform.up, Vector2.down) * vel;
+            //vel *= transform.right.normalized;
+            //vel *= transform.up.normalized;
             rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            //rb.MoveRotation(Quaternion.LookRotation(transform.right, transform.up));
+            //Debug.DrawLine(transform.position, rb.velocity + new Vector2(transform.position.x, transform.position.y), Color.yellow, 0.1f);
+            
+            //Debug.Log(rb.velocity);
 
             // Checks for directions and sets appropriate animation bools
             if(dirX > 0f){
@@ -383,7 +404,7 @@ public class Player_Movement : MonoBehaviour
     public bool isGrounded(){ // Check if jumpable ground is below the player.
         //Debug.Log(Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround));
         //print(Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Physics2D.gravity, .1f, jumpableGround));
-        return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
+        return Physics2D.BoxCast(coll.bounds.center, coll.bounds.size, 0f, -transform.up, .1f, jumpableGround);
     }
 
     public void ChangeHealth(int amount) 
@@ -628,7 +649,15 @@ public class Player_Movement : MonoBehaviour
 
     public void Stick(Vector2 newDown)
     {
-        rb.AddForce(newDown);
-        transform.rotation = Quaternion.FromToRotation(newDown, transform.position);
+        //rb.AddForce(newDown);
+        gravityForce = newDown;
+        //Physics2D.gravity = newDown * 9.8f;
+        transform.rotation *= Quaternion.FromToRotation(-transform.up, newDown);
+        transform.up = -newDown;
+    }
+
+    public void Unstick(){
+        transform.rotation = Quaternion.identity;
+        gravityForce = defaultGravityForce;
     }
 }
