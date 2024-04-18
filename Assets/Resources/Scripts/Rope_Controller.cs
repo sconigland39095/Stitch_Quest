@@ -53,6 +53,10 @@ public class Rope_Controller : MonoBehaviour
             if (hit.transform.gameObject.CompareTag("Object") == true){
                 hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
             }
+            else if(hit.transform.gameObject.CompareTag("Interactable") == true)
+            {
+                hit.transform.gameObject.GetComponent<Pull_Grapple_Point>().Released();
+            }
             anim.SetBool("Swinging", false);
             hookFrameCount = maxHookFrameCount;
         }
@@ -144,6 +148,16 @@ public class Rope_Controller : MonoBehaviour
                     //Debug.Log("Hits object");
                     newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
                     hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Grabbed();
+                    //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
+                    newHook.connectedAnchor = Vector2.zero;
+                    //newHook.distance = 1;
+                }
+                else if (hit.transform.gameObject.CompareTag("Interactable") == true) // Hits an interactable
+                {
+                    hitObject = true;
+                    //Debug.Log("Hits object");
+                    newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
+                    hit.transform.gameObject.GetComponent<Pull_Grapple_Point>().Grabbed();
                     //Debug.Log(hit.transform.gameObject.GetComponent<Rigidbody2D>());
                     newHook.connectedAnchor = Vector2.zero;
                     //newHook.distance = 1;

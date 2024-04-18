@@ -9,6 +9,7 @@ TagManager:
   - Terrain
   - Object
   - Material
+  - Interactable
   layers:
   - Default
   - TransparentFX
