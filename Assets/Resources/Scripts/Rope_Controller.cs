@@ -41,6 +41,7 @@ public class Rope_Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         // Hook
         //if(Input.GetMouseButtonDown(0)){
         if(Input.GetMouseButtonDown(1)){
@@ -50,12 +51,14 @@ public class Rope_Controller : MonoBehaviour
         // UnHook
         //else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
         else if(Input.GetMouseButtonUp(1)){
-            if (hit.transform.gameObject.CompareTag("Object") == true){
-                hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
-            }
-            else if(hit.transform.gameObject.CompareTag("Interactable") == true)
-            {
-                hit.transform.gameObject.GetComponent<Pull_Grapple_Point>().Released();
+            if(hit.transform != null){ // Check for object still existing
+                if (hit.transform.gameObject.CompareTag("Object") == true){
+                    hit.transform.gameObject.GetComponent<Grapple_Point_Controller>().Released();
+                }
+                else if(hit.transform.gameObject.CompareTag("Interactable") == true)
+                {
+                    hit.transform.gameObject.GetComponent<Pull_Grapple_Point>().Released();
+                }
             }
             anim.SetBool("Swinging", false);
             hookFrameCount = maxHookFrameCount;
@@ -64,7 +67,7 @@ public class Rope_Controller : MonoBehaviour
 
     void LateUpdate()
     {
-        if(hook != null){
+        if(hook != null && hook.connectedBody != null){ // Check for object still existing
             lineRenderer.enabled = true;
             lineRenderer.positionCount = 2;
             lineRenderer.SetPosition(0, hookShooter.transform.position);
@@ -191,4 +194,8 @@ public class Rope_Controller : MonoBehaviour
             GrapplePoints.Remove(other);
         }
     }
+
+    /*public void unhook(GameObject){
+        if()
+    }*/
 }
