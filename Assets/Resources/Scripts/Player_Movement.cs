@@ -4,6 +4,7 @@ using System.Collections.Generic;
 //using System.Diagnostics;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
@@ -649,8 +650,11 @@ public class Player_Movement : MonoBehaviour
 
     public void Stick(Vector2 newDown)
     {
+        Debug.Log("Gets in stick");
         //rb.AddForce(newDown);
-        gravityForce = newDown;
+        gravityForce = newDown * 9.8f;
+        Debug.Log("New gravity:" + newDown);
+        Debug.DrawLine(transform.position, transform.position - transform.up, Color.white);
         //Physics2D.gravity = newDown * 9.8f;
         transform.rotation *= Quaternion.FromToRotation(-transform.up, newDown);
         transform.up = -newDown;

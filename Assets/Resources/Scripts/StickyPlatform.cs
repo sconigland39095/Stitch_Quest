@@ -28,6 +28,16 @@ public class StickyPlatform : MonoBehaviour
         
     }
 
+
+    private void OnCollisionEnter2D(Collision2D collision){
+        player = collision.gameObject.GetComponent<Player_Movement>();
+        if(player != null) // Error checking
+        {
+            collision.gameObject.transform.SetParent(transform);
+            player.changeMoveSpeed(SlowdownFactor);
+            player.changeJumpHeight(JumpHeightFactor);
+        }
+    }
     private void OnCollisionStay2D(Collision2D collision){
         player = collision.gameObject.GetComponent<Player_Movement>();
         if(player != null) // Error checking
@@ -38,11 +48,16 @@ public class StickyPlatform : MonoBehaviour
             //print(Physics2D.gravity);
             player.transform.Rotate(0, 0, Vector2.Angle(Physics2D.gravity, prevGravity));
             print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));*/
-            collision.gameObject.transform.SetParent(transform);
-            var new_down = self.transform.position - player.transform.position;
-            player.Stick(new_down.normalized);
-            player.changeMoveSpeed(SlowdownFactor);
-            player.changeJumpHeight(JumpHeightFactor);
+            Debug.Log("donut pos:" + self.transform.position);
+            Debug.Log("player pos:" + player.transform.position);
+            var down_heading = self.transform.position - player.transform.position;
+            var down_distance = down_heading.magnitude;
+            var new_down = down_heading / down_distance;
+            //var new_down = self.transform.position;
+            
+            
+            player.Stick(new_down);
+            
         }
     }
 

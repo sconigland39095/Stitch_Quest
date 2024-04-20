@@ -190518,7 +190518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7423580765214256085, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.56
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 7423580765214256085, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -190555,6 +190555,18 @@ PrefabInstance:
     - target: {fileID: 8845837130157315300, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
       propertyPath: m_Name
       value: Test Drag Circle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143644533014363799, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
+      propertyPath: m_Distance
+      value: 1.4233048
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143644533014363799, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -10.332527
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143644533014363799, guid: 5b57d38ac5e6f154fb870a24ba31d72d, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: 0.4370371
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
