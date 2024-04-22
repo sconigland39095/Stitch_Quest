@@ -108,8 +108,8 @@ MonoBehaviour:
   - message: Tarnation! They scattered my <color=red>3</color> <sprite name="Barn
       Parts"> all over the darn place!
     neededItems:
-    - itemName: Barn Parts
-      itemSprite: {fileID: -1960664247, guid: c7803e8bad03d0642bf0babfd0fb08bf, type: 3}
+    - item: {fileID: 0}
+      itemType: 2
       yarnType: 0
       itemAmount: 3
   - message: Oh, thank ya, kindly, Wimpa!

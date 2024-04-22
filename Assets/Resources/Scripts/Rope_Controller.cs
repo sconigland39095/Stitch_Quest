@@ -8,7 +8,7 @@ using UnityEngine;
 // Code was still modified and is actively being modified
 public class Rope_Controller : MonoBehaviour
 {
-
+    Transform playerPosition;
     public Animator anim;
     [SerializeField] float HookFrequency;
 
@@ -32,21 +32,37 @@ public class Rope_Controller : MonoBehaviour
     public bool hitObject;
 
     public LineRenderer lineRenderer;
+
+    [SerializeField] GameObject indicator;
+    bool grappleInRange = false;
+    [SerializeField] float maxDistFromGrapple = 100f;
+
     // Start is called before the first frame update
     void Start()
     {
+        playerPosition = GetComponent<Transform>();
         anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        GrappleCheck(false);
+
+        if (grappleInRange) {
+            // in range to grapple, trigger indicator
+            indicator.SetActive(true);
+        }
+        else {
+            // not in range of a grapple point so deactivate indicator
+            indicator.SetActive(false);
+        }
         
         // Hook
         //if(Input.GetMouseButtonDown(0)){
         if(Input.GetMouseButtonDown(1)){
-            Fire();
-            
+            //Fire();
+            GrappleCheck(true);
         }
         // UnHook
         //else if(Input.GetMouseButtonDown(1)){ // Right click to remove hook
@@ -99,7 +115,7 @@ public class Rope_Controller : MonoBehaviour
         }
     }
 
-    void Fire(){
+    void GrappleCheck(bool tryingToFire) {
         //Vector3 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
         Vector2 position = hookShooter.transform.position;
         //Vector3 direction = mousePosition - position;
@@ -121,8 +137,29 @@ public class Rope_Controller : MonoBehaviour
             if (dist < closest && lineOfSightCheck.transform == null){
                 closest = dist;
                 closestPoint = GrapplePoints[i];
+            }     
+        }
+
+        // Player is trying to garpple
+        if (tryingToFire) {
+            Fire(position, grapplePoint, closestPoint);
+        }
+        // Just checking if in range of a grapple point
+        else {
+            if (closestPoint != null) {
+                float curDistFromGrapple = Vector2.Distance(closestPoint.transform.position, playerPosition.position);
+                Debug.Log(curDistFromGrapple);
+                if (curDistFromGrapple > 1f) {
+                    grappleInRange = true;
+                }
+            }
+            else {
+                grappleInRange = false;
             }
         }
+    }
+
+    void Fire(Vector2 position, LayerMask grapplePoint, Collider2D closestPoint){
         if(closestPoint != null){
             anim.SetBool("Swinging", true);
             //Debug.Log(closestPoint.ClosestPoint(position));
@@ -134,9 +171,6 @@ public class Rope_Controller : MonoBehaviour
 
             hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //ensures it only grapples to valid grapple points
 
-            
-
-            
             //Debug.Log(hit.transform.name);
             if (hit.collider != null)
             {

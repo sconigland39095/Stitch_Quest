@@ -94,6 +94,8 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] public GameObject bouncyTrianglePlatformPrefab;
 
     [SerializeField] public GameObject interactIndicator;
+    [SerializeField] public GameObject talkIndicator;
+    [SerializeField] public GameObject grappleIndicator;
 
     public float jumpTime = 0;
 
@@ -132,18 +134,7 @@ public class Player_Movement : MonoBehaviour
     public Direction direction;
 
     public Vector3 animScale;
-/*
-    public static Player_Movement playerInstance;
-    void Awake() {
-        if (playerInstance != null) {
-            Destroy(gameObject);
-            return;
-        }
 
-        playerInstance = this;
-        DontDestroyOnLoad(gameObject);
-    }
-*/
     // Start is called before the first frame update
     private void Start()
     {
@@ -155,6 +146,10 @@ public class Player_Movement : MonoBehaviour
         Attack_Right_Hitbox.SetActive(false);
         Attack_Left_Hitbox.SetActive(false);
         direction = Direction.Right;
+        
+        interactIndicator.SetActive(false);
+        talkIndicator.SetActive(false);
+        grappleIndicator.SetActive(false);
 
         materialCount.text = "" + material_count;
         standardMaterialCount.text = "" + standard_material_count;
@@ -434,8 +429,9 @@ public class Player_Movement : MonoBehaviour
     public void die(){ // Where player death is handled, will have animation and respawn later
         Debug.Log("Death occurs");
         anim.SetBool("Death", true);
-        rb.bodyType = RigidbodyType2D.Static;
-        Invoke("Respawn", 3);
+        //rb.bodyType = RigidbodyType2D.Static;
+        //Invoke("Respawn", 3);
+        Invoke("Respawn", 1);
         //Respawn();
     }
 

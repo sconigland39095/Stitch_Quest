@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3570813582417095057}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 5.27, y: -0.653841, z: 0.045220148}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -108,8 +108,8 @@ MonoBehaviour:
   - message: Ah darn it... I wish I had <color=#FF51C3>1</color> <sprite name="Normal
       Yarn"> to reattach my arm :(
     neededItems:
-    - itemName: 
-      itemSprite: {fileID: 1467381708, guid: c7803e8bad03d0642bf0babfd0fb08bf, type: 3}
+    - item: {fileID: 0}
+      itemType: 1
       yarnType: 1
       itemAmount: 1
   - message: I feel better now... Thanks Wimpa!

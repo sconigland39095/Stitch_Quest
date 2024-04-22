@@ -108,8 +108,8 @@ MonoBehaviour:
   - message: WaaaaaaaI can't believe a spider stole my <sprite name="Hair"> on TODAY
       of all days!
     neededItems:
-    - itemName: Hair
-      itemSprite: {fileID: 802366006, guid: c7803e8bad03d0642bf0babfd0fb08bf, type: 3}
+    - item: {fileID: 0}
+      itemType: 3
       yarnType: 0
       itemAmount: 1
   - message: Oh, your blessed, Wimpa! I'll never forget this...
