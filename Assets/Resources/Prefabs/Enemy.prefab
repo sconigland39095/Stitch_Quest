@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6096338683636179228}
   - component: {fileID: 1209480193652511764}
   - component: {fileID: 8773258141487645289}
+  - component: {fileID: 2496182807673224971}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -199,7 +200,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyType: 1
+  yarnType: 0
   playerInArea: 0
+  anim: {fileID: 8773258141487645289}
+  hasYarn: 0
+  rightYarn: {fileID: 0}
+  leftYarn: {fileID: 0}
+  fleePointOnRight: 1
+  fleePoint: {fileID: 0}
+  speed: 1
+  birdSFX1: {fileID: 8300000, guid: fcf86562a23acfa4687aed3606862913, type: 3}
+  birdSFX2: {fileID: 8300000, guid: 976d05add70b93547826085ba5ac9889, type: 3}
+  birdDefeat1: {fileID: 8300000, guid: d8c6609fab4749248871423207668e03, type: 3}
+  birdDefeat2: {fileID: 8300000, guid: 41ef6c584eebc5c4ea03c7ebd7265078, type: 3}
+  birdSlowWalk: {fileID: 8300000, guid: 6991fffd0ac20ce4c9cc5f0099c3aea3, type: 3}
+  birdFastWalk: {fileID: 8300000, guid: 20292f3b9a4542c498b20c62e9e947f2, type: 3}
 --- !u!95 &8773258141487645289
 Animator:
   serializedVersion: 5
@@ -221,3 +236,99 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!82 &2496182807673224971
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2715901243165472840}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 2750892623712137736, guid: 2d768824517422747a124a0214b46afc, type: 2}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 10
+  Pan2D: 0
+  rolloffMode: 1
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

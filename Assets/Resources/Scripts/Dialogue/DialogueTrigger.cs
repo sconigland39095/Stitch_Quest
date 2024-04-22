@@ -71,7 +71,7 @@ public class DialogueTrigger : MonoBehaviour
                 player.rb.bodyType = RigidbodyType2D.Static;
                 player.ifCollecting = true;
                 player.collectTimer = player.collectTime;
-                player.stitchSoundEffect.Play();
+                //player.stitchSoundEffect.Play();
                 player.anim.SetBool("Collecting", true);
                 //isCollecting = true;
                 player.Act = Player_Movement.action.collect;

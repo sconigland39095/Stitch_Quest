@@ -138,6 +138,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SlowdownFactor: 0.5
   JumpHeightFactor: 0.5
+  self: {fileID: 0}
+  player: {fileID: 0}
 --- !u!114 &2922984727318196913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,6 +166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInArea: 0
+  collide1: {fileID: 8300000, guid: 4727931df7b27774a83b4dffb381c56c, type: 3}
   selfPlatform: {fileID: 4061982395137875727}
 --- !u!70 &7058344994005362578
 CapsuleCollider2D:

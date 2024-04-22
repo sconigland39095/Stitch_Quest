@@ -68,9 +68,29 @@ public class Player_Movement : MonoBehaviour
 
     private Vector2 gravityForce;
 
+    // Audio Source
+
+    AudioSource audioSource;
+
     // private -> public so npc can access
-    [SerializeField] public AudioSource stitchSoundEffect;
-    [SerializeField] private AudioSource attackSoundEffect;
+
+    // Sound effects
+    //[SerializeField] public AudioSource stitchSoundEffect;
+
+    [SerializeField] public AudioClip attackSFX1;
+
+    [SerializeField] public AudioClip attackSFX2;
+
+    [SerializeField] public AudioClip attackSFX3;
+    [SerializeField] public AudioClip terrainWalk;
+
+    [SerializeField] public AudioClip platformPlace;
+
+    [SerializeField] public AudioClip collectSFX;
+
+    [SerializeField] public AudioClip knitSFX;
+
+    
 
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
@@ -143,9 +163,12 @@ public class Player_Movement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
+        audioSource.Stop();
         Attack_Right_Hitbox.SetActive(false);
         Attack_Left_Hitbox.SetActive(false);
         direction = Direction.Right;
+        Act = action.idle;
         
         interactIndicator.SetActive(false);
         talkIndicator.SetActive(false);
@@ -168,6 +191,7 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        action prevAct = Act;
         Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
         Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
         if(isGrounded()){
@@ -264,7 +288,7 @@ public class Player_Movement : MonoBehaviour
                     Flip();
                 }
                 direction = Direction.Right;
-                //Act = action.move;
+                Act = action.move;
             }
             else if(dirX < 0f){
                 anim.SetBool("Move", true);
@@ -272,24 +296,43 @@ public class Player_Movement : MonoBehaviour
                     Flip();
                 }
                 direction = Direction.Left;
-                //Act = action.move;
+                Act = action.move;
             }
             else{
                 anim.SetBool("Move", false);
-                //Act = action.idle;
+                Act = action.idle;
+            }
+            if(isGrounded() == false){
+                Act = action.jump;
             }
         }
 
+        if (prevAct != action.move && Act == action.move){ // Just began moving, play sound effect
+            audioSource.Stop();
+            audioSource.clip = terrainWalk;
+            audioSource.Play();
+        }
+        
         if(Act == action.idle){
+            audioSource.Stop();
+        }
+
+        if(isGrounded() == false){ // Stop playing walk sound while in air
+            audioSource.Stop();
+        }
+
+        //if(Act == action.idle){
+            
             if(isGrounded() && jumpTime == 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
                 anim.SetBool("Jump", false);
             }
 
             if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
             {
+                
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
-                // Act = action.jump;
+                Act = action.jump;
                 jumpTime = 30;
             }
 
@@ -357,7 +400,22 @@ public class Player_Movement : MonoBehaviour
             else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
             //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                 anim.SetBool("Attack", true);
-                attackSoundEffect.Play();
+                int attackNum = UnityEngine.Random.Range(1, 4);
+                switch(attackNum){
+                    case 1:
+                        audioSource.PlayOneShot(attackSFX1, 1f);
+                        break;
+                    case 2:
+                        audioSource.PlayOneShot(attackSFX2, 1f);
+                        break;
+                    case 3:
+                        audioSource.PlayOneShot(attackSFX1, 1f);
+                        break;
+                    default:
+                        Debug.Log("Invalid attack randomization.");
+                        break;
+                }
+                
                 Act = action.attack;
                 ifAttacking = true;
                 canMove = false;
@@ -376,7 +434,7 @@ public class Player_Movement : MonoBehaviour
                 else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
                     Attack_Left_Hitbox.SetActive(true);
                 }*/
-            }
+            //}
 
             /*
             // Checks for directions and sets appropriate animation bools
@@ -543,7 +601,8 @@ public class Player_Movement : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;
-        stitchSoundEffect.Play();
+        //stitchSoundEffect.Play();
+        audioSource.PlayOneShot(collectSFX, 1f);
         if(yarnType == YarnType.STANDARD){
             anim.SetBool("Stitch_Normal", true);
         }
@@ -562,8 +621,9 @@ public class Player_Movement : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;
-        stitchSoundEffect.Play();
+        //stitchSoundEffect.Play();
         if(yarnType == YarnType.STANDARD){
+            audioSource.PlayOneShot(platformPlace, 1f);
             anim.SetBool("Stitch_Normal", true);
         }
         else if(yarnType == YarnType.STICKY){
@@ -617,7 +677,8 @@ public class Player_Movement : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Static;
         ifCollecting = true;
         collectTimer = collectTime;
-        stitchSoundEffect.Play();
+        //stitchSoundEffect.Play();
+        audioSource.PlayOneShot(knitSFX, 1f);
         if(yarnType == YarnType.STANDARD){
             anim.SetBool("Stitch_Normal", true);
         }
@@ -660,4 +721,6 @@ public class Player_Movement : MonoBehaviour
         transform.rotation = Quaternion.identity;
         gravityForce = defaultGravityForce;
     }
+
+    
 }

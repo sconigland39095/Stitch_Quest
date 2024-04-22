@@ -236,4 +236,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInArea: 0
+  collide1: {fileID: 8300000, guid: d50005fa9fa9186499c475685e6f7b92, type: 3}
   selfPlatform: {fileID: 4080438074899601348}

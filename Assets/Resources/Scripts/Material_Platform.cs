@@ -13,12 +13,20 @@ public class Material_Platform : MonoBehaviour
 
     YarnController yarnController;
 
+    AudioSource audioSource;
+
     //[SerializeField] private GameObject indicator;
 
     [SerializeField] private GameObject selfPlatform;
+
+    [SerializeField] public AudioClip collide1;
+
+
     // Start is called before the first frame update
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+        audioSource.Stop();
         coll = GetComponent<BoxCollider2D>();
         render = GetComponent<Renderer>();
         //indicator.SetActive(false);
@@ -66,6 +74,15 @@ public class Material_Platform : MonoBehaviour
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             playerInArea = false;
             player.interactIndicator.SetActive(false);
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D other){
+        //Debug.Log("enters collision");
+        if (other.collider.CompareTag("Player"))
+        {
+            //var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+            audioSource.PlayOneShot(collide1, 1f);
         }
     }
 }

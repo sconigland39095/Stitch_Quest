@@ -150,6 +150,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerInArea: 0
+  collide1: {fileID: 8300000, guid: f09bf7fd60508e343b0977f61edfb22b, type: 3}
   selfPlatform: {fileID: 4061982395137875727}
 --- !u!70 &9053529655372158033
 CapsuleCollider2D:

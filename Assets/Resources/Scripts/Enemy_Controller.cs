@@ -37,9 +37,26 @@ public class Enemy_Controller : MonoBehaviour
     public GameObject fleePoint;
     public float speed = 1f;
 
+     AudioSource audioSource;
+
+     [SerializeField] public AudioClip birdSFX1;
+     [SerializeField] public AudioClip birdSFX2;
+
+     [SerializeField] public AudioClip birdDefeat1;
+
+     [SerializeField] public AudioClip birdDefeat2;
+
+     [SerializeField] public AudioClip birdSlowWalk;
+
+     [SerializeField] public AudioClip birdFastWalk;
+
     // Start is called before the first frame update
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
+        audioSource.Stop();
+        audioSource.clip = birdSlowWalk;
+        audioSource.Play();
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         if (enemyType == EnemyType.STEAL_THREAD) {
@@ -59,16 +76,35 @@ public class Enemy_Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(audioSource.isPlaying == false){ // Brute force fix for audio stopping
+            audioSource.clip = birdSlowWalk;
+            audioSource.Play();
+        }
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Place attack animation here, figure out what enemy should do with group
             anim.SetBool("Attacking", true);
+            int attackNum= UnityEngine.Random.Range(1, 3);
+            switch(attackNum){
+                case 1:
+                    audioSource.PlayOneShot(birdSFX1, .2f);
+                    break;
+                case 2:
+                    audioSource.PlayOneShot(birdSFX2, .2f);
+                    break;
+                default:
+                    Debug.Log("Invalid attack randomization.");
+                    break;
+            }
         }
         else{
             anim.SetBool("Attacking", false);
         }
 
         if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
+            audioSource.Stop();
+            audioSource.clip = birdFastWalk;
+            audioSource.Play();
             //enemyPursue.aiPath.canMove = false;
             //enemyPursue.aiPath.maxSpeed = 0;
             enemyPursue.aiPath.enabled = false;
@@ -186,6 +222,18 @@ public class Enemy_Controller : MonoBehaviour
 
     private void die(){ // Where player death is handled, will have animation and respawn later
         Debug.Log("Enemy death occurs");
+        int deathNum = UnityEngine.Random.Range(1, 3);
+            switch(deathNum){
+                case 1:
+                    audioSource.PlayOneShot(birdDefeat1, 1f);
+                    break;
+                case 2:
+                    audioSource.PlayOneShot(birdDefeat2, 1f);
+                    break;
+                default:
+                    Debug.Log("Invalid attack randomization.");
+                    break;
+            }
         //render.enabled = false;
         //coll.enabled = false;
         if (sprite.flipX) {
@@ -202,7 +250,7 @@ public class Enemy_Controller : MonoBehaviour
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
             sprite.flipX = false;
         }
-
+        audioSource.Stop();
         Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
         Destroy(this.gameObject, killEnemyTime);
