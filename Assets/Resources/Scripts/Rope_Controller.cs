@@ -148,7 +148,7 @@ public class Rope_Controller : MonoBehaviour
         else {
             if (closestPoint != null) {
                 float curDistFromGrapple = Vector2.Distance(closestPoint.transform.position, playerPosition.position);
-                Debug.Log(curDistFromGrapple);
+                //Debug.Log(curDistFromGrapple);
                 if (curDistFromGrapple > 1f) {
                     grappleInRange = true;
                 }

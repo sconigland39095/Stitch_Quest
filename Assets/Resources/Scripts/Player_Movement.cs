@@ -335,123 +335,124 @@ public class Player_Movement : MonoBehaviour
                 Act = action.jump;
                 jumpTime = 30;
             }
-
+            if(isGrounded()){
             // Place Platforms
-            if (Input.GetKeyDown(KeyCode.LeftShift)) {
-                holdKeyTimer = Time.time;
-            }
-            else if (Input.GetKey(KeyCode.LeftShift)) {
-                if (Time.time - holdKeyTimer > holdKeyDur) {
-                    Debug.Log("Can Place");
-                    platformCraft.tryingToPlacePlat = true;
+                if (Input.GetKeyDown(KeyCode.LeftShift)) {
+                    holdKeyTimer = Time.time;
+                }
+                else if (Input.GetKey(KeyCode.LeftShift)) {
+                    if (Time.time - holdKeyTimer > holdKeyDur) {
+                        Debug.Log("Can Place");
+                        platformCraft.tryingToPlacePlat = true;
 
-                    if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
-                        Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
-                    }  
+                        if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                            Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                        }  
+                    }
                 }
-            }
-            // if the player was trying to previously place a platform
-            else if (Input.GetKeyUp(KeyCode.LeftShift) && platformCraft.tryingToPlacePlat) {
-                Debug.Log("Stop Place");
-                platformCraft.tryingToPlacePlat = false;
-            }
-            /*
-            if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
-            //else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
-                Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+                // if the player was trying to previously place a platform
+                else if (Input.GetKeyUp(KeyCode.LeftShift) && platformCraft.tryingToPlacePlat) {
+                    Debug.Log("Stop Place");
+                    platformCraft.tryingToPlacePlat = false;
+                }
+                /*
+                if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                //else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
+                    Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
 
-                Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
-                
-                if (platformCraft.GetCurrentCraftYarn() == YarnType.STANDARD) {
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                        GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                    Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                    
+                    if (platformCraft.GetCurrentCraftYarn() == YarnType.STANDARD) {
+                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                            GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                            GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                            GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+                        }
                     }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+                    else if (platformCraft.GetCurrentCraftYarn() == YarnType.BOUNCY) {
+                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                            GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                            GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                            GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                        }
                     }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+                    else if (platformCraft.GetCurrentCraftYarn() == YarnType.STICKY) {
+                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
+                            GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
+                            GameObject Platform = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                        }
+                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
+                            GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                        }
                     }
                 }
-                else if (platformCraft.GetCurrentCraftYarn() == YarnType.BOUNCY) {
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                        GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                */
+                else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
+                //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
+                    anim.SetBool("Attack", true);
+                    int attackNum = UnityEngine.Random.Range(1, 4);
+                    switch(attackNum){
+                        case 1:
+                            audioSource.PlayOneShot(attackSFX1, 1f);
+                            break;
+                        case 2:
+                            audioSource.PlayOneShot(attackSFX2, 1f);
+                            break;
+                        case 3:
+                            audioSource.PlayOneShot(attackSFX1, 1f);
+                            break;
+                        default:
+                            Debug.Log("Invalid attack randomization.");
+                            break;
                     }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
-                    }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
-                    }
-                }
-                else if (platformCraft.GetCurrentCraftYarn() == YarnType.STICKY) {
-                    if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                        GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
-                    }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                        GameObject Platform = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
-                    }
-                    else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                        GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
-                    }
-                }
-            }
-            */
-            else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
-            //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
-                anim.SetBool("Attack", true);
-                int attackNum = UnityEngine.Random.Range(1, 4);
-                switch(attackNum){
-                    case 1:
-                        audioSource.PlayOneShot(attackSFX1, 1f);
-                        break;
-                    case 2:
-                        audioSource.PlayOneShot(attackSFX2, 1f);
-                        break;
-                    case 3:
-                        audioSource.PlayOneShot(attackSFX1, 1f);
-                        break;
-                    default:
-                        Debug.Log("Invalid attack randomization.");
-                        break;
-                }
-                
-                Act = action.attack;
-                ifAttacking = true;
-                canMove = false;
-                attackTimer = attackTime;
-                //Debug.Log(direction);
-                // Check which direction to attack in
-                //if(direction == Direction.Right){
-                Attack_Right_Hitbox.SetActive(true);
-                //}
-                //else if(direction == Direction.Left){
-                //    Attack_Left_Hitbox.SetActive(true);
-                //}
-                /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
+                    
+                    Act = action.attack;
+                    ifAttacking = true;
+                    canMove = false;
+                    attackTimer = attackTime;
+                    //Debug.Log(direction);
+                    // Check which direction to attack in
+                    //if(direction == Direction.Right){
                     Attack_Right_Hitbox.SetActive(true);
-                }
-                else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
-                    Attack_Left_Hitbox.SetActive(true);
-                }*/
-            //}
+                    //}
+                    //else if(direction == Direction.Left){
+                    //    Attack_Left_Hitbox.SetActive(true);
+                    //}
+                    /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
+                        Attack_Right_Hitbox.SetActive(true);
+                    }
+                    else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
+                        Attack_Left_Hitbox.SetActive(true);
+                    }*/
+                //}
 
-            /*
-            // Checks for directions and sets appropriate animation bools
-            if(dirX > 0f){
-                anim.SetBool("Move_Right", true);
-                //Act = action.move;
+                /*
+                // Checks for directions and sets appropriate animation bools
+                if(dirX > 0f){
+                    anim.SetBool("Move_Right", true);
+                    //Act = action.move;
+                }
+                else if(dirX < 0f){
+                    anim.SetBool("Move_Left", true);
+                    //Act = action.move;
+                }
+                else{
+                    anim.SetBool("Move_Left", false);
+                    anim.SetBool("Move_Right", false);
+                    //Act = action.idle;
+                }
+                */
             }
-            else if(dirX < 0f){
-                anim.SetBool("Move_Left", true);
-                //Act = action.move;
-            }
-            else{
-                anim.SetBool("Move_Left", false);
-                anim.SetBool("Move_Right", false);
-                //Act = action.idle;
-            }
-            */
         }
     }
 
