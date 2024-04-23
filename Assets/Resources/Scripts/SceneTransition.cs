@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneTransition : MonoBehaviour
 {
+    [SerializeField] public string newScene;
     // Start is called before the first frame update
     void Start()
     {
@@ -18,7 +19,7 @@ public class SceneTransition : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other){
         if(other.CompareTag("Player")){
-            SceneManager.LoadScene("Sydnee's");
+            SceneManager.LoadScene(newScene);
         }
     }
 }
