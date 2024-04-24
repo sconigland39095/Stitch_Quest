@@ -7,7 +7,7 @@ using Unity.VisualScripting;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
+//using UnityEngine.UIElements;
 
 public class Player_Movement : MonoBehaviour
 {
@@ -138,6 +138,9 @@ public class Player_Movement : MonoBehaviour
     public int GetCurHealth() {
         return curHealth;
     }
+    [SerializeField] List<Image> hearts = new List<Image>();
+    Sprite fullHeart;
+    Sprite damageHeart;
     // Player Invincibility (for enemy taking health from player)
     public float playerTimeInvincible = 0.5f;
     bool playerIfInvincible = false;
@@ -180,6 +183,9 @@ public class Player_Movement : MonoBehaviour
         stickyMaterialCount.text = "" + sticky_material_count;
 
         curHealth = maxHealth;
+        fullHeart = Resources.Load<Sprite>("Sprites/UI/HealthUIFull");
+        damageHeart = Resources.Load<Sprite>("Sprites/UI/HealthUIEmpty");
+
         Physics2D.queriesHitTriggers = false; // Set to false to avoid the ground check hitting triggers
         gravityForce = defaultGravityForce;
     }
@@ -355,48 +361,6 @@ public class Player_Movement : MonoBehaviour
                     Debug.Log("Stop Place");
                     platformCraft.tryingToPlacePlat = false;
                 }
-                /*
-                if (Input.GetKeyDown(KeyCode.LeftShift) && Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
-                //else if (Input.GetKeyDown(KeyCode.RightShift) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
-                    Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-
-                    Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
-                    
-                    if (platformCraft.GetCurrentCraftYarn() == YarnType.STANDARD) {
-                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                            GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                            GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                            GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                    }
-                    else if (platformCraft.GetCurrentCraftYarn() == YarnType.BOUNCY) {
-                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                            GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                            GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                            GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                    }
-                    else if (platformCraft.GetCurrentCraftYarn() == YarnType.STICKY) {
-                        if (platformCraft.GetCurrentCraftPlatform() == PlatformType.STANDARD) {
-                            GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.TRIANGLE) {
-                            GameObject Platform = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                        else if (platformCraft.GetCurrentCraftPlatform() == PlatformType.DONUT) {
-                            GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
-                        }
-                    }
-                }
-                */
                 else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
                 //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                     anim.SetBool("Attack", true);
@@ -477,10 +441,17 @@ public class Player_Movement : MonoBehaviour
 
         // ensures health does not go above or below min/max
         curHealth = Mathf.Clamp(curHealth + amount, 0, maxHealth);
-        Debug.Log(curHealth + "/" + maxHealth);
+        //Debug.Log(curHealth + "/" + maxHealth);
 
+        if (curHealth == 2) {
+            hearts[0].sprite = damageHeart;
+        }
+        if (curHealth == 1) {
+            hearts[1].sprite = damageHeart;
+        }
         // if dead
         if (curHealth == 0) {
+            hearts[2].sprite = damageHeart;
             die();
         }
     }
@@ -499,6 +470,9 @@ public class Player_Movement : MonoBehaviour
         rb.transform.position = SpawnPoint.transform.position;
         rb.bodyType = RigidbodyType2D.Dynamic;
         curHealth = maxHealth;
+        for (int i = 0; i < hearts.Count; i++) {
+            hearts[i].sprite = fullHeart;
+        }
     }
 
     public int checkMaterial(YarnType yarnType){
@@ -700,7 +674,7 @@ public class Player_Movement : MonoBehaviour
         jumpForce = jumpForce * factor;
     }
 
-    public void Flip(){ // Flip animation 
+    public void Flip(){ // Flip animation
         animScale = transform.localScale;
         animScale.x *= -1;
         transform.localScale = animScale;

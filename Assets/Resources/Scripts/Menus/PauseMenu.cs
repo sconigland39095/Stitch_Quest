@@ -12,8 +12,10 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] SettingsMenu settingsMenu;
     public GameObject settingsScreen;
     bool isSettingsUp = false;
+    public GameObject controlsScreen;
+    bool isControlsUp = false;
     public GameObject confirmMainMenuScreen;
-    public GameObject confirmQuitScreen;
+    //public GameObject confirmQuitScreen;
     bool isConfirmUp = false;
     bool canTogglePauseScreen;
 
@@ -21,9 +23,10 @@ public class PauseMenu : MonoBehaviour
     void Start()
     {
         pauseScreen.SetActive(false);
+        controlsScreen.SetActive(false);
         //settingsScreen.SetActive(false);
         confirmMainMenuScreen.SetActive(false);
-        confirmQuitScreen.SetActive(false);
+        //confirmQuitScreen.SetActive(false);
 
         canTogglePauseScreen = true;
         settingsMenu.LoadVolumeOptions();
@@ -83,6 +86,27 @@ public class PauseMenu : MonoBehaviour
         Debug.Log(canTogglePauseScreen);
     }
 
+    public void ToggleControls() {
+        // if the screen is up, want to turn off and allow toggle pause menu
+        if (isControlsUp) {
+            canTogglePauseScreen = true;
+            controlsScreen.SetActive(false);
+            isControlsUp = false;
+
+            // bring back pause menu
+            pauseScreen.SetActive(true);
+        }
+        else {
+            canTogglePauseScreen = false;
+            controlsScreen.SetActive(true);
+            isControlsUp = true;
+
+            // retract pause menu
+            pauseScreen.SetActive(false);
+        }
+        Debug.Log(canTogglePauseScreen);
+    }
+
     public void ToggleConfirmMainMenu() {
         if (isConfirmUp) {
             canTogglePauseScreen = true;
@@ -96,6 +120,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    /*
     public void ToggleConfirmQuit() {
         if (isConfirmUp) {
             canTogglePauseScreen = true;
@@ -108,6 +133,7 @@ public class PauseMenu : MonoBehaviour
             isConfirmUp = true;
         }
     }
+    */
 
     public void ReturnToMainMenu() {
         //confirmMainMenuScreen.SetActive(false);
