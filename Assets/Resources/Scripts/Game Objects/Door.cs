@@ -80,7 +80,7 @@ public class Door : MonoBehaviour
                 player.interactIndicator.SetActive(false);
                 spriteRenderer.sprite = openSprite;
                 //coll.enabled = false;
-                Destroy(this.gameObject);
+                Destroy(this.gameObject, 0.5f);
                 Destroy(other.gameObject);
             }   
         }       
