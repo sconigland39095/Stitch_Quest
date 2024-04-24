@@ -43,12 +43,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 700
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,175 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: BossTiedUp_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c184a1fcec29c30498fc321bc53f38b7
+      internalID: 2047280075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_1
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7f2e8074ef7e9b4d80a20fd59c8e31d
+      internalID: -1913604609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_2
+      rect:
+        serializedVersion: 2
+        x: 2644
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f340aa0a1f91a4880ee99c3c34944a
+      internalID: -1822829824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_3
+      rect:
+        serializedVersion: 2
+        x: 3966
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f48bcb8caf76434d81a171c0e9a5de7
+      internalID: -1777302873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_4
+      rect:
+        serializedVersion: 2
+        x: 5288
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0d78b390e014744f8bb6a991c397b10
+      internalID: -1969902928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_5
+      rect:
+        serializedVersion: 2
+        x: 6610
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f5f24a553f09945b5485008a50c136
+      internalID: -2009615735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_6
+      rect:
+        serializedVersion: 2
+        x: 7932
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4124d6ed7ca0a742b4001df710fb594
+      internalID: 155037444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossTiedUp_7
+      rect:
+        serializedVersion: 2
+        x: 9254
+        y: 0
+        width: 1322
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad02b6446eba78d4fbf4e534a352e517
+      internalID: 387507877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +300,15 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BossTiedUp_0: 2047280075
+      BossTiedUp_1: -1913604609
+      BossTiedUp_2: -1822829824
+      BossTiedUp_3: -1777302873
+      BossTiedUp_4: -1969902928
+      BossTiedUp_5: -2009615735
+      BossTiedUp_6: 155037444
+      BossTiedUp_7: 387507877
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
