@@ -101,7 +101,7 @@ GameObject:
   - component: {fileID: 1107573843900401576}
   m_Layer: 6
   m_Name: Test Material Platform
-  m_TagString: Untagged
+  m_TagString: Material
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -234,7 +234,6 @@ MonoBehaviour:
   playerInArea: 0
   selfPlatform: {fileID: 6049733295355434672}
   collide1: {fileID: 8300000, guid: d50005fa9fa9186499c475685e6f7b92, type: 3}
-  collide2: {fileID: 8300000, guid: 5ada86e9bb0a6654d9d09aa83265d559, type: 3}
 --- !u!70 &9090745158488329905
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -294,7 +293,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 2750892623712137736, guid: 2d768824517422747a124a0214b46afc, type: 2}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

@@ -600,8 +600,8 @@ public class Player_Movement : MonoBehaviour
         ifCollecting = true;
         collectTimer = collectTime;
         //stitchSoundEffect.Play();
+        audioSource.PlayOneShot(platformPlace, 1f);
         if(yarnType == YarnType.STANDARD){
-            audioSource.PlayOneShot(platformPlace, 1f);
             anim.SetBool("Stitch_Normal", true);
         }
         else if(yarnType == YarnType.STICKY){

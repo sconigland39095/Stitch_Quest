@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 4419932014016562875}
   m_Layer: 6
   m_Name: Sticky Platform
-  m_TagString: Untagged
+  m_TagString: Material
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -297,7 +297,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SlowdownFactor: 0.5
   JumpHeightFactor: 0.5
-  self: {fileID: 0}
+  self: {fileID: 6049733295355434672}
   player: {fileID: 0}
 --- !u!82 &4419932014016562875
 AudioSource:
@@ -310,7 +310,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 2750892623712137736, guid: 2d768824517422747a124a0214b46afc, type: 2}
   m_audioClip: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0

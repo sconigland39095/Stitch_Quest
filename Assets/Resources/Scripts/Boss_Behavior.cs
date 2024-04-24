@@ -29,6 +29,8 @@ public class boss_behavior : MonoBehaviour
 
     private BoxCollider2D coll;
 
+    public Animator anim;
+
     [SerializeField] public float timeBetweenAttacks;
 
     [SerializeField] public Vector2 waitPosition;
@@ -46,6 +48,7 @@ public class boss_behavior : MonoBehaviour
         //attackTimer = 0;
         attackWait = 0;
         coll = GetComponent<BoxCollider2D>();
+        anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame

@@ -17,6 +17,8 @@ public class Donut_Platform : MonoBehaviour
 
     [SerializeField] public AudioClip collide1;
 
+    Collider2D[] colliders;
+
     //[SerializeField] private GameObject indicator;
 
     [SerializeField] private GameObject selfPlatform;
@@ -28,6 +30,7 @@ public class Donut_Platform : MonoBehaviour
         coll = GetComponent<CircleCollider2D>();
         render = GetComponent<Renderer>();
         //indicator.SetActive(false);
+        Debug.Log("Start runs");
         isSolid = true;
         coll.enabled = true;
         render.enabled = true;
@@ -39,7 +42,11 @@ public class Donut_Platform : MonoBehaviour
     void Update()
     {
         if(playerInArea){
+            //Debug.Log("Player in area");
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+            //Debug.Log("Is solid: " + isSolid);
+            //Debug.Log("Is grounded: " + player.isGrounded());
+            //Debug.Log("Is firing: " + Input.GetButtonDown("Fire2"));
             /*if(Input.GetButtonDown("Fire1") && player.checkMaterial() > 0 && isSolid == false && player.isGrounded()){
                 player.Place();
                 coll.enabled = true;
@@ -48,6 +55,7 @@ public class Donut_Platform : MonoBehaviour
                 indicator.SetActive(false);
             }*/
             if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
+                Debug.Log("Main unravel somehow runs");
                 player.Unravel(yarnController.GetYarnType());
                 coll.enabled = false;
                 render.enabled = false;
@@ -61,6 +69,7 @@ public class Donut_Platform : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            //Debug.Log("Enter trigger.");
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             playerInArea = true;
             player.interactIndicator.SetActive(true);
@@ -69,9 +78,30 @@ public class Donut_Platform : MonoBehaviour
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
-            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+            
+            bool touchingAnyColliders = false;
+            Player_Movement player = other.GetComponent<Player_Movement>();
+            colliders = FindObjectsOfType<Collider2D>();
+            
+            foreach (Collider2D collider in colliders) {
+                //Debug.Log(collider.gameObject.name);
+                // check if the player is still touching a material tree collider.
+                if (collider.gameObject.CompareTag("Material")) {
+                    //Debug.Log(collider.gameObject.name + "is a material tree");
+                    if (player.coll.IsTouching(collider)) {
+                        touchingAnyColliders = true;
+                    }
+                }
+            }
+            
+            if (!touchingAnyColliders) {
+                playerInArea = false;
+                player.interactIndicator.SetActive(false);
+            }
+            //Debug.Log("Exit trigger.");
+            //var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             playerInArea = false;
-            player.interactIndicator.SetActive(false);
+            //player.interactIndicator.SetActive(false);
         }
     }
 

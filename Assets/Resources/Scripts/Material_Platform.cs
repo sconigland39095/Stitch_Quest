@@ -19,6 +19,8 @@ public class Material_Platform : MonoBehaviour
 
     [SerializeField] private GameObject selfPlatform;
 
+    Collider2D[] colliders;
+
     [SerializeField] public AudioClip collide1;
 
 
@@ -71,9 +73,29 @@ public class Material_Platform : MonoBehaviour
     void OnTriggerExit2D(Collider2D other){
         if (other.CompareTag("Player"))
         {
-            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+            
+            bool touchingAnyColliders = false;
+            Player_Movement player = other.GetComponent<Player_Movement>();
+            colliders = FindObjectsOfType<Collider2D>();
+            
+            foreach (Collider2D collider in colliders) {
+                //Debug.Log(collider.gameObject.name);
+                // check if the player is still touching a material tree collider.
+                if (collider.gameObject.CompareTag("Material")) {
+                    //Debug.Log(collider.gameObject.name + "is a material tree");
+                    if (player.coll.IsTouching(collider)) {
+                        touchingAnyColliders = true;
+                    }
+                }
+            }
+            
+            if (!touchingAnyColliders) {
+                playerInArea = false;
+                player.interactIndicator.SetActive(false);
+            }
+
+
             playerInArea = false;
-            player.interactIndicator.SetActive(false);
         }
     }
 
