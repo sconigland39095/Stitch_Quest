@@ -52,7 +52,10 @@ public class Player_Movement : MonoBehaviour
     // private -> public so npc can access
     public Animator anim;
 
-    [SerializeField]public GameObject SpawnPoint;
+    GameObject SpawnPoint;
+    public void SetSpawnPoint(GameObject checkpoint) {
+        SpawnPoint = checkpoint;
+    }
 
     [SerializeField] public GameObject Attack_Right_Hitbox;
 
