@@ -351,7 +351,7 @@ public class Player_Movement : MonoBehaviour
                 }
                 else if (Input.GetKey(KeyCode.LeftShift)) {
                     if (Time.time - holdKeyTimer > holdKeyDur) {
-                        Debug.Log("Can Place");
+                        //Debug.Log("Can Place");
                         platformCraft.tryingToPlacePlat = true;
 
                         if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
@@ -361,7 +361,7 @@ public class Player_Movement : MonoBehaviour
                 }
                 // if the player was trying to previously place a platform
                 else if (Input.GetKeyUp(KeyCode.LeftShift) && platformCraft.tryingToPlacePlat) {
-                    Debug.Log("Stop Place");
+                    //Debug.Log("Stop Place");
                     platformCraft.tryingToPlacePlat = false;
                 }
                 else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
