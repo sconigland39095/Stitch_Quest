@@ -23,6 +23,10 @@ public class Platform_Craft : MonoBehaviour
     [SerializeField] SpriteRenderer yarnImage;
     bool craftUp = false;
     public bool tryingToPlacePlat = false;
+    public float platformXPosOffset = -1;
+    public float platformYPosOffset = 1;
+    public float yarnXPosOffset = 1;
+    public float yarnYPosOffset = 1;
 
     // Yarn Rotation: standard -> bouncy -> sticky
     YarnType curYarnType = YarnType.STANDARD;
@@ -49,10 +53,10 @@ public class Platform_Craft : MonoBehaviour
     void Update()
     {
         // new platform craft position
-        platformUI.transform.position = new UnityEngine.Vector2(player.transform.position.x - 1, player.transform.position.y + 1);
+        platformUI.transform.position = new UnityEngine.Vector2(player.transform.position.x + platformXPosOffset, player.transform.position.y + platformYPosOffset);
 
         // new yarn craft position
-        yarnUI.transform.position = new UnityEngine.Vector2(player.transform.position.x + 1, player.transform.position.y + 1);
+        yarnUI.transform.position = new UnityEngine.Vector2(player.transform.position.x + yarnXPosOffset, player.transform.position.y + yarnYPosOffset);
         
         // Toggle the craft screen, if the player isn't currently trying to place a platform
         if (Input.GetKeyUp(KeyCode.LeftShift) && !tryingToPlacePlat) {
@@ -76,15 +80,15 @@ public class Platform_Craft : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.E)) {
                 if (curYarnType == YarnType.STANDARD) {
                     curYarnType = YarnType.BOUNCY;
-                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/LabelBouncy");
+                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/ColorUI Bouncy");
                 }
                 else if (curYarnType == YarnType.BOUNCY) {
                     curYarnType = YarnType.STICKY;
-                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/LabelSticky");            
+                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/ColorUI Sticky");            
                 }
                 else if (curYarnType == YarnType.STICKY) {
                     curYarnType = YarnType.STANDARD;
-                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/LabelNormalColor");
+                    yarnImage.sprite = Resources.Load<Sprite>("Sprites/UI/ColorUI Normal");
                 }
             }
 
