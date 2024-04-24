@@ -43,12 +43,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 700
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -121,7 +121,154 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c44917269e629441b9d02e123c35d53
+      internalID: -556329334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_1
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b82d01748eee7c49b1cedf9f15c9738
+      internalID: 1928091373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_2
+      rect:
+        serializedVersion: 2
+        x: 3070
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04ed8abb8dfabdf4094710e8d480964b
+      internalID: 322350917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_3
+      rect:
+        serializedVersion: 2
+        x: 4605
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a03c2df4b33d744ba7e830c64a5489
+      internalID: 237714721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_4
+      rect:
+        serializedVersion: 2
+        x: 6140
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c45d5d826d424544973c478bcd75f0b
+      internalID: -451089736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_5
+      rect:
+        serializedVersion: 2
+        x: 7675
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 286e3d98ff413db4397f5a266cc8eec5
+      internalID: 558865740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BossLaughHurtTeleport_6
+      rect:
+        serializedVersion: 2
+        x: 9210
+        y: 0
+        width: 1535.7142
+        height: 2505
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcd123429b32e4543924e49edd9bf635
+      internalID: -702747088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -132,7 +279,14 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      BossLaughHurtTeleport_0: -556329334
+      BossLaughHurtTeleport_1: 1928091373
+      BossLaughHurtTeleport_2: 322350917
+      BossLaughHurtTeleport_3: 237714721
+      BossLaughHurtTeleport_4: -451089736
+      BossLaughHurtTeleport_5: 558865740
+      BossLaughHurtTeleport_6: -702747088
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

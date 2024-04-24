@@ -39,6 +39,8 @@ public class boss_behavior : MonoBehaviour
 
     [SerializeField] public float speed;
 
+    [SerializeField] public Vector3 enemySpawnOffset;
+
     [SerializeField] public GameObject bossObject;
     // Start is called before the first frame update
     void Start()
@@ -58,28 +60,28 @@ public class boss_behavior : MonoBehaviour
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             player.interactIndicator.SetActive(true);
             if(Input.GetButtonDown("Fire2") && player.isGrounded()){
-                GameObject.DestroyImmediate(bossObject);
+                anim.SetBool("TiedUp", true);
+                //GameObject.DestroyImmediate(bossObject);
             }
         }
-        //Debug.Log(act);
+        Debug.Log(act);
         float step = speed * Time.deltaTime;
         if(act == action.Resetting && fightStarted){
             act = action.Moving;
-            Instantiate(enemyPrefab, transform.position, transform.rotation);
+            anim.SetBool("Attack", true);
+            Instantiate(enemyPrefab, transform.position + enemySpawnOffset, transform.rotation);
         }
-        if(act == action.Moving){
-            transform.position = Vector2.MoveTowards(transform.position, waitPosition, step);
-            if(new Vector2(transform.position.x, transform.position.y) == waitPosition){
-                act = action.Waiting;
-                attackWait = timeBetweenAttacks;
-            }
-        }
+        /*if(act == action.Moving){
+            
+            
+        }*/
         
         if(attackWait == 0 && act == action.Waiting){
             act = action.Vulnerable;
         }
         if(act == action.Vulnerable){
-            transform.position = Vector2.MoveTowards(transform.position, vulnerablePosition, step);
+            //transform.position = Vector2.MoveTowards(transform.position, vulnerablePosition, step);
+            transform.position = vulnerablePosition;
         }
         if(fightStarted == true){
             //attackTimer--;
@@ -90,14 +92,14 @@ public class boss_behavior : MonoBehaviour
     }
 
     void OnTriggerEnter2D(Collider2D other){
-        Debug.Log("OnTrigger activates");
+        //Debug.Log("OnTrigger activates");
         if (other.CompareTag("Player") && fightStarted == false)
         {
             fightStarted = true;
             act = action.Resetting;
         }
         else if(other.CompareTag("Attack") && other.IsTouching(coll) && act == action.Vulnerable){
-            Debug.Log("Hit");
+            //Debug.Log("Hit");
             health--;
             if(health == 0){
                 act = action.FinalPhase;
@@ -106,5 +108,16 @@ public class boss_behavior : MonoBehaviour
                 act = action.Resetting;
             }
         }
+    }
+
+    void move(){
+        transform.position = waitPosition;
+        //transform.position = Vector2.MoveTowards(transform.position, waitPosition, step);
+        //if(new Vector2(transform.position.x, transform.position.y) == waitPosition){
+        act = action.Waiting;
+        anim.SetBool("Attack", false);
+        anim.SetBool("Waiting", true);
+        attackWait = timeBetweenAttacks;
+        //}
     }
 }

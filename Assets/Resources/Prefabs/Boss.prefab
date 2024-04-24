@@ -105,10 +105,12 @@ MonoBehaviour:
   health: 3
   enemyPrefab: {fileID: 2715901243165472840, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
   attackWait: 0
+  anim: {fileID: 5974172156322102216}
   timeBetweenAttacks: 1000
   waitPosition: {x: 7.221251, y: 8}
   vulnerablePosition: {x: 7.2, y: 2.57}
   speed: 10
+  enemySpawnOffset: {x: -1, y: 0, z: 0}
   bossObject: {fileID: 2292354621572098196}
 --- !u!58 &2702860402258676899
 CircleCollider2D:
