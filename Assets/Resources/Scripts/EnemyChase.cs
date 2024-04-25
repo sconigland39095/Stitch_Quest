@@ -105,7 +105,7 @@ public class EnemyChase : MonoBehaviour
             }
             else {
                 rb.MovePosition(rb.position + speed * Vector2.left * Time.deltaTime);
-                sprite.flipX = true;
+                //sprite.flipX = true;
             }
         
         /*
