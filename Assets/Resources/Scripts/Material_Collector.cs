@@ -22,6 +22,7 @@ public class Material_Collector : MonoBehaviour
         render = GetComponent<SpriteRenderer>();
         indicator.SetActive(false);
         yarnController = GetComponent<YarnController>();
+        playerInArea = false;
         //colliders = FindObjectsOfType<Collider2D>();
     }
 
