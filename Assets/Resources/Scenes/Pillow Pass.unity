@@ -247424,7 +247424,7 @@ GameObject:
   - component: {fileID: 8414594316600986921}
   m_Layer: 0
   m_Name: Boss Spawn
-  m_TagString: Enemy
+  m_TagString: Boss Spawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -247638,7 +247638,7 @@ MonoBehaviour:
   birdDefeat2: {fileID: 8300000, guid: 41ef6c584eebc5c4ea03c7ebd7265078, type: 3}
   birdSlowWalk: {fileID: 8300000, guid: 6991fffd0ac20ce4c9cc5f0099c3aea3, type: 3}
   birdFastWalk: {fileID: 8300000, guid: 20292f3b9a4542c498b20c62e9e947f2, type: 3}
-  startChasing: 0
+  startChasing: 1
 --- !u!224 &8508211545667098811 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 11078825260626852, guid: cd53fdc94577ddd419619e42c8072c44, type: 3}
@@ -248051,6 +248051,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5534707426777305284, guid: 181354bc5450e574fb159db053213fb7, type: 3}
+      propertyPath: m_TagString
+      value: Boss Spawn
+      objectReference: {fileID: 0}
     - target: {fileID: 8532427090120419842, guid: 181354bc5450e574fb159db053213fb7, type: 3}
       propertyPath: m_FlipX
       value: 0
@@ -248063,6 +248067,10 @@ PrefabInstance:
       propertyPath: fleePoint
       value: 
       objectReference: {fileID: 1732992991}
+    - target: {fileID: 9068257779382969906, guid: 181354bc5450e574fb159db053213fb7, type: 3}
+      propertyPath: startChasing
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9068257779382969906, guid: 181354bc5450e574fb159db053213fb7, type: 3}
       propertyPath: fleePointOnRight
       value: 0

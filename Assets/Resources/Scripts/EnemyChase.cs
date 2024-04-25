@@ -35,7 +35,7 @@ public class EnemyChase : MonoBehaviour
      [SerializeField] public AudioClip birdSlowWalk;
 
      [SerializeField] public AudioClip birdFastWalk;
-     public bool startChasing = false;
+    public bool startChasing = false;
 
     // Start is called before the first frame update
     void Start()
@@ -60,6 +60,9 @@ public class EnemyChase : MonoBehaviour
 
         //enemyPursue = GetComponent<EnemyPursue>();
         //enemyPatrol = GetComponent<EnemyPatrol>();
+        if (this.gameObject.tag == "Boss Spawn") {
+            startChasing = true;
+        }
     }
 
     // Update is called once per frame
@@ -176,6 +179,6 @@ public class EnemyChase : MonoBehaviour
         audioSource.Stop();
         //Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
-        Destroy(this.gameObject, killEnemyTime);
+        //Destroy(this.gameObject, killEnemyTime);
     }
 }
