@@ -21,7 +21,7 @@ public class EnemyChase : MonoBehaviour
 
     public bool fleePointOnRight = true;
     public GameObject fleePoint;
-    public float speed = 1f;
+    public float speed = 2f;
 
      AudioSource audioSource;
 
@@ -69,6 +69,7 @@ public class EnemyChase : MonoBehaviour
             audioSource.clip = birdSlowWalk;
             audioSource.Play();
         }
+        /*
         // was: if (playerInArea)
         if(startChasing){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
@@ -90,19 +91,21 @@ public class EnemyChase : MonoBehaviour
         else{
             anim.SetBool("Attacking", false);
         }
-
+        */
         audioSource.Stop();
         audioSource.clip = birdFastWalk;
         audioSource.Play();
             
 
         if (startChasing) {
+            //Debug.Log("is moving");
             if (fleePointOnRight) {
-            rb.MovePosition(rb.position + speed * Vector2.right * Time.deltaTime);
-            sprite.flipX = true;
+                rb.MovePosition(rb.position + speed * Vector2.right * Time.deltaTime);
+                //sprite.flipX = true;
             }
             else {
                 rb.MovePosition(rb.position + speed * Vector2.left * Time.deltaTime);
+                sprite.flipX = true;
             }
         
         /*
@@ -115,6 +118,8 @@ public class EnemyChase : MonoBehaviour
         } 
     }
     
+    // Chase_Trigger code handles the below
+    /*
     // Setting enemy to attack
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -132,6 +137,7 @@ public class EnemyChase : MonoBehaviour
             playerInArea = false;
         }
     }
+    */
 
     // Enemy [INTERACTS] w/ Player
     // was OnCollisionEnter2D
@@ -143,8 +149,9 @@ public class EnemyChase : MonoBehaviour
         }
     }
 
+
     public void die(){ // Where player death is handled, will have animation and respawn later
-        Debug.Log("Enemy death occurs");
+        Debug.Log("dead");
         int deathNum = UnityEngine.Random.Range(1, 3);
             switch(deathNum){
                 case 1:
@@ -160,14 +167,14 @@ public class EnemyChase : MonoBehaviour
         //render.enabled = false;
         //coll.enabled = false;
         if (sprite.flipX) {
-            anim.SetBool("Right", true);
+            anim.SetBool("Left", true);
         }
         else {
-            anim.SetBool("Left", true);
+            anim.SetBool("Right", true);
         }
 
         audioSource.Stop();
-        Debug.Log(anim.GetBool("Right"));
+        //Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
         Destroy(this.gameObject, killEnemyTime);
     }

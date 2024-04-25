@@ -35,7 +35,7 @@ public class Chase_Triggers : MonoBehaviour
             }
         }
         else if (zoneType == ZoneType.END) {
-            if (enemyChase != null) {
+            if (enemyChase == other.GetComponent<EnemyChase>()) {
                 enemyChase.startChasing = false;
                 enemyChase.die();
             }
