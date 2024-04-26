@@ -287278,6 +287278,10 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 2101144531}
+    - target: {fileID: 2345538170585792124, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
+      propertyPath: parallaxEffectMultiplier.x
+      value: -0.15
+      objectReference: {fileID: 0}
     - target: {fileID: 3957321510439748998, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_LocalPosition.x
       value: 123.1
@@ -287322,6 +287326,10 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 2101144531}
+    - target: {fileID: 4293952482088543518, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
+      propertyPath: parallaxEffectMultiplier.x
+      value: -0.15
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

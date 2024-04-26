@@ -637,6 +637,8 @@ public class Player_Movement : MonoBehaviour
                 GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
             }
         }
+        // No longer allowing the player to make sticky platforms
+        /*
         else if (yarnType == YarnType.STICKY) {
             if (platformType == PlatformType.STANDARD) {
                 GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
@@ -648,6 +650,7 @@ public class Player_Movement : MonoBehaviour
                 GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
             }
         }
+        */
     }
 
     public void Unravel(YarnType yarnType){
