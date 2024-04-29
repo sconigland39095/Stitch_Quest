@@ -86,7 +86,7 @@ public class boss_behavior : MonoBehaviour
         if(fightStarted == true){
             //attackTimer--;
             if(attackWait > 0){
-                attackWait--;
+                attackWait -= Time.deltaTime;
             }
         }
     }
