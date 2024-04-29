@@ -42,6 +42,7 @@ public class Player_Movement : MonoBehaviour
     int sticky_material_count;
 
     Platform_Craft platformCraft;
+    public bool doorJustUnlocked = false;
 
     // private -> public so npc can access
     public Rigidbody2D rb;
@@ -261,6 +262,11 @@ public class Player_Movement : MonoBehaviour
             if (materialInvincibleTimer < 0) {
                 materialIfInvincible = false;
             }
+        }
+
+        if (doorJustUnlocked) {
+            interactIndicator.SetActive(false);
+            doorJustUnlocked = false;
         }
 
         // Checks for horizontal movement and applies it

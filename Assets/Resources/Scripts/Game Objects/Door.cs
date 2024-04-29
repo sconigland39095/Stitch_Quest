@@ -9,13 +9,13 @@ public class Door : MonoBehaviour
     [SerializeField] YarnType keyYarn;
     [SerializeField] Sprite openSprite;
     SpriteRenderer spriteRenderer;
-    BoxCollider2D coll;
+    //BoxCollider2D coll;
 
     // Start is called before the first frame update
     void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        coll = GetComponent<BoxCollider2D>();
+        //coll = GetComponent<BoxCollider2D>();
     }
 
     // Update is called once per frame
@@ -78,6 +78,7 @@ public class Door : MonoBehaviour
             // The correct key (yarn + platform type) has been inserted
             if (correctYarn && correctPlatform) {
                 player.interactIndicator.SetActive(false);
+                player.doorJustUnlocked = true;
                 spriteRenderer.sprite = openSprite;
                 //coll.enabled = false;
                 Destroy(this.gameObject, 0.5f);
