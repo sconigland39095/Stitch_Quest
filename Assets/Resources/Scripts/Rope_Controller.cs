@@ -27,6 +27,8 @@ public class Rope_Controller : MonoBehaviour
 
     RaycastHit2D hit;
 
+    RaycastHit2D indicatorRange;
+
     RaycastHit2D lineOfSightCheck;
 
     public bool hitObject;
@@ -130,17 +132,18 @@ public class Rope_Controller : MonoBehaviour
             float dist = Vector2.Distance(GrapplePoints[i].transform.position, position);
             lineOfSightCheck = Physics2D.Linecast(position, GrapplePoints[i].ClosestPoint(position), ground); // Line of sight check
             Vector2 direction = GrapplePoints[i].ClosestPoint(position) - position;
-            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //check potential grapple
+            hit = Physics2D.Raycast(position, direction, 4.0f, grapplePoint); //check potential grapple
+            indicatorRange = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //check potential grapple
             //Debug.Log(lineOfSightCheck);
             //Debug.Log(hit.transform.name);
             //Debug.Log(lineOfSightCheck.transform.name);
-            if (dist < closest && lineOfSightCheck.transform == null){
+            if (dist < closest && lineOfSightCheck.transform == null && hit.collider != null){
                 closest = dist;
                 closestPoint = GrapplePoints[i];
             }     
         }
 
-        // Player is trying to garpple
+        // Player is trying to grapple
         if (tryingToFire) {
             Fire(position, grapplePoint, closestPoint);
         }
@@ -169,7 +172,7 @@ public class Rope_Controller : MonoBehaviour
             //Vector2 DebugEndpoint = position + (direction.normalized*10.0f);
             //Debug.DrawLine(position, DebugEndpoint, Color.white, 10.0f);
 
-            hit = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //ensures it only grapples to valid grapple points
+            hit = Physics2D.Raycast(position, direction, 4.0f, grapplePoint); //ensures it only grapples to valid grapple points
 
             //Debug.Log(hit.transform.name);
             if (hit.collider != null)

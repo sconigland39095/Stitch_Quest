@@ -162,6 +162,7 @@ public class Player_Movement : MonoBehaviour
 
     public Vector3 animScale;
 
+    public bool isStick;
     // Start is called before the first frame update
     private void Start()
     {
@@ -176,6 +177,7 @@ public class Player_Movement : MonoBehaviour
         Attack_Left_Hitbox.SetActive(false);
         direction = Direction.Right;
         Act = action.idle;
+        isStick = false;
         
         interactIndicator.SetActive(false);
         talkIndicator.SetActive(false);
@@ -215,7 +217,7 @@ public class Player_Movement : MonoBehaviour
         //Debug.Log(isCollecting);
         //Debug.Log(isGrounded());
         if(jumpTime > 0){
-            jumpTime--;
+            jumpTime -= Time.deltaTime;
         }
 
         if (ifCollecting) {
@@ -344,7 +346,13 @@ public class Player_Movement : MonoBehaviour
 
             if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
             {
-                
+                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                anim.SetBool("Jump", true);
+                Act = action.jump;
+                jumpTime = 30;
+            }
+            else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall
+            {
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
                 Act = action.jump;
@@ -694,19 +702,21 @@ public class Player_Movement : MonoBehaviour
 
     public void Stick(Vector2 newDown)
     {
-        Debug.Log("Gets in stick");
+        //Debug.Log("Gets in stick");
         //rb.AddForce(newDown);
         gravityForce = newDown * 9.8f;
-        Debug.Log("New gravity:" + newDown);
-        Debug.DrawLine(transform.position, transform.position - transform.up, Color.white);
+        //Debug.Log("New gravity:" + newDown);
+        //Debug.DrawLine(transform.position, transform.position - transform.up, Color.white);
         //Physics2D.gravity = newDown * 9.8f;
-        transform.rotation *= Quaternion.FromToRotation(-transform.up, newDown);
-        transform.up = -newDown;
+        //transform.rotation *= Quaternion.FromToRotation(-transform.up, newDown);
+        //transform.up = -newDown;
+        isStick = true;
     }
 
     public void Unstick(){
-        transform.rotation = Quaternion.identity;
+        //transform.rotation = Quaternion.identity;
         gravityForce = defaultGravityForce;
+        isStick = false;
     }
 
     

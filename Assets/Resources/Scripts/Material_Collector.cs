@@ -44,33 +44,37 @@ public class Material_Collector : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player") && canCollect)
-        {
-            playerInArea = true;
-            indicator.SetActive(true);
+        if(other.isTrigger == false){
+            if (other.CompareTag("Player") && canCollect)
+            {
+                playerInArea = true;
+                indicator.SetActive(true);
+            }
         }
     }
     void OnTriggerExit2D(Collider2D other){
-        if (other.CompareTag("Player"))
-        {
-            bool touchingAnyColliders = false;
-            Player_Movement player = other.GetComponent<Player_Movement>();
-            colliders = FindObjectsOfType<Collider2D>();
-            
-            foreach (Collider2D collider in colliders) {
-                //Debug.Log(collider.gameObject.name);
-                // check if the player is still touching a material tree collider.
-                if (collider.gameObject.CompareTag("Material")) {
-                    //Debug.Log(collider.gameObject.name + "is a material tree");
-                    if (player.coll.IsTouching(collider)) {
-                        touchingAnyColliders = true;
+        if(other.isTrigger == false){
+            if (other.CompareTag("Player"))
+            {
+                bool touchingAnyColliders = false;
+                Player_Movement player = other.GetComponent<Player_Movement>();
+                colliders = FindObjectsOfType<Collider2D>();
+                
+                foreach (Collider2D collider in colliders) {
+                    //Debug.Log(collider.gameObject.name);
+                    // check if the player is still touching a material tree collider.
+                    if (collider.gameObject.CompareTag("Material")) {
+                        //Debug.Log(collider.gameObject.name + "is a material tree");
+                        if (player.coll.IsTouching(collider)) {
+                            touchingAnyColliders = true;
+                        }
                     }
                 }
-            }
-            
-            if (!touchingAnyColliders) {
-                playerInArea = false;
-                indicator.SetActive(false);
+                
+                if (!touchingAnyColliders) {
+                    playerInArea = false;
+                    indicator.SetActive(false);
+                }
             }
         }
     }

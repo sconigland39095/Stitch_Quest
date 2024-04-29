@@ -17,10 +17,12 @@ public class DeathZone : MonoBehaviour
     }
     //void OnCollisionEnter2D(Collision2D collision){
     void OnTriggerEnter2D(Collider2D other){
-        var player = other.gameObject.GetComponent<Player_Movement>();
-        if(player != null) // Error checking
-        {
-            player.die();
+        if(other.isTrigger == false){
+            var player = other.gameObject.GetComponent<Player_Movement>();
+            if(player != null) // Error checking
+            {
+                player.die();
+            }
         }
     }
 }

@@ -13,6 +13,8 @@ public class StickyPlatform : MonoBehaviour
     public GameObject self;
     // Adjusts how much the sticky platform reduces speed and jump height respectively.
 
+    public Vector2 new_down;
+
     //bool playerOn;
 
     public Player_Movement player;
@@ -48,12 +50,22 @@ public class StickyPlatform : MonoBehaviour
             //print(Physics2D.gravity);
             player.transform.Rotate(0, 0, Vector2.Angle(Physics2D.gravity, prevGravity));
             print("Angle rotated:" + Vector2.Angle(Physics2D.gravity, prevGravity));*/
+            // Old code based around donut
+            /*
             Debug.Log("donut pos:" + self.transform.position);
             Debug.Log("player pos:" + player.transform.position);
             var down_heading = self.transform.position - player.transform.position;
             var down_distance = down_heading.magnitude;
             var new_down = down_heading / down_distance;
+            */
             //var new_down = self.transform.position;
+            var down_heading = self.transform.position.x - player.transform.position.x;
+            if(down_heading < 0){
+                new_down = Vector2.left;
+            }
+            else{
+                new_down = Vector2.right;
+            }
             
             
             player.Stick(new_down);
