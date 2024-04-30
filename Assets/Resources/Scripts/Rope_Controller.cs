@@ -16,6 +16,10 @@ public class Rope_Controller : MonoBehaviour
 
     [SerializeField] string ValidGrappleLayer;
 
+    [SerializeField] CircleCollider2D GrappleCircle;
+
+    [SerializeField] CircleCollider2D GrappleIndicatorCircle;
+
 
     public List<Collider2D> GrapplePoints = new List<Collider2D>();
     public GameObject hookShooter;
@@ -132,12 +136,14 @@ public class Rope_Controller : MonoBehaviour
             float dist = Vector2.Distance(GrapplePoints[i].transform.position, position);
             lineOfSightCheck = Physics2D.Linecast(position, GrapplePoints[i].ClosestPoint(position), ground); // Line of sight check
             Vector2 direction = GrapplePoints[i].ClosestPoint(position) - position;
-            hit = Physics2D.Raycast(position, direction, 4.0f, grapplePoint); //check potential grapple
-            indicatorRange = Physics2D.Raycast(position, direction, 10.0f, grapplePoint); //check potential grapple
+            hit = Physics2D.Raycast(position, direction, GrappleCircle.radius*2, grapplePoint); //check potential grapple
+            indicatorRange = Physics2D.Raycast(position, direction, GrappleIndicatorCircle.radius*2, grapplePoint); //check potential grapple
+            //Debug.DrawRay(hit.origin, hit.direction, Color.blue, 0.1f);
             //Debug.Log(lineOfSightCheck);
             //Debug.Log(hit.transform.name);
             //Debug.Log(lineOfSightCheck.transform.name);
             if (dist < closest && lineOfSightCheck.transform == null && hit.collider != null){
+                //Debug.Log("hit works");
                 closest = dist;
                 closestPoint = GrapplePoints[i];
             }     
@@ -194,6 +200,7 @@ public class Rope_Controller : MonoBehaviour
                 }
                 else if (hit.transform.gameObject.CompareTag("Interactable") == true) // Hits an interactable
                 {
+                    // Add check for player being grounded in this if statement
                     hitObject = true;
                     //Debug.Log("Hits object");
                     newHook.connectedBody = hit.transform.gameObject.GetComponent<Rigidbody2D>();
@@ -220,6 +227,7 @@ public class Rope_Controller : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
+        //Debug.Log("Trigger enter");
         LayerMask layer = other.gameObject.layer;
         if (LayerMask.LayerToName(layer) == ValidGrappleLayer){
             GrapplePoints.Add(other);

@@ -64,7 +64,7 @@ public class boss_behavior : MonoBehaviour
                 //GameObject.DestroyImmediate(bossObject);
             }
         }
-        Debug.Log(act);
+        //Debug.Log(act);
         float step = speed * Time.deltaTime;
         if(act == action.Resetting && fightStarted){
             act = action.Moving;

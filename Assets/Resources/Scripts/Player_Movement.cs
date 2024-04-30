@@ -163,6 +163,7 @@ public class Player_Movement : MonoBehaviour
     public Vector3 animScale;
 
     public bool isStick;
+    public bool isStickCeiling;
     // Start is called before the first frame update
     private void Start()
     {
@@ -203,13 +204,14 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+
         action prevAct = Act;
-        Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
-        Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
-        if(isGrounded()){
+        //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
+        //Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
+        if (isGrounded()) {
             anim.SetBool("Grounded", true);
         }
-        else{
+        else {
             anim.SetBool("Grounded", false);
         }
         //Debug.Log(collectTime);
@@ -237,7 +239,7 @@ public class Player_Movement : MonoBehaviour
             }
         }
 
-        if(collectTimer == 0 && Act == action.collect){
+        if (collectTimer == 0 && Act == action.collect) {
             anim.SetBool("Stitch_Normal", false);
             anim.SetBool("Stitch_Sticky", false);
             anim.SetBool("Stitch_Bouncy", false);
@@ -245,7 +247,7 @@ public class Player_Movement : MonoBehaviour
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
         }
-        if(attackTimer == 0 && Act == action.attack){
+        if (attackTimer == 0 && Act == action.attack) {
             anim.SetBool("Attack", false);
             Act = action.idle;
             Attack_Right_Hitbox.SetActive(false);
@@ -273,15 +275,15 @@ public class Player_Movement : MonoBehaviour
 
         // Checks for horizontal movement and applies it
         // as long as player isn't attacking (or collecting)
-        if (ifAttacking)  {
+        if (ifAttacking) {
             float dirX = 0;
-            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
             anim.SetBool("Move", false);
             anim.SetBool("Attack", true);
         }
         else if (ifCollecting) {
             float dirX = 0;
-            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
             anim.SetBool("Move", false);
             //anim.SetBool("Collecting", true);
         }
@@ -292,55 +294,55 @@ public class Player_Movement : MonoBehaviour
             //vel = Quaternion.FromToRotation(-transform.up, Vector2.down) * vel;
             //vel *= transform.right.normalized;
             //vel *= transform.up.normalized;
-            rb.velocity = new Vector2(dirX*moveSpeed, rb.velocity.y);
+            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
             //rb.MoveRotation(Quaternion.LookRotation(transform.right, transform.up));
             //Debug.DrawLine(transform.position, rb.velocity + new Vector2(transform.position.x, transform.position.y), Color.yellow, 0.1f);
-            
+
             //Debug.Log(rb.velocity);
 
             // Checks for directions and sets appropriate animation bools
-            if(dirX > 0f){
+            if (dirX > 0f) {
                 anim.SetBool("Move", true);
-                if(direction == Direction.Left){ // Direction is changing
+                if (direction == Direction.Left) { // Direction is changing
                     Flip();
                 }
                 direction = Direction.Right;
                 Act = action.move;
             }
-            else if(dirX < 0f){
+            else if (dirX < 0f) {
                 anim.SetBool("Move", true);
-                if(direction == Direction.Right){ // Direction is changing
+                if (direction == Direction.Right) { // Direction is changing
                     Flip();
                 }
                 direction = Direction.Left;
                 Act = action.move;
             }
-            else{
+            else {
                 anim.SetBool("Move", false);
                 Act = action.idle;
             }
-            if(isGrounded() == false){
+            if (isGrounded() == false) {
                 Act = action.jump;
             }
         }
 
-        if (prevAct != action.move && Act == action.move){ // Just began moving, play sound effect
+        if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
             audioSource.Stop();
             audioSource.clip = terrainWalk;
             audioSource.Play();
         }
-        
-        if(Act == action.idle){
+
+        if (Act == action.idle) {
             audioSource.Stop();
         }
 
-        if(isGrounded() == false){ // Stop playing walk sound while in air
+        if (isGrounded() == false) { // Stop playing walk sound while in air
             audioSource.Stop();
         }
 
         //if(Act == action.idle){
-            
-            if(isGrounded() && jumpTime == 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
+
+            if (isGrounded() && jumpTime <= 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
                 anim.SetBool("Jump", false);
             }
 
@@ -349,14 +351,21 @@ public class Player_Movement : MonoBehaviour
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
                 Act = action.jump;
-                jumpTime = 30;
+                jumpTime = 0.25f;
             }
-            else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall
+            else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall/ceiling
             {
-                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                if (isStickCeiling)
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, -1.0f);
+                }
+                else
+                {
+                    rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                }
                 anim.SetBool("Jump", true);
                 Act = action.jump;
-                jumpTime = 30;
+                jumpTime = 0.25f;
             }
             if(isGrounded()){
             // Place Platforms
@@ -700,7 +709,7 @@ public class Player_Movement : MonoBehaviour
         transform.localScale = animScale;
     }
 
-    public void Stick(Vector2 newDown)
+    public void Stick(Vector2 newDown, bool ceiling)
     {
         //Debug.Log("Gets in stick");
         //rb.AddForce(newDown);
@@ -711,12 +720,14 @@ public class Player_Movement : MonoBehaviour
         //transform.rotation *= Quaternion.FromToRotation(-transform.up, newDown);
         //transform.up = -newDown;
         isStick = true;
+        isStickCeiling = ceiling;
     }
 
     public void Unstick(){
         //transform.rotation = Quaternion.identity;
         gravityForce = defaultGravityForce;
         isStick = false;
+        isStickCeiling = false;
     }
 
     

@@ -59,16 +59,29 @@ public class StickyPlatform : MonoBehaviour
             var new_down = down_heading / down_distance;
             */
             //var new_down = self.transform.position;
-            var down_heading = self.transform.position.x - player.transform.position.x;
+            Vector2 closepoint = self.GetComponent<Collider2D>().ClosestPoint(player.transform.position);
+            var down_heading = closepoint.x - player.transform.position.x;
+            var isCeiling = false;
+            Debug.Log(down_heading);
             if(down_heading < 0){
                 new_down = Vector2.left;
             }
-            else{
+            else if(down_heading > 0){
                 new_down = Vector2.right;
+            }
+            else
+            {
+                Debug.Log("Gets in upsidedown bit");
+                var relative_y_pos = closepoint.y - player.transform.position.y;
+                if(relative_y_pos > 0)
+                {
+                    isCeiling = true;
+                    new_down = Vector2.up;
+                }
             }
             
             
-            player.Stick(new_down);
+            player.Stick(new_down, isCeiling);
             
         }
     }
