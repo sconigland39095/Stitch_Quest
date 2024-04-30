@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+//using System.Numerics;
+
 //using System.Diagnostics;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
@@ -99,6 +101,11 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
 
+    bool platformToPlaceSet = false;
+    GameObject currentPlatformToPlace = null;
+    Rigidbody2D rbPlat;
+    [SerializeField] float platformTransparency = 0.5f;
+    [SerializeField] float platformSpeed = 5f;
     [SerializeField] public GameObject platformPrefab; // Platform
 
     [SerializeField] public GameObject stickyPlatformPrefab; // Platform
@@ -367,6 +374,7 @@ public class Player_Movement : MonoBehaviour
                 Act = action.jump;
                 jumpTime = 0.25f;
             }
+
             if(isGrounded()){
             // Place Platforms
                 if (Input.GetKeyDown(KeyCode.LeftShift)) {
@@ -376,7 +384,15 @@ public class Player_Movement : MonoBehaviour
                     if (Time.time - holdKeyTimer > holdKeyDur) {
                         //Debug.Log("Can Place");
                         platformCraft.tryingToPlacePlat = true;
+                        Vector2 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
 
+                        if (platformToPlaceSet == false) {
+                            SetPlatformToCraft(mousePosition, platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                            platformToPlaceSet = true;
+                            Debug.Log("set platform: " + platformToPlaceSet);
+                        }
+                        PreviewPlatform(mousePosition);
+                        
                         if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
                             Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
                         }  
@@ -386,7 +402,12 @@ public class Player_Movement : MonoBehaviour
                 else if (Input.GetKeyUp(KeyCode.LeftShift) && platformCraft.tryingToPlacePlat) {
                     //Debug.Log("Stop Place");
                     platformCraft.tryingToPlacePlat = false;
+                    platformToPlaceSet = false;
+                    Destroy(currentPlatformToPlace);
+                    currentPlatformToPlace = null;
+                    Debug.Log("set platform: " + platformToPlaceSet);
                 }
+
                 else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
                 //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                     anim.SetBool("Attack", true);
@@ -617,6 +638,51 @@ public class Player_Movement : MonoBehaviour
         Act = action.collect;
     }
 
+    void SetPlatformToCraft (Vector3 mousePosition, YarnType yarnType, PlatformType platformType) {
+        if (yarnType == YarnType.STANDARD) {
+            if (platformType == PlatformType.STANDARD) {
+                currentPlatformToPlace = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                currentPlatformToPlace = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.DONUT) {
+                currentPlatformToPlace = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+        }
+        else if (yarnType == YarnType.BOUNCY) {
+            if (platformType == PlatformType.STANDARD) {
+                currentPlatformToPlace = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                currentPlatformToPlace = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+            }
+            else if (platformType == PlatformType.DONUT) {
+                currentPlatformToPlace = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+            }
+        }
+
+        if (currentPlatformToPlace != null) {
+            BoxCollider2D collPlat = currentPlatformToPlace.GetComponent<BoxCollider2D>();
+            //collPlat.enabled = false;
+            collPlat.isTrigger = true;
+            //Debug.Log(collPlat.enabled);
+            rbPlat = currentPlatformToPlace.GetComponent<Rigidbody2D>();
+            //rbPlat.bodyType = RigidbodyType2D.Dynamic;
+            //rbPlat.gravityScale = 0;
+            SpriteRenderer spriteRendererPlat = currentPlatformToPlace.GetComponent<SpriteRenderer>();
+            spriteRendererPlat.color = new Color(1f, 1f, 1f, platformTransparency);
+        }
+    }
+
+    void PreviewPlatform(Vector3 mousePosition) {
+        if (currentPlatformToPlace != null) {
+            //Debug.Log("previewing platform");
+            Vector2 position = Vector2.Lerp(currentPlatformToPlace.transform.position, mousePosition, platformSpeed);
+            rbPlat.MovePosition(position);
+        }
+    }
+
     public void Place(YarnType yarnType, PlatformType platformType){
         decrementMaterial(yarnType);
         rb.bodyType = RigidbodyType2D.Static;
@@ -674,6 +740,9 @@ public class Player_Movement : MonoBehaviour
             }
         }
         */
+
+        Destroy(currentPlatformToPlace);
+        currentPlatformToPlace = null;
     }
 
     public void Unravel(YarnType yarnType){
