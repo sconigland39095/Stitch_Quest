@@ -23,6 +23,8 @@ public class Donut_Platform : MonoBehaviour
 
     [SerializeField] private GameObject selfPlatform;
     // Start is called before the first frame update
+    bool dropDownButtonPressed = false;
+
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -62,6 +64,14 @@ public class Donut_Platform : MonoBehaviour
                 isSolid = false;
                 player.interactIndicator.SetActive(false);
                 GameObject.DestroyImmediate(selfPlatform);
+            }
+
+            // Drop Through Platforms Check
+            if (Input.GetAxis("Vertical") < 0) {
+                dropDownButtonPressed = true;
+            }
+            else {
+                dropDownButtonPressed = false;
             }
         }
     }
@@ -112,5 +122,23 @@ public class Donut_Platform : MonoBehaviour
             //var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             audioSource.PlayOneShot(collide1, 1f);
         }
+    }
+
+    void OnCollisionStay2D(Collision2D other) {
+        Player_Movement player = other.gameObject.GetComponent<Player_Movement>();
+
+        if (player != null && dropDownButtonPressed) {
+            if (player.isGrounded() && player.coll.enabled) {
+                //StartCoroutine(PlayerDropDown(player, 0.43f));
+                StartCoroutine(PlayerDropDown(0.7f));
+                //player.coll.isTrigger = true;
+            }
+        }
+    }
+    
+    IEnumerator PlayerDropDown(float collDisableTime) {
+        coll.enabled = false;
+        yield return new WaitForSeconds(collDisableTime);
+        coll.enabled = true;
     }
 }

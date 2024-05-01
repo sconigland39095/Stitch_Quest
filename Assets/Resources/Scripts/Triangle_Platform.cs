@@ -22,6 +22,8 @@ public class Triangle_Platform : MonoBehaviour
     //[SerializeField] private GameObject indicator;
 
     [SerializeField] private GameObject selfPlatform;
+    bool dropDownButtonPressed = false;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -56,6 +58,14 @@ public class Triangle_Platform : MonoBehaviour
                 isSolid = false;
                 player.interactIndicator.SetActive(false);
                 GameObject.DestroyImmediate(selfPlatform);
+            }
+
+            // Drop Through Platforms Check
+            if (Input.GetAxis("Vertical") < 0) {
+                dropDownButtonPressed = true;
+            }
+            else {
+                dropDownButtonPressed = false;
             }
         }
     }
@@ -104,5 +114,23 @@ public class Triangle_Platform : MonoBehaviour
             //var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             audioSource.PlayOneShot(collide1, 1f);
         }
+    }
+
+    void OnCollisionStay2D(Collision2D other) {
+        Player_Movement player = other.gameObject.GetComponent<Player_Movement>();
+
+        if (player != null && dropDownButtonPressed) {
+            if (player.isGrounded() && player.coll.enabled) {
+                //StartCoroutine(PlayerDropDown(player, 0.43f));
+                StartCoroutine(PlayerDropDown(0.8f));
+                //player.coll.isTrigger = true;
+            }
+        }
+    }
+
+    IEnumerator PlayerDropDown(float collDisableTime) {
+        coll.enabled = false;
+        yield return new WaitForSeconds(collDisableTime);
+        coll.enabled = true;
     }
 }
