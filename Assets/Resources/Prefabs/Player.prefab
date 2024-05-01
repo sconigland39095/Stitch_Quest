@@ -417,7 +417,7 @@ Transform:
   m_GameObject: {fileID: 7157292867969910986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.029644, y: -12.411303, z: -10}
+  m_LocalPosition: {x: 7.4371905, y: -12.4113035, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -690,7 +690,7 @@ SpriteRenderer:
   m_SortingLayerID: -186804097
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 306d1b6deb5d00146914bceeed76b3e7, type: 3}
+  m_Sprite: {fileID: -510578284, guid: ba52dacc358be1746954b75f63d43212, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -763,7 +763,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0.027592659}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.55}
+    pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 2.56, y: 2.56}
     newSize: {x: 2.56, y: 2.56}
     adaptiveTilingThreshold: 0.5
@@ -813,6 +813,8 @@ MonoBehaviour:
   knitSFX: {fileID: 8300000, guid: 884d9745096dc1c43aef4e04d6dd6262, type: 3}
   stitchLength: 100
   attackLength: 100
+  platformTransparency: 0.5
+  platformSpeed: 5
   platformPrefab: {fileID: 6049733295355434672, guid: dbc8e4372a5cb7c44b9b3edd094b53cd, type: 3}
   stickyPlatformPrefab: {fileID: 6049733295355434672, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
   bouncyPlatformPrefab: {fileID: 6049733295355434672, guid: 53cbbcd83162d2b4db9c7192425bd5aa, type: 3}
@@ -840,6 +842,7 @@ MonoBehaviour:
   direction: 0
   animScale: {x: 0, y: 0, z: 0}
   isStick: 0
+  isStickCeiling: 0
 --- !u!95 &937150090621960446
 Animator:
   serializedVersion: 5

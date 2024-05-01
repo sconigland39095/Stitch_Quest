@@ -24,6 +24,10 @@ public class Rope_Controller : MonoBehaviour
     public List<Collider2D> GrapplePoints = new List<Collider2D>();
     public GameObject hookShooter;
 
+    [SerializeField] float hookOffset;
+
+    Vector3 hookFirePosition;
+
     private SpringJoint2D hook;
 
     public int maxHookFrameCount;
@@ -53,6 +57,7 @@ public class Rope_Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        hookFirePosition = new Vector3(hookShooter.transform.position.x, hookShooter.transform.position.y + hookOffset, 0);
         GrappleCheck(false);
 
         if (grappleInRange) {
@@ -92,7 +97,7 @@ public class Rope_Controller : MonoBehaviour
         if(hook != null && hook.connectedBody != null){ // Check for object still existing
             lineRenderer.enabled = true;
             lineRenderer.positionCount = 2;
-            lineRenderer.SetPosition(0, hookShooter.transform.position);
+            lineRenderer.SetPosition(0, hookFirePosition);
             if(hitObject == true){
                 lineRenderer.SetPosition(1, hook.connectedAnchor + hook.connectedBody.position);
             }
@@ -123,7 +128,7 @@ public class Rope_Controller : MonoBehaviour
 
     void GrappleCheck(bool tryingToFire) {
         //Vector3 mousePosition = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-        Vector2 position = hookShooter.transform.position;
+        Vector2 position = hookFirePosition;
         //Vector3 direction = mousePosition - position;
 
         LayerMask grapplePoint = LayerMask.GetMask("Grapple Point");

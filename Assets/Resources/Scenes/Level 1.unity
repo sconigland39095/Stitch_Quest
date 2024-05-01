@@ -191024,16 +191024,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.2540207
+      value: 6.661567
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.000017333528
+      value: -0.00001733353
       objectReference: {fileID: 0}
-    - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: SpawnPoint
-      value: 
-      objectReference: {fileID: 1981113839}
+    - target: {fileID: 3110018765507158022, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
+      propertyPath: hookOffset
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: materialCount
       value: 
@@ -191050,18 +191050,6 @@ PrefabInstance:
       propertyPath: standardMaterialCount
       value: 
       objectReference: {fileID: 154989947}
-    - target: {fileID: 4505751940564874986, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5927539358118645868, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: m_Radius
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5927539358118645868, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
-      propertyPath: m_Offset.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6734219130893331706, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.41
@@ -191106,8 +191094,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7057463033811334117, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
