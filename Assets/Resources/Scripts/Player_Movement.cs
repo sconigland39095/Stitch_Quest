@@ -211,7 +211,6 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
         //Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
@@ -376,7 +375,7 @@ public class Player_Movement : MonoBehaviour
             }
 
             if(isGrounded()){
-            // Place Platforms
+                // Place Platforms
                 if (Input.GetKeyDown(KeyCode.LeftShift)) {
                     holdKeyTimer = Time.time;
                 }

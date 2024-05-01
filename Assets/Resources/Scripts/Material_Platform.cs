@@ -22,6 +22,7 @@ public class Material_Platform : MonoBehaviour
     Collider2D[] colliders;
 
     [SerializeField] public AudioClip collide1;
+    //bool dropDownButtonPressed = false;
 
 
     // Start is called before the first frame update
@@ -59,6 +60,16 @@ public class Material_Platform : MonoBehaviour
                 player.interactIndicator.SetActive(false);
                 GameObject.DestroyImmediate(selfPlatform);
             }
+
+            /*
+            // Drop Through Platforms Check
+            if (Input.GetAxis("Vertical") < 0) {
+                dropDownButtonPressed = true;
+            }
+            else {
+                dropDownButtonPressed = false;
+            }
+            */
         }
     }
     void OnTriggerEnter2D(Collider2D other)
@@ -111,4 +122,33 @@ public class Material_Platform : MonoBehaviour
             audioSource.PlayOneShot(collide1, 1f);
         }
     }
+    /*
+    void OnCollisionStay2D(Collision2D other) {
+        Player_Movement player = other.gameObject.GetComponent<Player_Movement>();
+
+        if (player != null && dropDownButtonPressed) {
+            if (player.isGrounded() && player.coll.enabled) {
+                StartCoroutine(PlayerDropDown(player, 0.43f));
+                //player.coll.isTrigger = true;
+            }
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D other) {
+        Player_Movement player = other.gameObject.GetComponent<Player_Movement>();
+
+        if (player != null && dropDownButtonPressed) {
+            //if (player.isGrounded() && player.coll.enabled) {
+                //StartCoroutine(PlayerDropDown(player, 0.41f));
+                player.coll.isTrigger = false;
+            //}
+        }
+    }
+
+    IEnumerator PlayerDropDown(Player_Movement player, float collDisableTime) {
+        player.coll.enabled = false;
+        yield return new WaitForSeconds(collDisableTime);
+        player.coll.enabled = true;
+    }
+    */
 }
