@@ -191024,11 +191024,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.661567
+      value: 5.2540207
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00001733353
+      value: -0.000017333528
       objectReference: {fileID: 0}
     - target: {fileID: 3110018765507158022, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: hookOffset
