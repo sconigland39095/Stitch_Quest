@@ -8,12 +8,14 @@ public class Tutorial_Prompt : MonoBehaviour
     [SerializeField] GameObject tutorialScreen;
     [SerializeField] TextMeshProUGUI displayText;
     [SerializeField] string messageToDisplay;
+    BoxCollider2D coll;
 
     // Start is called before the first frame update
     void Start()
     {
         tutorialScreen.SetActive(false);
-        displayText.text = "";   
+        displayText.text = "";
+        coll = GetComponent<BoxCollider2D>();  
     }
 
     // Update is called once per frame
@@ -26,8 +28,10 @@ public class Tutorial_Prompt : MonoBehaviour
     {
         Player_Movement player = other.GetComponent<Player_Movement>();
         if (player != null) {
-            tutorialScreen.SetActive(true);
-            displayText.text = messageToDisplay; 
+            if (coll.IsTouching(player.coll)) {
+                tutorialScreen.SetActive(true);
+                displayText.text = messageToDisplay;
+            } 
         } 
     }
 
@@ -35,8 +39,8 @@ public class Tutorial_Prompt : MonoBehaviour
     {
         Player_Movement player = other.GetComponent<Player_Movement>();
         if (player != null) {
-            tutorialScreen.SetActive(false);
             displayText.text = ""; 
+            tutorialScreen.SetActive(false);
         } 
     }
 }
