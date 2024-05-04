@@ -417,7 +417,7 @@ Transform:
   m_GameObject: {fileID: 7157292867969910986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.4371905, y: -12.4113035, z: -10}
+  m_LocalPosition: {x: 6.661567, y: -0.00001733353, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -827,6 +827,7 @@ MonoBehaviour:
   interactIndicator: {fileID: 7052416640881019867}
   talkIndicator: {fileID: 1365395208752407447}
   grappleIndicator: {fileID: 7373314853760054952}
+  coyoteTime: 0.1
   jumpTime: 0
   collectTime: 0.7
   ifCollecting: 0
@@ -980,6 +981,7 @@ MonoBehaviour:
   GrappleIndicatorCircle: {fileID: 5296911624829513574}
   GrapplePoints: []
   hookShooter: {fileID: 8382998724118753209}
+  hookOffset: 0.25
   maxHookFrameCount: 1000
   hitObject: 0
   lineRenderer: {fileID: 6674158036922472357}

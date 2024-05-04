@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 //using System.Diagnostics;
 using JetBrains.Annotations;
+using TMPro;
 using Unity.VisualScripting;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
@@ -128,7 +129,13 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] public GameObject talkIndicator;
     [SerializeField] public GameObject grappleIndicator;
 
+    [SerializeField] public float coyoteTime;
+
     public float jumpTime = 0;
+
+    public float currCoyoteTime = 0; // Time that indicates still being able to jump when falling off a platform
+
+    bool coyoteTimeActivator; // Indicates if was grounded on previous frame
 
     // Time delay before player can collect material again
     public float collectTime = 0.5f;
@@ -211,6 +218,8 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        Debug.Log(Act);
+        //Debug.Log(currCoyoteTime);
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
         //Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
@@ -226,6 +235,10 @@ public class Player_Movement : MonoBehaviour
         //Debug.Log(isGrounded());
         if(jumpTime > 0){
             jumpTime -= Time.deltaTime;
+        }
+
+        if(currCoyoteTime > 0){
+            currCoyoteTime -= Time.deltaTime;
         }
 
         if (ifCollecting) {
@@ -327,9 +340,10 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Move", false);
                 Act = action.idle;
             }
-            if (isGrounded() == false) {
+            /*if (isGrounded() == false) {
+                //coyoteTimeActivator = true;
                 Act = action.jump;
-            }
+            }*/
         }
 
         if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
@@ -347,13 +361,24 @@ public class Player_Movement : MonoBehaviour
         }
 
         //if(Act == action.idle){
+            if(prevAct == action.jump && (isGrounded() == false || jumpTime > 0)){
+                //Debug.Log("Runs jump override code");
+                Act = action.jump;
+            }
+            else if(prevAct != action.jump && isGrounded() == false && currCoyoteTime <= 0){
+                Debug.Log("Runs coyote time code");
+                coyoteTimeActivator = true;
+                Act = action.jump;
+            }
 
             if (isGrounded() && jumpTime <= 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
                 anim.SetBool("Jump", false);
             }
 
-            if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
+            if (Input.GetButtonDown("Jump") && (isGrounded() || currCoyoteTime > 0)) // Jump
             {
+                //Debug.Log("Runs basic jump code");
+                coyoteTimeActivator = false;
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
                 Act = action.jump;
@@ -361,6 +386,7 @@ public class Player_Movement : MonoBehaviour
             }
             else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall/ceiling
             {
+                coyoteTimeActivator = false;
                 if (isStickCeiling)
                 {
                     rb.velocity = new Vector2(rb.velocity.x, -1.0f);
@@ -372,6 +398,11 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Jump", true);
                 Act = action.jump;
                 jumpTime = 0.25f;
+            }
+            else if (isGrounded() == false && coyoteTimeActivator == true){ // Coyote time
+                Debug.Log("Gets in coyote time activator");
+                coyoteTimeActivator = false;
+                currCoyoteTime = coyoteTime;
             }
 
             if(isGrounded()){
