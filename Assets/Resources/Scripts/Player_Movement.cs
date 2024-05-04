@@ -97,16 +97,17 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public AudioClip knitSFX;
 
-    
-
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
 
+    // has "currentPlatformToPlace" been set to something
     bool platformToPlaceSet = false;
+    // The Platform player is trying to place (yarn + platform type)
     GameObject currentPlatformToPlace = null;
     Rigidbody2D rbPlat;
     [SerializeField] float platformTransparency = 0.5f;
     [SerializeField] float platformSpeed = 5f;
+
     [SerializeField] public GameObject platformPrefab; // Platform
 
     [SerializeField] public GameObject stickyPlatformPrefab; // Platform
@@ -218,7 +219,7 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        Debug.Log(Act);
+        //Debug.Log(Act);
         //Debug.Log(currCoyoteTime);
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
@@ -669,33 +670,55 @@ public class Player_Movement : MonoBehaviour
     }
 
     void SetPlatformToCraft (Vector3 mousePosition, YarnType yarnType, PlatformType platformType) {
+        BoxCollider2D collPlatStandard = null;
+        PolygonCollider2D collPlatTriangle = null;
+        CircleCollider2D collPlatDonut = null;
+
         if (yarnType == YarnType.STANDARD) {
             if (platformType == PlatformType.STANDARD) {
                 currentPlatformToPlace = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                collPlatStandard = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 currentPlatformToPlace = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatTriangle = currentPlatformToPlace.GetComponent<PolygonCollider2D>();
             }
             else if (platformType == PlatformType.DONUT) {
                 currentPlatformToPlace = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
             }
         }
         else if (yarnType == YarnType.BOUNCY) {
             if (platformType == PlatformType.STANDARD) {
                 currentPlatformToPlace = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatStandard = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 currentPlatformToPlace = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatTriangle = currentPlatformToPlace.GetComponent<PolygonCollider2D>();
             }
             else if (platformType == PlatformType.DONUT) {
                 currentPlatformToPlace = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
             }
         }
 
         if (currentPlatformToPlace != null) {
-            BoxCollider2D collPlat = currentPlatformToPlace.GetComponent<BoxCollider2D>();
+            Debug.Log(currentPlatformToPlace.name);
+            //BoxCollider2D collPlat = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             //collPlat.enabled = false;
-            collPlat.isTrigger = true;
+            //collPlat.isTrigger = true;
+
+            if (collPlatStandard != null) {
+                collPlatStandard.isTrigger = true;
+            }
+            else if (collPlatTriangle != null) {
+                collPlatTriangle.isTrigger = true;
+            }
+            else if (collPlatDonut != null) {
+                collPlatDonut.isTrigger = true;
+            }
+
             //Debug.Log(collPlat.enabled);
             rbPlat = currentPlatformToPlace.GetComponent<Rigidbody2D>();
             //rbPlat.bodyType = RigidbodyType2D.Dynamic;
