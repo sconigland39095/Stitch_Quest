@@ -717,7 +717,7 @@ Rigidbody2D:
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: bcff5ed1ca3a2bc41a3d0880b129a087, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -829,6 +829,7 @@ MonoBehaviour:
   grappleIndicator: {fileID: 7373314853760054952}
   coyoteTime: 0.1
   jumpTime: 0
+  currCoyoteTime: 0
   collectTime: 0.7
   ifCollecting: 0
   collectTimer: 0
