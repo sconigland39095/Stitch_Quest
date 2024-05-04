@@ -227,7 +227,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -597579411
   m_SortingLayer: -2
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
@@ -247247,6 +247247,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6286958352462330263
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1482500595666624200, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 2101144531}
+    - target: {fileID: 5972226380834065795, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_Name
+      value: Background_Pillow Pass
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 114.13638
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -67.331406
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.081128426
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7086513028769266256, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8928012458685178959, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 2101144531}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
 --- !u!224 &6578539513654729340 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4407327375422510908, guid: 9c0a85fa6339ab34daee0ebee8ecc269, type: 3}
@@ -247690,11 +247755,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.226683
+      value: 10.466215
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.018766433
+      value: -0.018792847
       objectReference: {fileID: 0}
     - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: SpawnPoint
@@ -248204,6 +248269,7 @@ SceneRoots:
   - {fileID: 1851348680}
   - {fileID: 675987252}
   - {fileID: 1380143295}
+  - {fileID: 6286958352462330263}
   - {fileID: 8516467466872602525}
   - {fileID: 1867980644197723798}
   - {fileID: 2116195842}
