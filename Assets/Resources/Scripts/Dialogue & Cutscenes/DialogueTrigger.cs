@@ -37,6 +37,9 @@ public class DialogueTrigger : MonoBehaviour
     public bool getCanForwardDialogue() {
         return canForwardDialogue;
     }
+    public void setCanForwardDialogue(bool boolean) {
+        canForwardDialogue = boolean;
+    }
     public CinemachineVirtualCamera virtualCamera;
     public Transform boss;
     public GameObject bossDialogueBox;
@@ -122,6 +125,7 @@ public class DialogueTrigger : MonoBehaviour
 
             if (npcType == NPCType.BOSS && triggerTimes > 0) {
                 StartDialogue();
+                triggerTimes -= 1;
             }
             else if (npcType != NPCType.BOSS) {
                 if (!questComplete) {
