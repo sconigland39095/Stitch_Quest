@@ -228,8 +228,8 @@ public class Player_Movement : MonoBehaviour
         if (playerDialogueBox != null) {
             playerDialogueBox.transform.position = new UnityEngine.Vector2(transform.position.x + 0, transform.position.y + 0);
         }
-        
-        //Debug.Log(Act);
+        //Debug.Log(isGrounded());
+        Debug.Log(Act);
         //Debug.Log(currCoyoteTime);
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
@@ -255,6 +255,12 @@ public class Player_Movement : MonoBehaviour
         if (ifCollecting) {
             collectTimer -= Time.deltaTime;
             if (collectTimer < 0) {
+                anim.SetBool("Stitch_Normal", false);
+                anim.SetBool("Stitch_Sticky", false);
+                anim.SetBool("Stitch_Bouncy", false);
+                //anim.SetBool("Collecting", false);
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                Act = action.idle;
                 collectTimer = 0f;
                 ifCollecting = false;
             }
@@ -274,14 +280,14 @@ public class Player_Movement : MonoBehaviour
             }
         }
 
-        if (collectTimer == 0 && Act == action.collect) {
+        /*if (collectTimer == 0 && Act == action.collect) {
             anim.SetBool("Stitch_Normal", false);
             anim.SetBool("Stitch_Sticky", false);
             anim.SetBool("Stitch_Bouncy", false);
             //anim.SetBool("Collecting", false);
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
-        }
+        }*/
         /*if (ifAttacking == false && Act == action.attack) {
             Debug.Log("Ends attack 2");
             anim.SetBool("Attack", false);
