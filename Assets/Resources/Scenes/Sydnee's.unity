@@ -286778,6 +286778,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1126432436}
     - target: {fileID: 3298985320195410075, guid: 5a22f1a5cc560ff4c8c1ca09213de733, type: 3}
+      propertyPath: messages.Array.data[1].message
+      value: Oh, you're blessed, Wimpa! I'll never forget this...
+      objectReference: {fileID: 0}
+    - target: {fileID: 3298985320195410075, guid: 5a22f1a5cc560ff4c8c1ca09213de733, type: 3}
       propertyPath: messages.Array.data[0].neededItems.Array.data[0].item
       value: 
       objectReference: {fileID: 2093410911}
@@ -288372,7 +288376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.970916
+      value: 13.242215
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
