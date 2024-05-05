@@ -263,9 +263,14 @@ public class Player_Movement : MonoBehaviour
         if (ifAttacking) {
             attackTimer -= Time.deltaTime;
             if (attackTimer < 0) {
+                //Debug.Log("Ends attack");
                 attackTimer = 0f;
                 ifAttacking = false;
                 canMove = true;
+                anim.SetBool("Attack", false);
+                Act = action.idle;
+                Attack_Right_Hitbox.SetActive(false);
+                Attack_Left_Hitbox.SetActive(false);
             }
         }
 
@@ -277,12 +282,13 @@ public class Player_Movement : MonoBehaviour
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
         }
-        if (attackTimer == 0 && Act == action.attack) {
+        /*if (ifAttacking == false && Act == action.attack) {
+            Debug.Log("Ends attack 2");
             anim.SetBool("Attack", false);
             Act = action.idle;
             Attack_Right_Hitbox.SetActive(false);
             Attack_Left_Hitbox.SetActive(false);
-        }
+        }*/
 
         if (playerIfInvincible) {
             playerInvincibleTimer -= Time.deltaTime;
@@ -308,9 +314,11 @@ public class Player_Movement : MonoBehaviour
             // Checks for horizontal movement and applies it
             // as long as player isn't attacking (or collecting)
             if (ifAttacking) {
+                Act = action.attack;
                 float dirX = 0;
                 rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
                 anim.SetBool("Move", false);
+                //Debug.Log("Attack bool 1");
                 anim.SetBool("Attack", true);
             }
             else if (ifCollecting) {
@@ -367,7 +375,7 @@ public class Player_Movement : MonoBehaviour
                 Act = action.jump;
             }
             else if(prevAct != action.jump && isGrounded() == false && currCoyoteTime <= 0){
-                Debug.Log("Runs coyote time code");
+                //Debug.Log("Runs coyote time code");
                 coyoteTimeActivator = true;
                 Act = action.jump;
             }
@@ -401,7 +409,7 @@ public class Player_Movement : MonoBehaviour
                 jumpTime = 0.25f;
             }
             else if (isGrounded() == false && coyoteTimeActivator == true){ // Coyote time
-                Debug.Log("Gets in coyote time activator");
+                //Debug.Log("Gets in coyote time activator");
                 coyoteTimeActivator = false;
                 currCoyoteTime = coyoteTime;
             }
@@ -442,6 +450,7 @@ public class Player_Movement : MonoBehaviour
                 else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
                 //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                     anim.SetBool("Attack", true);
+                    //Debug.Log("Attack bool 2");
                     int attackNum = UnityEngine.Random.Range(1, 4);
                     switch(attackNum){
                         case 1:
