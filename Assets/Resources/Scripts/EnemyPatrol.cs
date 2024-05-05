@@ -37,12 +37,14 @@ public class EnemyPatrol : MonoBehaviour
         if(currentPatrolPoint == patrolPointRight.transform) {
             // go right
             sprite.flipX = true;
-            rb.velocity = new Vector2(speed, 0);
+            //rb.velocity = new Vector2(speed, 0);
+            rb.MovePosition(rb.position + speed * Vector2.right * Time.deltaTime);
         }
         else if (currentPatrolPoint == patrolPointLeft.transform) {
             // go left
             sprite.flipX = false;
-            rb.velocity = new Vector2(-speed, 0);
+            //rb.velocity = new Vector2(-speed, 0);
+            rb.MovePosition(rb.position + speed * Vector2.left * Time.deltaTime);
         }
 
         if(Vector2.Distance(transform.position, currentPatrolPoint.position) < 0.5f && currentPatrolPoint == patrolPointRight.transform) {

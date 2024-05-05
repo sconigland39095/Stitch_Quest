@@ -562,7 +562,7 @@ public class Player_Movement : MonoBehaviour
             materialInvincibleTimer = materialTimeInvincible;
         }
 
-        if (yarnType == YarnType.STANDARD && standard_material_count > 0) {
+        if (yarnType == YarnType.STANDARD && standard_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -571,7 +571,7 @@ public class Player_Movement : MonoBehaviour
             standard_material_count = Mathf.Clamp(standard_material_count + amount, 0, 100);
             standardMaterialCount.text = "" + standard_material_count;
         }
-        else if (yarnType == YarnType.BOUNCY && bouncy_material_count > 0) {
+        else if (yarnType == YarnType.BOUNCY && bouncy_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -580,7 +580,7 @@ public class Player_Movement : MonoBehaviour
             bouncy_material_count = Mathf.Clamp(bouncy_material_count + amount, 0, 100);
             bouncyMaterialCount.text = "" + bouncy_material_count;
         }
-        else if (yarnType == YarnType.STICKY && sticky_material_count > 0) {
+        else if (yarnType == YarnType.STICKY && sticky_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;

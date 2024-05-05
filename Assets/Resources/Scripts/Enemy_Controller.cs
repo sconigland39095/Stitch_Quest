@@ -80,27 +80,30 @@ public class Enemy_Controller : MonoBehaviour
             audioSource.clip = birdSlowWalk;
             audioSource.Play();
         }
-        if(playerInArea){
-            var player = GameObject.Find("Player").GetComponent<Player_Movement>();
-            //Place attack animation here, figure out what enemy should do with group
-            anim.SetBool("Attacking", true);
-            int attackNum= UnityEngine.Random.Range(1, 3);
-            switch(attackNum){
-                case 1:
-                    audioSource.PlayOneShot(birdSFX1, .2f);
-                    break;
-                case 2:
-                    audioSource.PlayOneShot(birdSFX2, .2f);
-                    break;
-                default:
-                    Debug.Log("Invalid attack randomization.");
-                    break;
+
+        if (enemyType != EnemyType.STEAL_THREAD) {
+            if(playerInArea){
+                var player = GameObject.Find("Player").GetComponent<Player_Movement>();
+                //Place attack animation here, figure out what enemy should do with group
+                anim.SetBool("Attacking", true);
+                int attackNum= UnityEngine.Random.Range(1, 3);
+                switch(attackNum){
+                    case 1:
+                        audioSource.PlayOneShot(birdSFX1, .2f);
+                        break;
+                    case 2:
+                        audioSource.PlayOneShot(birdSFX2, .2f);
+                        break;
+                    default:
+                        Debug.Log("Invalid attack randomization.");
+                        break;
+                }
+            }
+            else{
+                anim.SetBool("Attacking", false);
             }
         }
-        else{
-            anim.SetBool("Attacking", false);
-        }
-
+        
         if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
             audioSource.Stop();
             audioSource.clip = birdFastWalk;
@@ -187,6 +190,7 @@ public class Enemy_Controller : MonoBehaviour
         else if(other.CompareTag("Attack") && other.IsTouching(coll)){
             if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
                 Player_Movement player = other.transform.parent.GetComponent<Player_Movement>();
+                Debug.Log(player.name);
                 player.ChangeMaterialCount(+1, yarnType);
             }
 
