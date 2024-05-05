@@ -129,6 +129,7 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] public GameObject interactIndicator;
     [SerializeField] public GameObject talkIndicator;
     [SerializeField] public GameObject grappleIndicator;
+    public GameObject playerDialogueBox;
 
     [SerializeField] public float coyoteTime;
 
@@ -198,7 +199,11 @@ public class Player_Movement : MonoBehaviour
         interactIndicator.SetActive(false);
         talkIndicator.SetActive(false);
         grappleIndicator.SetActive(false);
+        if (playerDialogueBox != null) {
+            playerDialogueBox.SetActive(false);
 
+        }
+        
         materialCount.text = "" + material_count;
         standardMaterialCount.text = "" + standard_material_count;
         bouncyMaterialCount.text = "" + bouncy_material_count;
@@ -219,6 +224,11 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        // Text Box Follows Player
+        if (playerDialogueBox != null) {
+            playerDialogueBox.transform.position = new UnityEngine.Vector2(transform.position.x + 0, transform.position.y + 0);
+        }
+        
         //Debug.Log(Act);
         //Debug.Log(currCoyoteTime);
         action prevAct = Act;
@@ -293,75 +303,65 @@ public class Player_Movement : MonoBehaviour
             doorJustUnlocked = false;
         }
 
-        // Checks for horizontal movement and applies it
-        // as long as player isn't attacking (or collecting)
-        if (ifAttacking) {
-            float dirX = 0;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            anim.SetBool("Move", false);
-            anim.SetBool("Attack", true);
-        }
-        else if (ifCollecting) {
-            float dirX = 0;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            anim.SetBool("Move", false);
-            //anim.SetBool("Collecting", true);
-        }
-        else {
-            float dirX = Input.GetAxisRaw("Horizontal");
-            //Debug.Log(transform.right);
-            //Vector2 vel = new Vector2(dirX*moveSpeed, rb.velocity.y);
-            //vel = Quaternion.FromToRotation(-transform.up, Vector2.down) * vel;
-            //vel *= transform.right.normalized;
-            //vel *= transform.up.normalized;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            //rb.MoveRotation(Quaternion.LookRotation(transform.right, transform.up));
-            //Debug.DrawLine(transform.position, rb.velocity + new Vector2(transform.position.x, transform.position.y), Color.yellow, 0.1f);
-
-            //Debug.Log(rb.velocity);
-
-            // Checks for directions and sets appropriate animation bools
-            if (dirX > 0f) {
-                anim.SetBool("Move", true);
-                if (direction == Direction.Left) { // Direction is changing
-                    Flip();
-                }
-                direction = Direction.Right;
-                Act = action.move;
-            }
-            else if (dirX < 0f) {
-                anim.SetBool("Move", true);
-                if (direction == Direction.Right) { // Direction is changing
-                    Flip();
-                }
-                direction = Direction.Left;
-                Act = action.move;
-            }
-            else {
+        // If Player is allowed to move, that means they can do actions
+        if (canMove) {
+            // Checks for horizontal movement and applies it
+            // as long as player isn't attacking (or collecting)
+            if (ifAttacking) {
+                float dirX = 0;
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
                 anim.SetBool("Move", false);
-                Act = action.idle;
+                anim.SetBool("Attack", true);
             }
-            /*if (isGrounded() == false) {
-                //coyoteTimeActivator = true;
-                Act = action.jump;
-            }*/
-        }
+            else if (ifCollecting) {
+                float dirX = 0;
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
+                anim.SetBool("Move", false);
+                //anim.SetBool("Collecting", true);
+            }
+            // was just an Else
+            else {
+                float dirX = Input.GetAxisRaw("Horizontal");
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
 
-        if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
-            audioSource.Stop();
-            audioSource.clip = terrainWalk;
-            audioSource.Play();
-        }
+                // Checks for directions and sets appropriate animation bools
+                if (dirX > 0f) {
+                    anim.SetBool("Move", true);
+                    if (direction == Direction.Left) { // Direction is changing
+                        Flip();
+                    }
+                    direction = Direction.Right;
+                    Act = action.move;
+                }
+                else if (dirX < 0f) {
+                    anim.SetBool("Move", true);
+                    if (direction == Direction.Right) { // Direction is changing
+                        Flip();
+                    }
+                    direction = Direction.Left;
+                    Act = action.move;
+                }
+                else {
+                    anim.SetBool("Move", false);
+                    Act = action.idle;
+                }
+            }
 
-        if (Act == action.idle) {
-            audioSource.Stop();
-        }
+            if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
+                audioSource.Stop();
+                audioSource.clip = terrainWalk;
+                audioSource.Play();
+            }
 
-        if (isGrounded() == false) { // Stop playing walk sound while in air
-            audioSource.Stop();
-        }
+            if (Act == action.idle) {
+                audioSource.Stop();
+            }
 
-        //if(Act == action.idle){
+            if (isGrounded() == false) { // Stop playing walk sound while in air
+                audioSource.Stop();
+            }
+
+            //if(Act == action.idle){
             if(prevAct == action.jump && (isGrounded() == false || jumpTime > 0)){
                 //Debug.Log("Runs jump override code");
                 Act = action.jump;
@@ -466,35 +466,16 @@ public class Player_Movement : MonoBehaviour
                     // Check which direction to attack in
                     //if(direction == Direction.Right){
                     Attack_Right_Hitbox.SetActive(true);
-                    //}
-                    //else if(direction == Direction.Left){
-                    //    Attack_Left_Hitbox.SetActive(true);
-                    //}
-                    /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
-                        Attack_Right_Hitbox.SetActive(true);
-                    }
-                    else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
-                        Attack_Left_Hitbox.SetActive(true);
-                    }*/
-                //}
-
-                /*
-                // Checks for directions and sets appropriate animation bools
-                if(dirX > 0f){
-                    anim.SetBool("Move_Right", true);
-                    //Act = action.move;
                 }
-                else if(dirX < 0f){
-                    anim.SetBool("Move_Left", true);
-                    //Act = action.move;
-                }
-                else{
-                    anim.SetBool("Move_Left", false);
-                    anim.SetBool("Move_Right", false);
-                    //Act = action.idle;
-                }
-                */
             }
+        }
+        else {
+            //float dirX = Input.GetAxisRaw("Horizontal");
+            rb.velocity = Vector2.zero;
+            anim.SetBool("Move", false);
+            Act = action.idle;
+            audioSource.Stop();
+            //audioSource.clip = terrainWalk
         }
     }
 
