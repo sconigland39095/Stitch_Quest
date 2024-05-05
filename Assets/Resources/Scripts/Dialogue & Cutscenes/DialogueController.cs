@@ -22,26 +22,73 @@ public class DialogueController : MonoBehaviour
         return curMsgIndex;
     }
     public bool isActive = false;
+    boss_behavior boss;
+
+    
+    float time = 5f;
+    bool timerStart = false;
+    float timer;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (boss != null) {
+            boss.GetComponent<boss_behavior>();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
         if (dialogueTrigger.npcType == NPCType.BOSS && isActive) {
-            dialogueTrigger.player.canMove = false;
-            if (Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetMouseButtonDown(0)) {
-                NextMessage();
+            if (dialogueTrigger.getCanForwardDialogue()) {
+                dialogueTrigger.player.canMove = false;
+                if (Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetMouseButtonDown(0)) {
+                    NextMessage();
+                }
             }
         }
         else if (dialogueTrigger.npcType == NPCType.BOSS && !isActive) {
             dialogueTrigger.player.canMove = true;
             dialogueTrigger.player.playerDialogueBox.SetActive(false);
             dialogueTrigger.bossDialogueBox.SetActive(false);
+        }
+
+        /*
+        if (timerStart) {
+            //Debug.Log(timer);
+            timer -= Time.deltaTime;
+            if (timer < 0) {
+                Debug.Log("timer trigger");
+                timerStart = false;
+                dialogueTrigger.setCanForwardDialogue(true);
+                
+                //DisplayMessage();
+                dialogueTrigger.player.canMove = false;
+                NextMessage();
+            }
+        }
+        */
+        if (boss.endPhase1) {
+            dialogueTrigger.setCanForwardDialogue(true);
+            dialogueTrigger.player.canMove = false;
+            NextMessage();
+            // so this doesn't retrigger
+            boss.endPhase1 = false;
+        }
+        else if (boss.endPhase2) {
+            dialogueTrigger.setCanForwardDialogue(true);
+            dialogueTrigger.player.canMove = false;
+            NextMessage();
+            // so this doesn't retrigger
+            boss.endPhase2 = false;
+        }
+        else if (boss.bossDead) {
+            dialogueTrigger.setCanForwardDialogue(true);
+            dialogueTrigger.player.canMove = false;
+            NextMessage();
+            // so this doesn't retrigger
+            boss.bossDead = false;
         }
     }
 
@@ -70,21 +117,23 @@ public class DialogueController : MonoBehaviour
                 bossMessageText.text = msgToDisplay.message;
                 dialogueTrigger.virtualCamera.Follow = dialogueTrigger.boss;
             }
+
+            // If reach the following message line, trigger dialogue break
+            if (currentMessages[curMsgIndex].message == "SKIP") {
+                dialogueTrigger.setCanForwardDialogue(false);
+                dialogueTrigger.virtualCamera.Follow = dialogueTrigger.player.transform;
+                dialogueTrigger.player.canMove = true;
+                dialogueTrigger.player.playerDialogueBox.SetActive(false);
+                dialogueTrigger.bossDialogueBox.SetActive(false);
+
+                timerStart = true;
+                timer = time;
+            }
         }
         else {
             messageText.text = msgToDisplay.message;
             //actorName.text = currentActors[curMsgIndex].name;
         }
-        
-        /*
-        if (msgToDisplay.neededItems != null) {
-            neededItem.sprite = msgToDisplay.neededItems[0].itemSprite;
-        }
-        else {
-            neededItem.sprite = null;
-            neededItem.color = Color.white;
-        }
-        */
     }
 
     public void NextMessage() {
@@ -97,7 +146,7 @@ public class DialogueController : MonoBehaviour
             else {
                 isActive = false;
                 dialogueTrigger.virtualCamera.Follow = dialogueTrigger.player.transform;
-                dialogueTrigger.triggerTimes -= 1;
+                //dialogueTrigger.triggerTimes -= 1;
             }
         }
     }

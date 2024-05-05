@@ -17,6 +17,9 @@ public class boss_behavior : MonoBehaviour
     }
 
     public action act;
+    public bool endPhase1 = false;
+    public bool endPhase2 = false;
+    public bool bossDead = false;
     public bool fightStarted = false;
 
     public int health;
@@ -62,6 +65,7 @@ public class boss_behavior : MonoBehaviour
             if(Input.GetButtonDown("Fire2") && player.isGrounded()){
                 anim.SetBool("TiedUp", true);
                 //GameObject.DestroyImmediate(bossObject);
+                bossDead = true;
             }
         }
         //Debug.Log(act);
@@ -106,6 +110,12 @@ public class boss_behavior : MonoBehaviour
             }
             else{
                 act = action.Resetting;
+                if (health == 2) {
+                    endPhase1 = true;
+                }
+                else if (health == 1) {
+                    endPhase2 = true;
+                }
             }
         }
     }
