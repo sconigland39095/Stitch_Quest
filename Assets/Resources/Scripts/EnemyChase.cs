@@ -17,7 +17,7 @@ public class EnemyChase : MonoBehaviour
     private Renderer render;
     private SpriteRenderer sprite;
     public Animator anim;
-    float killEnemyTime = 1f;
+    //float killEnemyTime = 1f;
 
     public bool fleePointOnRight = true;
     public GameObject fleePoint;

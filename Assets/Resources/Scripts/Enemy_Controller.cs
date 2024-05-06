@@ -225,7 +225,12 @@ public class Enemy_Controller : MonoBehaviour
         //render.enabled = false;
         //coll.enabled = false;
         if (sprite.flipX) {
+            // death_right animation will not play properl if not flipped
+            Vector3 animScale = transform.localScale;
+            animScale.x *= -1;
+            transform.localScale = animScale;
             anim.SetBool("Right", true);
+            
         }
         else {
             anim.SetBool("Left", true);
@@ -235,15 +240,17 @@ public class Enemy_Controller : MonoBehaviour
         if (enemyPursue != null) {
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
             //enemyPursue.aiPath.maxSpeed = 0;
+            //enemyPursue.aiPath.enabled = false;
+            //enemyPursue.enabled = false;
         }
         else if (enemyPatrol != null) {
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
-            sprite.flipX = false;
+            //sprite.flipX = false;
         }
 
         audioSource.Stop();
-        //Debug.Log(anim.GetBool("Left"));
-        //Debug.Log(anim.GetBool("Right"));
+        Debug.Log(anim.GetBool("Left"));
+        Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
         Destroy(this.gameObject, killEnemyTime);
     }
