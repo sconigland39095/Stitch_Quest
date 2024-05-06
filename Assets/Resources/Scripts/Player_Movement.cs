@@ -229,7 +229,7 @@ public class Player_Movement : MonoBehaviour
             playerDialogueBox.transform.position = new UnityEngine.Vector2(transform.position.x + 0, transform.position.y + 0);
         }
         //Debug.Log(isGrounded());
-        Debug.Log(Act);
+        //Debug.Log(Act);
         //Debug.Log(currCoyoteTime);
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);

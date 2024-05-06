@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 using Pathfinding;
 using Unity.VisualScripting;
 using UnityEditor;
+using UnityEditor.U2D;
 using UnityEngine;
 
 // How Enemy Interacts w/ Wimpa
@@ -20,6 +21,7 @@ public class Enemy_Controller : MonoBehaviour
     public YarnType yarnType;
     EnemyPursue enemyPursue;
     EnemyPatrol enemyPatrol;
+    int deathTriggerCount = 1;
 
     public bool playerInArea;
     private Rigidbody2D rb;
@@ -122,13 +124,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = true;
                 if (yarnType == YarnType.STANDARD) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowpink");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewpink");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowmint");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewmint");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowyellow");
+                    leftYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewyellow");
                 }
                 rightYarn.sprite = null;
             }
@@ -137,13 +139,13 @@ public class Enemy_Controller : MonoBehaviour
                 
                 sprite.flipX = false;
                 if (yarnType == YarnType.STANDARD) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowpink");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewpink");
                 }
                 else if (yarnType == YarnType.BOUNCY) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowmint");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewmint");
                 }
                 else if (yarnType == YarnType.STICKY) {
-                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballshadowyellow");
+                    rightYarn.sprite = Resources.Load<Sprite>("Sprites/Enemies/yarnballnewyellow");
                 }
                 leftYarn.sprite = null;
             }
@@ -153,29 +155,6 @@ public class Enemy_Controller : MonoBehaviour
                 //Debug.Log("Freeze");
                 rb.constraints = RigidbodyConstraints2D.FreezeAll;
             }
-
-            /*
-            if(curPosOnFleePlath == patrolPointRight.transform) {
-                // go right
-                sprite.flipX = true;
-                rb.velocity = new Vector2(speed, 0);
-            }
-            
-            else if (currentPatrolPoint == patrolPointLeft.transform) {
-                // go left
-                sprite.flipX = false;
-                rb.velocity = new Vector2(-speed, 0);
-            }
-            
-            if(Vector2.Distance(transform.position, currentPatrolPoint.position) < 0.5f && currentPatrolPoint == patrolPointRight.transform) {
-                // if reached the right point, tell enemy to start heading left
-                currentPatrolPoint = patrolPointLeft.transform;
-            }
-            else if(Vector2.Distance(transform.position, currentPatrolPoint.position) < 0.5f && currentPatrolPoint == patrolPointLeft.transform) {
-                // if reached the left point, tell enemy to start heading right
-                currentPatrolPoint = patrolPointRight.transform;
-            }
-            */
         }
     }
     
@@ -188,13 +167,18 @@ public class Enemy_Controller : MonoBehaviour
             playerInArea = true;
         }
         else if(other.CompareTag("Attack") && other.IsTouching(coll)){
-            if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
-                Player_Movement player = other.transform.parent.GetComponent<Player_Movement>();
-                Debug.Log(player.name);
-                player.ChangeMaterialCount(+1, yarnType);
-            }
+            if (deathTriggerCount > 0) {
+                if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
+                    Player_Movement player = other.transform.parent.GetComponent<Player_Movement>();
+                    Debug.Log(player.name);
+                    player.ChangeMaterialCount(+1, yarnType);
+                    rightYarn.sprite = null;
+                    leftYarn.sprite = null;
+                }
 
-            die();
+                die();
+                deathTriggerCount -= 1;
+            }
         }
     }
 
@@ -246,16 +230,20 @@ public class Enemy_Controller : MonoBehaviour
         else {
             anim.SetBool("Left", true);
         }
-
+        
+        
         if (enemyPursue != null) {
-            enemyPursue.aiPath.maxSpeed = 0;
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+            //enemyPursue.aiPath.maxSpeed = 0;
         }
         else if (enemyPatrol != null) {
             rb.constraints = RigidbodyConstraints2D.FreezeAll;
             sprite.flipX = false;
         }
+
         audioSource.Stop();
-        Debug.Log(anim.GetBool("Right"));
+        //Debug.Log(anim.GetBool("Left"));
+        //Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
         Destroy(this.gameObject, killEnemyTime);
     }
