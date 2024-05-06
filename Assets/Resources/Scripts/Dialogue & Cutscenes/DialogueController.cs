@@ -24,11 +24,12 @@ public class DialogueController : MonoBehaviour
     public bool isActive = false;
     boss_behavior boss;
 
-    
+    /*
     float time = 5f;
     bool timerStart = false;
     float timer;
-
+    */
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -126,8 +127,8 @@ public class DialogueController : MonoBehaviour
                 dialogueTrigger.player.playerDialogueBox.SetActive(false);
                 dialogueTrigger.bossDialogueBox.SetActive(false);
 
-                timerStart = true;
-                timer = time;
+                //timerStart = true;
+                //timer = time;
             }
         }
         else {

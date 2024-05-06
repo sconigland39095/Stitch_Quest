@@ -103,8 +103,8 @@ Transform:
   m_GameObject: {fileID: 1365395208752407447}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 1.98, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.0103, y: 1.9766, z: 0}
+  m_LocalScale: {x: 0.5553869, y: 0.51499, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6734219130893331706}
@@ -150,7 +150,7 @@ SpriteRenderer:
   m_SortingLayerID: -186804097
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 0a21e22f19922cb4fb54781e371e3172, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 196924a62d4c8e64b8d3cd7014d403f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -378,7 +378,7 @@ SpriteRenderer:
   m_SortingLayerID: -186804097
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: cd45e2bbd4c4f784ab4735181a2e45ae, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4d24d372652607e4ca2f3d36115abd2c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -542,8 +542,8 @@ Transform:
   m_GameObject: {fileID: 7373314853760054952}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 1.98, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.0042, y: 1.9789, z: 0}
+  m_LocalScale: {x: 0.5511955, y: 0.50963736, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6734219130893331706}
@@ -589,7 +589,7 @@ SpriteRenderer:
   m_SortingLayerID: -186804097
   m_SortingLayer: 1
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba1cc42416f7c1c40935907ed1788682, type: 3}
+  m_Sprite: {fileID: 21300000, guid: acd24b40673255141a6f83d3428099f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -827,6 +827,7 @@ MonoBehaviour:
   interactIndicator: {fileID: 7052416640881019867}
   talkIndicator: {fileID: 1365395208752407447}
   grappleIndicator: {fileID: 7373314853760054952}
+  playerDialogueBox: {fileID: 0}
   coyoteTime: 0.1
   jumpTime: 0
   currCoyoteTime: 0
@@ -838,7 +839,10 @@ MonoBehaviour:
   attackTimer: 0
   canMove: 1
   maxHealth: 3
-  hearts: []
+  hearts:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   playerTimeInvincible: 0.5
   materialTimeInvincible: 1
   direction: 0
