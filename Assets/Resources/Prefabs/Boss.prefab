@@ -101,16 +101,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   act: 0
+  endPhase1: 0
+  endPhase2: 0
+  bossDead: 0
   fightStarted: 0
   health: 3
   enemyPrefab: {fileID: 2715901243165472840, guid: 7a6643c130cfba648b6caf726d18fd90, type: 3}
   attackWait: 0
   anim: {fileID: 5974172156322102216}
-  timeBetweenAttacks: 1000
-  waitPosition: {x: 7.221251, y: 8}
-  vulnerablePosition: {x: 7.2, y: 2.57}
+  timeBetweenAttacks: 3
+  vulnerablePosition1: {x: 50, y: -18.27}
+  vulnerablePosition2: {x: 55, y: -18.27}
+  vulnerablePosition3: {x: 60, y: -18.27}
   speed: 10
-  enemySpawnOffset: {x: -1, y: 0, z: 0}
+  enemySpawnOffset1: {x: -1, y: 0, z: 0}
+  enemySpawnOffset2: {x: -2, y: -0.5, z: 0}
+  enemySpawnOffset3: {x: -3, y: -0.25, z: 0}
+  enemySpawnOffset4: {x: -1, y: 1, z: 0}
+  enemySpawnOffset5: {x: 0, y: 0, z: 0}
+  enemySpawnOffset6: {x: 0, y: 0, z: 0}
   bossObject: {fileID: 2292354621572098196}
 --- !u!58 &2702860402258676899
 CircleCollider2D:

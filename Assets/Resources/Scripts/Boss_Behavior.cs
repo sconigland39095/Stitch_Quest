@@ -36,13 +36,22 @@ public class boss_behavior : MonoBehaviour
 
     [SerializeField] public float timeBetweenAttacks;
 
-    [SerializeField] public Vector2 waitPosition;
+    //[SerializeField] public Vector2 startPosition;
 
-    [SerializeField] public Vector2 vulnerablePosition;
+    [SerializeField] public Vector2 vulnerablePosition1;
+    [SerializeField] public Vector2 vulnerablePosition2;
+    [SerializeField] public Vector2 vulnerablePosition3;
+
+    //public Vector2 currVulnPos;
 
     [SerializeField] public float speed;
 
-    [SerializeField] public Vector3 enemySpawnOffset;
+    [SerializeField] public Vector3 enemySpawnOffset1;
+    [SerializeField] public Vector3 enemySpawnOffset2;
+    [SerializeField] public Vector3 enemySpawnOffset3;
+    [SerializeField] public Vector3 enemySpawnOffset4;
+    [SerializeField] public Vector3 enemySpawnOffset5;
+    [SerializeField] public Vector3 enemySpawnOffset6;
 
     [SerializeField] public GameObject bossObject;
     // Start is called before the first frame update
@@ -54,6 +63,7 @@ public class boss_behavior : MonoBehaviour
         attackWait = 0;
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
+        //currVulnPos = vulnerablePosition1;
     }
 
     // Update is called once per frame
@@ -73,19 +83,55 @@ public class boss_behavior : MonoBehaviour
         if(act == action.Resetting && fightStarted){
             act = action.Moving;
             anim.SetBool("Attack", true);
-            Instantiate(enemyPrefab, transform.position + enemySpawnOffset, transform.rotation);
+            //Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
         }
         /*if(act == action.Moving){
             
             
         }*/
-        
-        if(attackWait == 0 && act == action.Waiting){
+        if(attackWait <= 0)
+        {
+            anim.SetBool("Attack", true);
+            switch (health)
+            {
+                case 3:
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
+                    break;
+                case 2:
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset3, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset4, transform.rotation);
+                    break;
+                case 1:
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset3, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset4, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset5, transform.rotation);
+                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset6, transform.rotation);
+                    break;
+            }
+            attackWait = timeBetweenAttacks;
+        }
+        if(/*attackWait <= 0 && */act == action.Waiting){
             act = action.Vulnerable;
         }
         if(act == action.Vulnerable){
             //transform.position = Vector2.MoveTowards(transform.position, vulnerablePosition, step);
-            transform.position = vulnerablePosition;
+            switch (health)
+            {
+                case 3:
+                    transform.position = vulnerablePosition1;
+                    break;
+                case 2:
+                    transform.position = vulnerablePosition2;
+                    break;
+                case 1:
+                    transform.position = vulnerablePosition3;
+                    break;
+            }
         }
         if(fightStarted == true){
             //attackTimer--;
@@ -103,7 +149,7 @@ public class boss_behavior : MonoBehaviour
             act = action.Resetting;
         }
         else if(other.CompareTag("Attack") && other.IsTouching(coll) && act == action.Vulnerable){
-            //Debug.Log("Hit");
+            Debug.Log("Hit");
             health--;
             if(health == 0){
                 act = action.FinalPhase;
@@ -121,7 +167,7 @@ public class boss_behavior : MonoBehaviour
     }
 
     void move(){
-        transform.position = waitPosition;
+        //transform.position = waitPosition;
         //transform.position = Vector2.MoveTowards(transform.position, waitPosition, step);
         //if(new Vector2(transform.position.x, transform.position.y) == waitPosition){
         act = action.Waiting;
