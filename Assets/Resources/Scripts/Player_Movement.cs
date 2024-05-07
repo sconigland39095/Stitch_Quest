@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 //using System.Diagnostics;
 using JetBrains.Annotations;
+using TMPro;
 using Unity.VisualScripting;
 using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
@@ -96,16 +97,17 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public AudioClip knitSFX;
 
-    
-
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
 
+    // has "currentPlatformToPlace" been set to something
     bool platformToPlaceSet = false;
+    // The Platform player is trying to place (yarn + platform type)
     GameObject currentPlatformToPlace = null;
     Rigidbody2D rbPlat;
     [SerializeField] float platformTransparency = 0.5f;
     [SerializeField] float platformSpeed = 5f;
+
     [SerializeField] public GameObject platformPrefab; // Platform
 
     [SerializeField] public GameObject stickyPlatformPrefab; // Platform
@@ -127,8 +129,15 @@ public class Player_Movement : MonoBehaviour
     [SerializeField] public GameObject interactIndicator;
     [SerializeField] public GameObject talkIndicator;
     [SerializeField] public GameObject grappleIndicator;
+    public GameObject playerDialogueBox;
+
+    [SerializeField] public float coyoteTime;
 
     public float jumpTime = 0;
+
+    public float currCoyoteTime = 0; // Time that indicates still being able to jump when falling off a platform
+
+    bool coyoteTimeActivator; // Indicates if was grounded on previous frame
 
     // Time delay before player can collect material again
     public float collectTime = 0.5f;
@@ -190,7 +199,11 @@ public class Player_Movement : MonoBehaviour
         interactIndicator.SetActive(false);
         talkIndicator.SetActive(false);
         grappleIndicator.SetActive(false);
+        if (playerDialogueBox != null) {
+            playerDialogueBox.SetActive(false);
 
+        }
+        
         materialCount.text = "" + material_count;
         standardMaterialCount.text = "" + standard_material_count;
         bouncyMaterialCount.text = "" + bouncy_material_count;
@@ -211,6 +224,13 @@ public class Player_Movement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
+        // Text Box Follows Player
+        if (playerDialogueBox != null) {
+            playerDialogueBox.transform.position = new UnityEngine.Vector2(transform.position.x + 0, transform.position.y + 0);
+        }
+        //Debug.Log(isGrounded());
+        //Debug.Log(Act);
+        //Debug.Log(currCoyoteTime);
         action prevAct = Act;
         //Debug.DrawLine(transform.position, transform.up + transform.position, Color.blue, 0.1f);
         //Debug.DrawLine(transform.position, transform.right + transform.position, Color.red, 0.1f);
@@ -228,9 +248,19 @@ public class Player_Movement : MonoBehaviour
             jumpTime -= Time.deltaTime;
         }
 
+        if(currCoyoteTime > 0){
+            currCoyoteTime -= Time.deltaTime;
+        }
+
         if (ifCollecting) {
             collectTimer -= Time.deltaTime;
             if (collectTimer < 0) {
+                anim.SetBool("Stitch_Normal", false);
+                anim.SetBool("Stitch_Sticky", false);
+                anim.SetBool("Stitch_Bouncy", false);
+                //anim.SetBool("Collecting", false);
+                rb.bodyType = RigidbodyType2D.Dynamic;
+                Act = action.idle;
                 collectTimer = 0f;
                 ifCollecting = false;
             }
@@ -239,26 +269,32 @@ public class Player_Movement : MonoBehaviour
         if (ifAttacking) {
             attackTimer -= Time.deltaTime;
             if (attackTimer < 0) {
+                //Debug.Log("Ends attack");
                 attackTimer = 0f;
                 ifAttacking = false;
                 canMove = true;
+                anim.SetBool("Attack", false);
+                Act = action.idle;
+                Attack_Right_Hitbox.SetActive(false);
+                Attack_Left_Hitbox.SetActive(false);
             }
         }
 
-        if (collectTimer == 0 && Act == action.collect) {
+        /*if (collectTimer == 0 && Act == action.collect) {
             anim.SetBool("Stitch_Normal", false);
             anim.SetBool("Stitch_Sticky", false);
             anim.SetBool("Stitch_Bouncy", false);
             //anim.SetBool("Collecting", false);
             rb.bodyType = RigidbodyType2D.Dynamic;
             Act = action.idle;
-        }
-        if (attackTimer == 0 && Act == action.attack) {
+        }*/
+        /*if (ifAttacking == false && Act == action.attack) {
+            Debug.Log("Ends attack 2");
             anim.SetBool("Attack", false);
             Act = action.idle;
             Attack_Right_Hitbox.SetActive(false);
             Attack_Left_Hitbox.SetActive(false);
-        }
+        }*/
 
         if (playerIfInvincible) {
             playerInvincibleTimer -= Time.deltaTime;
@@ -279,81 +315,85 @@ public class Player_Movement : MonoBehaviour
             doorJustUnlocked = false;
         }
 
-        // Checks for horizontal movement and applies it
-        // as long as player isn't attacking (or collecting)
-        if (ifAttacking) {
-            float dirX = 0;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            anim.SetBool("Move", false);
-            anim.SetBool("Attack", true);
-        }
-        else if (ifCollecting) {
-            float dirX = 0;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            anim.SetBool("Move", false);
-            //anim.SetBool("Collecting", true);
-        }
-        else {
-            float dirX = Input.GetAxisRaw("Horizontal");
-            //Debug.Log(transform.right);
-            //Vector2 vel = new Vector2(dirX*moveSpeed, rb.velocity.y);
-            //vel = Quaternion.FromToRotation(-transform.up, Vector2.down) * vel;
-            //vel *= transform.right.normalized;
-            //vel *= transform.up.normalized;
-            rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
-            //rb.MoveRotation(Quaternion.LookRotation(transform.right, transform.up));
-            //Debug.DrawLine(transform.position, rb.velocity + new Vector2(transform.position.x, transform.position.y), Color.yellow, 0.1f);
-
-            //Debug.Log(rb.velocity);
-
-            // Checks for directions and sets appropriate animation bools
-            if (dirX > 0f) {
-                anim.SetBool("Move", true);
-                if (direction == Direction.Left) { // Direction is changing
-                    Flip();
-                }
-                direction = Direction.Right;
-                Act = action.move;
-            }
-            else if (dirX < 0f) {
-                anim.SetBool("Move", true);
-                if (direction == Direction.Right) { // Direction is changing
-                    Flip();
-                }
-                direction = Direction.Left;
-                Act = action.move;
-            }
-            else {
+        // If Player is allowed to move, that means they can do actions
+        if (canMove) {
+            // Checks for horizontal movement and applies it
+            // as long as player isn't attacking (or collecting)
+            if (ifAttacking) {
+                Act = action.attack;
+                float dirX = 0;
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
                 anim.SetBool("Move", false);
-                Act = action.idle;
+                //Debug.Log("Attack bool 1");
+                anim.SetBool("Attack", true);
             }
-            if (isGrounded() == false) {
+            else if (ifCollecting) {
+                float dirX = 0;
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
+                anim.SetBool("Move", false);
+                //anim.SetBool("Collecting", true);
+            }
+            // was just an Else
+            else {
+                float dirX = Input.GetAxisRaw("Horizontal");
+                rb.velocity = new Vector2(dirX * moveSpeed, rb.velocity.y);
+
+                // Checks for directions and sets appropriate animation bools
+                if (dirX > 0f) {
+                    anim.SetBool("Move", true);
+                    if (direction == Direction.Left) { // Direction is changing
+                        Flip();
+                    }
+                    direction = Direction.Right;
+                    Act = action.move;
+                }
+                else if (dirX < 0f) {
+                    anim.SetBool("Move", true);
+                    if (direction == Direction.Right) { // Direction is changing
+                        Flip();
+                    }
+                    direction = Direction.Left;
+                    Act = action.move;
+                }
+                else {
+                    anim.SetBool("Move", false);
+                    Act = action.idle;
+                }
+            }
+
+            if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
+                audioSource.Stop();
+                audioSource.clip = terrainWalk;
+                audioSource.Play();
+            }
+
+            if (Act == action.idle) {
+                audioSource.Stop();
+            }
+
+            if (isGrounded() == false) { // Stop playing walk sound while in air
+                audioSource.Stop();
+            }
+
+            //if(Act == action.idle){
+            if(prevAct == action.jump && (isGrounded() == false || jumpTime > 0)){
+                //Debug.Log("Runs jump override code");
                 Act = action.jump;
             }
-        }
-
-        if (prevAct != action.move && Act == action.move) { // Just began moving, play sound effect
-            audioSource.Stop();
-            audioSource.clip = terrainWalk;
-            audioSource.Play();
-        }
-
-        if (Act == action.idle) {
-            audioSource.Stop();
-        }
-
-        if (isGrounded() == false) { // Stop playing walk sound while in air
-            audioSource.Stop();
-        }
-
-        //if(Act == action.idle){
+            else if(prevAct != action.jump && isGrounded() == false && currCoyoteTime <= 0){
+                //Debug.Log("Runs coyote time code");
+                coyoteTimeActivator = true;
+                Act = action.jump;
+            }
 
             if (isGrounded() && jumpTime <= 0){ // Check if grounded to have appropriate animation, also has timer to avoid immediate grounding
                 anim.SetBool("Jump", false);
             }
 
-            if (Input.GetButtonDown("Jump") && isGrounded()) // Jump
+            if (Input.GetButtonDown("Jump") && (isGrounded() || currCoyoteTime > 0)) // Jump
             {
+                //Debug.Log("Runs basic jump code");
+                coyoteTimeActivator = false;
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 anim.SetBool("Jump", true);
                 Act = action.jump;
@@ -361,6 +401,7 @@ public class Player_Movement : MonoBehaviour
             }
             else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall/ceiling
             {
+                coyoteTimeActivator = false;
                 if (isStickCeiling)
                 {
                     rb.velocity = new Vector2(rb.velocity.x, -1.0f);
@@ -372,6 +413,11 @@ public class Player_Movement : MonoBehaviour
                 anim.SetBool("Jump", true);
                 Act = action.jump;
                 jumpTime = 0.25f;
+            }
+            else if (isGrounded() == false && coyoteTimeActivator == true){ // Coyote time
+                //Debug.Log("Gets in coyote time activator");
+                coyoteTimeActivator = false;
+                currCoyoteTime = coyoteTime;
             }
 
             if(isGrounded()){
@@ -410,6 +456,7 @@ public class Player_Movement : MonoBehaviour
                 else if(Input.GetButtonDown("Fire3") && !Input.GetKeyDown(KeyCode.LeftShift)){
                 //else if(Input.GetButtonDown("Fire3")){ // Attacking, can set to be only on the ground if wanted
                     anim.SetBool("Attack", true);
+                    //Debug.Log("Attack bool 2");
                     int attackNum = UnityEngine.Random.Range(1, 4);
                     switch(attackNum){
                         case 1:
@@ -434,35 +481,16 @@ public class Player_Movement : MonoBehaviour
                     // Check which direction to attack in
                     //if(direction == Direction.Right){
                     Attack_Right_Hitbox.SetActive(true);
-                    //}
-                    //else if(direction == Direction.Left){
-                    //    Attack_Left_Hitbox.SetActive(true);
-                    //}
-                    /*if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Right") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Right")){
-                        Attack_Right_Hitbox.SetActive(true);
-                    }
-                    else if(anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Idle_Left") || anim.GetCurrentAnimatorStateInfo(0).IsName("Player_Walk_Left")){
-                        Attack_Left_Hitbox.SetActive(true);
-                    }*/
-                //}
-
-                /*
-                // Checks for directions and sets appropriate animation bools
-                if(dirX > 0f){
-                    anim.SetBool("Move_Right", true);
-                    //Act = action.move;
                 }
-                else if(dirX < 0f){
-                    anim.SetBool("Move_Left", true);
-                    //Act = action.move;
-                }
-                else{
-                    anim.SetBool("Move_Left", false);
-                    anim.SetBool("Move_Right", false);
-                    //Act = action.idle;
-                }
-                */
             }
+        }
+        else {
+            //float dirX = Input.GetAxisRaw("Horizontal");
+            rb.velocity = Vector2.zero;
+            anim.SetBool("Move", false);
+            Act = action.idle;
+            audioSource.Stop();
+            //audioSource.clip = terrainWalk
         }
     }
 
@@ -549,7 +577,7 @@ public class Player_Movement : MonoBehaviour
             materialInvincibleTimer = materialTimeInvincible;
         }
 
-        if (yarnType == YarnType.STANDARD && standard_material_count > 0) {
+        if (yarnType == YarnType.STANDARD && standard_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -558,7 +586,7 @@ public class Player_Movement : MonoBehaviour
             standard_material_count = Mathf.Clamp(standard_material_count + amount, 0, 100);
             standardMaterialCount.text = "" + standard_material_count;
         }
-        else if (yarnType == YarnType.BOUNCY && bouncy_material_count > 0) {
+        else if (yarnType == YarnType.BOUNCY && bouncy_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -567,7 +595,7 @@ public class Player_Movement : MonoBehaviour
             bouncy_material_count = Mathf.Clamp(bouncy_material_count + amount, 0, 100);
             bouncyMaterialCount.text = "" + bouncy_material_count;
         }
-        else if (yarnType == YarnType.STICKY && sticky_material_count > 0) {
+        else if (yarnType == YarnType.STICKY && sticky_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
             materialCount.text = "" + material_count;
@@ -638,33 +666,55 @@ public class Player_Movement : MonoBehaviour
     }
 
     void SetPlatformToCraft (Vector3 mousePosition, YarnType yarnType, PlatformType platformType) {
+        BoxCollider2D collPlatStandard = null;
+        PolygonCollider2D collPlatTriangle = null;
+        CircleCollider2D collPlatDonut = null;
+
         if (yarnType == YarnType.STANDARD) {
             if (platformType == PlatformType.STANDARD) {
                 currentPlatformToPlace = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                collPlatStandard = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 currentPlatformToPlace = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatTriangle = currentPlatformToPlace.GetComponent<PolygonCollider2D>();
             }
             else if (platformType == PlatformType.DONUT) {
                 currentPlatformToPlace = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
             }
         }
         else if (yarnType == YarnType.BOUNCY) {
             if (platformType == PlatformType.STANDARD) {
                 currentPlatformToPlace = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatStandard = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 currentPlatformToPlace = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatTriangle = currentPlatformToPlace.GetComponent<PolygonCollider2D>();
             }
             else if (platformType == PlatformType.DONUT) {
                 currentPlatformToPlace = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
             }
         }
 
         if (currentPlatformToPlace != null) {
-            BoxCollider2D collPlat = currentPlatformToPlace.GetComponent<BoxCollider2D>();
+            Debug.Log(currentPlatformToPlace.name);
+            //BoxCollider2D collPlat = currentPlatformToPlace.GetComponent<BoxCollider2D>();
             //collPlat.enabled = false;
-            collPlat.isTrigger = true;
+            //collPlat.isTrigger = true;
+
+            if (collPlatStandard != null) {
+                collPlatStandard.isTrigger = true;
+            }
+            else if (collPlatTriangle != null) {
+                collPlatTriangle.isTrigger = true;
+            }
+            else if (collPlatDonut != null) {
+                collPlatDonut.isTrigger = true;
+            }
+
             //Debug.Log(collPlat.enabled);
             rbPlat = currentPlatformToPlace.GetComponent<Rigidbody2D>();
             //rbPlat.bodyType = RigidbodyType2D.Dynamic;

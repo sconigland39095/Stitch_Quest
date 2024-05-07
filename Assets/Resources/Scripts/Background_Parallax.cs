@@ -34,8 +34,9 @@ public class Background_Parallax : MonoBehaviour
 
         // could add check for if we want infinite in either direction
         // Infinite Scroll
-        if (Mathf.Abs(cameraTransform.position.x - transform.position.x) >= textureUnitSizeX) {
-            float offsetPosX = (cameraTransform.position.x - transform.position.x) % textureUnitSizeX;
+        // had to multiply by transform.localScale.x to stop BG snapping & implement smoothness
+        if (Mathf.Abs(cameraTransform.position.x - transform.position.x) >= (textureUnitSizeX * transform.localScale.x)) {
+            float offsetPosX = (cameraTransform.position.x - transform.position.x) % (textureUnitSizeX * transform.localScale.x);
             transform.position = new Vector3(cameraTransform.position.x + offsetPosX, transform.position.y);
         }
         if (Mathf.Abs(cameraTransform.position.y - transform.position.y) >= textureUnitSizeY) {
