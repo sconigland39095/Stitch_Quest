@@ -756,23 +756,35 @@ public class Player_Movement : MonoBehaviour
         if (yarnType == YarnType.STANDARD) {
             if (platformType == PlatformType.STANDARD) {
                 GameObject Platform = Instantiate(platformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 GameObject Platform = Instantiate(trianglePlatformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
             else if (platformType == PlatformType.DONUT) {
                 GameObject Platform = Instantiate(donutPlatformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
         }
         else if (yarnType == YarnType.BOUNCY) {
             if (platformType == PlatformType.STANDARD) {
                 GameObject Platform = Instantiate(bouncyPlatformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
             else if (platformType == PlatformType.TRIANGLE) {
                 GameObject Platform = Instantiate(bouncyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
             else if (platformType == PlatformType.DONUT) {
                 GameObject Platform = Instantiate(bouncyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                Animator platAnim = Platform.GetComponent<Animator>();
+                platAnim.SetBool("Being_placed", true);
             }
         }
         // No longer allowing the player to make sticky platforms
@@ -789,7 +801,7 @@ public class Player_Movement : MonoBehaviour
             }
         }
         */
-
+        
         Destroy(currentPlatformToPlace);
         currentPlatformToPlace = null;
     }
@@ -847,6 +859,10 @@ public class Player_Movement : MonoBehaviour
         isStick = false;
         isStickCeiling = false;
     }
-
+    public void PlaceOnPredef(GameObject outline)
+    {
+        decrementMaterial(YarnType.STICKY);
+        GameObject Platform = Instantiate(stickyPlatformPrefab, outline.transform.position, outline.transform.rotation);
+    }
     
 }

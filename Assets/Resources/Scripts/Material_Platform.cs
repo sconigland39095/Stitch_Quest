@@ -23,6 +23,7 @@ public class Material_Platform : MonoBehaviour
 
     [SerializeField] public AudioClip collide1;
     bool dropDownButtonPressed = false;
+    public Animator anim;
 
 
     // Start is called before the first frame update
@@ -32,6 +33,7 @@ public class Material_Platform : MonoBehaviour
         audioSource.Stop();
         coll = GetComponent<BoxCollider2D>();
         render = GetComponent<Renderer>();
+        anim = GetComponent<Animator>();
         //indicator.SetActive(false);
         isSolid = true;
         coll.enabled = true;
