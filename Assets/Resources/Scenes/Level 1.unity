@@ -187892,6 +187892,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Unplaced Sticky Platform
       objectReference: {fileID: 0}
+    - target: {fileID: 6265900857163155945, guid: 92ff3326156a72a46b48ca5293f9ceb2, type: 3}
+      propertyPath: m_Color.a
+      value: 0.5254902
+      objectReference: {fileID: 0}
     - target: {fileID: 7151735812110106987, guid: 92ff3326156a72a46b48ca5293f9ceb2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.035955906
@@ -191081,11 +191085,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.515332
+      value: 7.6608067
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.000017333528
+      value: -0.00001733353
       objectReference: {fileID: 0}
     - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: coyoteTime

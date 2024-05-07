@@ -22,6 +22,7 @@ public class Unplaced_sticky : MonoBehaviour
             if (Input.GetButtonDown("Fire1") && player.isGrounded() && player.checkMaterial(YarnType.STICKY) > 0)
             {
                 player.PlaceOnPredef(selfPlatform);
+                GameObject.DestroyImmediate(selfPlatform);
             }
         }
     }
