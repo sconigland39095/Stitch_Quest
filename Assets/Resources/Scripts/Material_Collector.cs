@@ -32,10 +32,8 @@ public class Material_Collector : MonoBehaviour
         if(playerInArea){
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Debug.Log("In area");
-            if(Input.GetButtonDown("Fire2") && canCollect && player.isGrounded()){
-                if (yarnController.GetYarnType() != YarnType.STICKY) {
-                    player.Collect(yarnController.GetYarnType());
-                }
+            if(Input.GetButtonDown("Fire2") && canCollect && player.isGrounded()) {
+                player.Collect(yarnController.GetYarnType());
                 canCollect = false;
                 //Debug.Log("Collected Material");
                 indicator.SetActive(false);
