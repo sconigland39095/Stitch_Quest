@@ -53,6 +53,12 @@ public class boss_behavior : MonoBehaviour
     [SerializeField] public Vector3 enemySpawnOffset5;
     [SerializeField] public Vector3 enemySpawnOffset6;
 
+    [SerializeField] public AudioClip laugh;
+
+    [SerializeField] public AudioClip death;
+
+    AudioSource audioSource;
+
     [SerializeField] public GameObject bossObject;
     // Start is called before the first frame update
     void Start()
@@ -63,6 +69,7 @@ public class boss_behavior : MonoBehaviour
         attackWait = 0;
         coll = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
         //currVulnPos = vulnerablePosition1;
     }
 
@@ -74,6 +81,7 @@ public class boss_behavior : MonoBehaviour
             player.interactIndicator.SetActive(true);
             if(Input.GetButtonDown("Fire2") && player.isGrounded()){
                 anim.SetBool("TiedUp", true);
+                audioSource.PlayOneShot(death, 1f);
                 //GameObject.DestroyImmediate(bossObject);
                 bossDead = true;
             }
@@ -145,6 +153,7 @@ public class boss_behavior : MonoBehaviour
         //Debug.Log("OnTrigger activates");
         if (other.CompareTag("Player") && fightStarted == false)
         {
+            audioSource.PlayOneShot(laugh, 1f);
             fightStarted = true;
             act = action.Resetting;
         }

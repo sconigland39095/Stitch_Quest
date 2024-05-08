@@ -97,6 +97,8 @@ public class Player_Movement : MonoBehaviour
 
     [SerializeField] public AudioClip knitSFX;
 
+    [SerializeField] public AudioClip errorSFX;
+
     [SerializeField] private int stitchLength;
     [SerializeField] private int attackLength;
 
@@ -180,6 +182,8 @@ public class Player_Movement : MonoBehaviour
 
     public bool isStick;
     public bool isStickCeiling;
+
+    public float currOneShotTime = 0;
     // Start is called before the first frame update
     private void Start()
     {
@@ -250,6 +254,10 @@ public class Player_Movement : MonoBehaviour
 
         if(currCoyoteTime > 0){
             currCoyoteTime -= Time.deltaTime;
+        }
+
+        if(currOneShotTime > 0){
+            currOneShotTime -= Time.deltaTime;
         }
 
         if (ifCollecting) {
@@ -367,7 +375,7 @@ public class Player_Movement : MonoBehaviour
                 audioSource.Play();
             }
 
-            if (Act == action.idle) {
+            if (Act == action.idle && currOneShotTime <= 0) {
                 audioSource.Stop();
             }
 
@@ -440,7 +448,13 @@ public class Player_Movement : MonoBehaviour
                         
                         if (Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) > 0) {
                             Place(platformCraft.GetCurrentCraftYarn(), platformCraft.GetCurrentCraftPlatform());
+                            //audioSource.PlayOneShot(errorSFX, 1.0f);
                         }  
+                        else if(Input.GetMouseButtonDown(0) && checkMaterial(platformCraft.GetCurrentCraftYarn()) == 0){
+                            Debug.Log("Error sfx");
+                            audioSource.PlayOneShot(errorSFX, 1.0f);
+                            currOneShotTime = errorSFX.length;
+                        }
                     }
                 }
                 // if the player was trying to previously place a platform
@@ -460,13 +474,19 @@ public class Player_Movement : MonoBehaviour
                     int attackNum = UnityEngine.Random.Range(1, 4);
                     switch(attackNum){
                         case 1:
-                            audioSource.PlayOneShot(attackSFX1, 1f);
+                            //Debug.Log("Attack bool 2");
+                            audioSource.PlayOneShot(attackSFX1, 1.0f);
+                            currOneShotTime = attackSFX1.length;
                             break;
                         case 2:
-                            audioSource.PlayOneShot(attackSFX2, 1f);
+                            //Debug.Log("Attack bool 2");
+                            audioSource.PlayOneShot(attackSFX2, 1.0f);
+                            currOneShotTime = attackSFX2.length;
                             break;
                         case 3:
-                            audioSource.PlayOneShot(attackSFX1, 1f);
+                            //Debug.Log("Attack bool 2");
+                            audioSource.PlayOneShot(attackSFX3, 1.0f);
+                            currOneShotTime = attackSFX3.length;
                             break;
                         default:
                             Debug.Log("Invalid attack randomization.");
@@ -489,7 +509,7 @@ public class Player_Movement : MonoBehaviour
             rb.velocity = Vector2.zero;
             anim.SetBool("Move", false);
             Act = action.idle;
-            audioSource.Stop();
+            //audioSource.Stop();
             //audioSource.clip = terrainWalk
         }
     }

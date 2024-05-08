@@ -417,7 +417,7 @@ Transform:
   m_GameObject: {fileID: 7157292867969910986}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.661567, y: -0.00001733353, z: -10}
+  m_LocalPosition: {x: 97.5254, y: -46.390858, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -811,6 +811,7 @@ MonoBehaviour:
   platformPlace: {fileID: 8300000, guid: fbf3bc6903af7c344a6dfa5cde7ea795, type: 3}
   collectSFX: {fileID: 8300000, guid: c004d3778fa9606499eaa70dd14ca4c6, type: 3}
   knitSFX: {fileID: 8300000, guid: 884d9745096dc1c43aef4e04d6dd6262, type: 3}
+  errorSFX: {fileID: 8300000, guid: 2c202db07f1020447a49f2abc0a96333, type: 3}
   stitchLength: 100
   attackLength: 100
   platformTransparency: 0.5
