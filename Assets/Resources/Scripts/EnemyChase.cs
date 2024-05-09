@@ -17,7 +17,7 @@ public class EnemyChase : MonoBehaviour
     private Renderer render;
     private SpriteRenderer sprite;
     public Animator anim;
-    //float killEnemyTime = 1f;
+    float killEnemyTime = 1f;
 
     public bool fleePointOnRight = true;
     public GameObject fleePoint;
@@ -46,13 +46,6 @@ public class EnemyChase : MonoBehaviour
         audioSource.Play();
         anim = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        /*
-        if (enemyType == EnemyType.STEAL_THREAD) {
-            rb.constraints = RigidbodyConstraints2D.FreezePositionY;
-            rightYarn.sprite = null;
-            leftYarn.sprite = null;
-        }
-        */
         
         sprite = GetComponent<SpriteRenderer>();
         //coll = GetComponent<CapsuleCollider2D>();
@@ -179,6 +172,6 @@ public class EnemyChase : MonoBehaviour
         audioSource.Stop();
         //Debug.Log(anim.GetBool("Right"));
         anim.SetBool("isDead", true);
-        //Destroy(this.gameObject, killEnemyTime);
+        Destroy(this.gameObject, killEnemyTime);
     }
 }

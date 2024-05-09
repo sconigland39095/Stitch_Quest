@@ -718,6 +718,20 @@ public class Player_Movement : MonoBehaviour
                 collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
             }
         }
+        else if (yarnType == YarnType.STICKY) {
+            if (platformType == PlatformType.STANDARD) {
+                currentPlatformToPlace = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatStandard = currentPlatformToPlace.GetComponent<BoxCollider2D>();
+            }
+            else if (platformType == PlatformType.TRIANGLE) {
+                currentPlatformToPlace = Instantiate(stickyTrianglePlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatTriangle = currentPlatformToPlace.GetComponent<PolygonCollider2D>();
+            }
+            else if (platformType == PlatformType.DONUT) {
+                currentPlatformToPlace = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
+                collPlatDonut = currentPlatformToPlace.GetComponent<CircleCollider2D>();
+            }
+        }
 
         if (currentPlatformToPlace != null) {
             Debug.Log(currentPlatformToPlace.name);
@@ -806,9 +820,7 @@ public class Player_Movement : MonoBehaviour
                 Animator platAnim = Platform.GetComponent<Animator>();
                 platAnim.SetBool("Being_placed", true);
             }
-        }
-        // No longer allowing the player to make sticky platforms
-        /*
+        }        
         else if (yarnType == YarnType.STICKY) {
             if (platformType == PlatformType.STANDARD) {
                 GameObject Platform = Instantiate(stickyPlatformPrefab, mousePosition, Quaternion.identity);
@@ -820,7 +832,6 @@ public class Player_Movement : MonoBehaviour
                 GameObject Platform = Instantiate(stickyDonutPlatformPrefab, mousePosition, Quaternion.identity);
             }
         }
-        */
         
         Destroy(currentPlatformToPlace);
         currentPlatformToPlace = null;

@@ -22,7 +22,7 @@ public class DialogueController : MonoBehaviour
         return curMsgIndex;
     }
     public bool isActive = false;
-    boss_behavior boss;
+    [SerializeField] boss_behavior boss;
 
     /*
     float time = 5f;
@@ -33,9 +33,6 @@ public class DialogueController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (boss != null) {
-            boss.GetComponent<boss_behavior>();
-        }
     }
 
     // Update is called once per frame
@@ -54,6 +51,13 @@ public class DialogueController : MonoBehaviour
             dialogueTrigger.player.playerDialogueBox.SetActive(false);
             dialogueTrigger.bossDialogueBox.SetActive(false);
         }
+
+        
+        // Boss Dialogue Boss should follow him
+        if (dialogueTrigger.bossDialogueBox != null) {
+            dialogueTrigger.bossDialogueBox.transform.position = new UnityEngine.Vector2(boss.transform.position.x + 0.5f, boss.transform.position.y + 0.5f);
+        }
+        
 
         /*
         if (timerStart) {
