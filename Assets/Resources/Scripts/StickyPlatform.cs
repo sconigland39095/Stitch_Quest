@@ -62,11 +62,12 @@ public class StickyPlatform : MonoBehaviour
             Vector2 closepoint = self.GetComponent<Collider2D>().ClosestPoint(player.transform.position);
             var down_heading = closepoint.x - player.transform.position.x;
             var isCeiling = false;
-            Debug.Log(down_heading);
-            if(down_heading < 0){
+            //Debug.Log(down_heading);
+            // 0.01 adds some leeway for the ceiling bit
+            if(down_heading < -0.01){
                 new_down = Vector2.left;
             }
-            else if(down_heading > 0){
+            else if(down_heading > 0.01){
                 new_down = Vector2.right;
             }
             else

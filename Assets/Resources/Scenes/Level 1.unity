@@ -187894,11 +187894,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7151735812110106987, guid: 92ff3326156a72a46b48ca5293f9ceb2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.035955906
+      value: 6.05
       objectReference: {fileID: 0}
     - target: {fileID: 7151735812110106987, guid: 92ff3326156a72a46b48ca5293f9ceb2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.7908087
+      value: 4.05
       objectReference: {fileID: 0}
     - target: {fileID: 7151735812110106987, guid: 92ff3326156a72a46b48ca5293f9ceb2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -188537,6 +188537,14 @@ PrefabInstance:
     - target: {fileID: 6049733295355434672, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
       propertyPath: m_Name
       value: Sticky Platform
+      objectReference: {fileID: 0}
+    - target: {fileID: 8266249002002253120, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
+      propertyPath: SlowdownFactor
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8266249002002253120, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
+      propertyPath: JumpHeightFactor
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -190311,11 +190319,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 822437088918435590, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.97
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 822437088918435590, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.37
+      value: 3.54
       objectReference: {fileID: 0}
     - target: {fileID: 822437088918435590, guid: 746e492b8162aa447a8d21cfa204c61a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -191081,7 +191089,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.9036493
+      value: 6.8909764
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y

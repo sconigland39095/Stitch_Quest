@@ -409,6 +409,7 @@ public class Player_Movement : MonoBehaviour
             }
             else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall/ceiling
             {
+                //Debug.Log("In jump bit");
                 coyoteTimeActivator = false;
                 if (isStickCeiling)
                 {
@@ -416,7 +417,8 @@ public class Player_Movement : MonoBehaviour
                 }
                 else
                 {
-                    rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                    //Debug.Log("Jump bit for wall");
+                    rb.velocity = new Vector2(1.0f, jumpForce);
                 }
                 anim.SetBool("Jump", true);
                 Act = action.jump;
@@ -871,13 +873,23 @@ public class Player_Movement : MonoBehaviour
         //transform.up = -newDown;
         isStick = true;
         isStickCeiling = ceiling;
+        rb.velocity = new Vector2(0f, 0f);
+        if(isStickCeiling){
+            anim.SetBool("Ceiling_stick", true);
+        }
+        else{
+            anim.SetBool("Wall_stick", true);
+        }
     }
 
     public void Unstick(){
         //transform.rotation = Quaternion.identity;
+        Debug.Log("Unsticks");
         gravityForce = defaultGravityForce;
         isStick = false;
         isStickCeiling = false;
+        anim.SetBool("Wall_stick", false);
+        anim.SetBool("Ceiling_stick", false);
     }
     public void PlaceOnPredef(GameObject outline)
     {
