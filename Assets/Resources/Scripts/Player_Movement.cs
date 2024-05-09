@@ -407,7 +407,7 @@ public class Player_Movement : MonoBehaviour
                 Act = action.jump;
                 jumpTime = 0.25f;
             }
-            else if (Input.GetButtonDown("Jump") && isStick) // Jump off of wall/ceiling
+            else if (Input.GetButton("Jump") && isStick) // Jump off of wall/ceiling
             {
                 //Debug.Log("In jump bit");
                 coyoteTimeActivator = false;
