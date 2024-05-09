@@ -44,7 +44,7 @@ public class Player_Movement : MonoBehaviour
     int bouncy_material_count;
     int sticky_material_count;
 
-    Platform_Craft platformCraft;
+    public Platform_Craft platformCraft;
     public bool doorJustUnlocked = false;
 
     // private -> public so npc can access
