@@ -46,12 +46,12 @@ public class boss_behavior : MonoBehaviour
 
     [SerializeField] public float speed;
 
-    [SerializeField] public Vector3 enemySpawnOffset1;
-    [SerializeField] public Vector3 enemySpawnOffset2;
-    [SerializeField] public Vector3 enemySpawnOffset3;
-    [SerializeField] public Vector3 enemySpawnOffset4;
-    [SerializeField] public Vector3 enemySpawnOffset5;
-    [SerializeField] public Vector3 enemySpawnOffset6;
+    [SerializeField] public Vector3 enemySpawnPosition1;
+    [SerializeField] public Vector3 enemySpawnPosition2;
+    [SerializeField] public Vector3 enemySpawnPosition3;
+    [SerializeField] public Vector3 enemySpawnPosition4;
+    [SerializeField] public Vector3 enemySpawnPosition5;
+    [SerializeField] public Vector3 enemySpawnPosition6;
 
     [SerializeField] public AudioClip laugh;
 
@@ -103,22 +103,22 @@ public class boss_behavior : MonoBehaviour
             switch (health)
             {
                 case 3:
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition1, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition2, transform.rotation);
                     break;
                 case 2:
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset3, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset4, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition1, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition2, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition3, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition4, transform.rotation);
                     break;
                 case 1:
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset1, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset2, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset3, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset4, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset5, transform.rotation);
-                    Instantiate(enemyPrefab, transform.position + enemySpawnOffset6, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition1, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition2, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition3, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition4, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition5, transform.rotation);
+                    Instantiate(enemyPrefab, enemySpawnPosition6, transform.rotation);
                     break;
             }
             attackWait = timeBetweenAttacks;

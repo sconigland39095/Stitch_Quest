@@ -24,6 +24,8 @@ public class Triangle_Platform : MonoBehaviour
     [SerializeField] private GameObject selfPlatform;
     bool dropDownButtonPressed = false;
 
+    public Animator anim;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,6 +33,7 @@ public class Triangle_Platform : MonoBehaviour
         audioSource.Stop();
         coll = GetComponent<PolygonCollider2D>();
         render = GetComponent<Renderer>();
+        anim = GetComponent<Animator>();
         //indicator.SetActive(false);
         isSolid = true;
         coll.enabled = true;

@@ -237,6 +237,7 @@ MonoBehaviour:
   playerInArea: 0
   selfPlatform: {fileID: 6049733295355434672}
   collide1: {fileID: 8300000, guid: 4727931df7b27774a83b4dffb381c56c, type: 3}
+  anim: {fileID: 28257539170770214}
 --- !u!70 &9090745158488329905
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
