@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d6b548b83cca4f47b3b79afeae63733, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  BounceFactor: 0
+  BounceFactor: 2
 --- !u!82 &328027555493347077
 AudioSource:
   m_ObjectHideFlags: 0
