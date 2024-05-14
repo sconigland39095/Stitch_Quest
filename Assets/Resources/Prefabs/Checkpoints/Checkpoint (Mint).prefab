@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   activeCheckpoint: {fileID: 21300000, guid: 1d4ffb31fa0b84cacbbea5c2d82c3ba8, type: 3}
-  checkpointActive: {fileID: 8300000, guid: cdde07304d0f11642a2fa896f0e60f45, type: 3}
+  checkpointActive: {fileID: 8300000, guid: 8d46466f444a68d4cb682b7feeb0a56c, type: 3}
 --- !u!61 &7040010980311389285
 BoxCollider2D:
   m_ObjectHideFlags: 0

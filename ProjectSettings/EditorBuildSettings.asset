@@ -17,4 +17,13 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Resources/Scenes/Sydnee's.unity
     guid: 7b386ceef219ad048ae2cb2a7fc473f3
+  - enabled: 1
+    path: Assets/Resources/Scenes/Pillow Pass.unity
+    guid: c1cde568a2f761f4b8d4b2de24cbf492
+  - enabled: 1
+    path: Assets/Resources/Scenes/Boss.unity
+    guid: 176cf357d87c2b343914a44af8165e13
+  - enabled: 1
+    path: Assets/Resources/Scenes/Tutorial.unity
+    guid: 1fd8ae1f62ab5554596095ed6256fbbe
   m_configObjects: {}
