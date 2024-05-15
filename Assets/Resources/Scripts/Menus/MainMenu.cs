@@ -22,7 +22,7 @@ public class MainMenu : MonoBehaviour
     }
 
     public void StartGame() {
-        SceneManager.LoadScene("Sydnee's");
+        SceneManager.LoadScene("Tutorial");
     }
 
     public void QuitQame() {

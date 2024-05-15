@@ -287067,13 +287067,17 @@ PrefabInstance:
       propertyPath: m_Size.x
       value: 200
       objectReference: {fileID: 0}
+    - target: {fileID: 5195570806052272692, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
+      propertyPath: m_Size.y
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 5644922948962998754, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_Size.x
       value: 192.07916
       objectReference: {fileID: 0}
     - target: {fileID: 5644922948962998754, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_Size.y
-      value: 13.587631
+      value: 16.686693
       objectReference: {fileID: 0}
     - target: {fileID: 5644922948962998754, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_Sprite
@@ -287085,11 +287089,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6425966864805684095, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.0614
+      value: 9.6
       objectReference: {fileID: 0}
     - target: {fileID: 6425966864805684095, guid: 8c01b6cbe508ea346a97717ac74a0431, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.6834
+      value: -4.45
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -288182,7 +288186,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
+<<<<<<< Updated upstream
       value: 11.569153
+=======
+      value: 17.127308
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y

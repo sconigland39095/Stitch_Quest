@@ -33,14 +33,11 @@ public class Material_Collector : MonoBehaviour
             var player = GameObject.Find("Player").GetComponent<Player_Movement>();
             //Debug.Log("In area");
             if(Input.GetButtonDown("Fire2") && canCollect && player.isGrounded()) {
-                // if the player isn't trying to place a platform
-                if (!player.platformCraft.tryingToPlacePlat) {
-                    player.Collect(yarnController.GetYarnType());
-                    canCollect = false;
-                    //Debug.Log("Collected Material");
-                    indicator.SetActive(false);
-                    render.sprite = usedSprite;
-                }
+                player.Collect(yarnController.GetYarnType());
+                canCollect = false;
+                //Debug.Log("Collected Material");
+                indicator.SetActive(false);
+                render.sprite = usedSprite;
             }
         }
     }

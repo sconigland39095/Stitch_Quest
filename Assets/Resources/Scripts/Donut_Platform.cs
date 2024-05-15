@@ -58,12 +58,15 @@ public class Donut_Platform : MonoBehaviour
             }*/
             if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
                 Debug.Log("Main unravel somehow runs");
-                player.Unravel(yarnController.GetYarnType());
-                coll.enabled = false;
-                render.enabled = false;
-                isSolid = false;
-                player.interactIndicator.SetActive(false);
-                GameObject.DestroyImmediate(selfPlatform);
+                // if the player isn't trying to place a platform
+                if (!player.platformCraft.tryingToPlacePlat) {
+                    player.Unravel(yarnController.GetYarnType());
+                    coll.enabled = false;
+                    render.enabled = false;
+                    isSolid = false;
+                    player.interactIndicator.SetActive(false);
+                    GameObject.DestroyImmediate(selfPlatform);
+                }
             }
 
             // Drop Through Platforms Check

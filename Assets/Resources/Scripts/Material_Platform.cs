@@ -55,12 +55,15 @@ public class Material_Platform : MonoBehaviour
                 indicator.SetActive(false);
             }*/
             if(Input.GetButtonDown("Fire2") && isSolid == true && player.isGrounded()){
-                player.Unravel(yarnController.GetYarnType());
-                coll.enabled = false;
-                render.enabled = false;
-                isSolid = false;
-                player.interactIndicator.SetActive(false);
-                GameObject.DestroyImmediate(selfPlatform);
+                // if the player isn't trying to place a platform
+                if (!player.platformCraft.tryingToPlacePlat) {
+                    player.Unravel(yarnController.GetYarnType());
+                    coll.enabled = false;
+                    render.enabled = false;
+                    isSolid = false;
+                    player.interactIndicator.SetActive(false);
+                    GameObject.DestroyImmediate(selfPlatform);
+                }
             }
 
             // Drop Through Platforms Check

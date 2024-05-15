@@ -279634,6 +279634,18 @@ PrefabInstance:
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 2101144531}
+    - target: {fileID: 1915478953084190423, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_Size.y
+      value: 19.459747
+      objectReference: {fileID: 0}
+    - target: {fileID: 1981684172323030818, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.3948
+      objectReference: {fileID: 0}
+    - target: {fileID: 2195077974101089245, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
+      propertyPath: m_Size.y
+      value: 200
+      objectReference: {fileID: 0}
     - target: {fileID: 5972226380834065795, guid: 8d7de798aaf246f43b5bbace06632cc7, type: 3}
       propertyPath: m_Name
       value: Background_Pillow Pass
@@ -279931,11 +279943,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.x
+<<<<<<< Updated upstream
       value: 11.595486
       objectReference: {fileID: 0}
     - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: m_LocalPosition.y
       value: -0.0013866824
+=======
+      value: 9.142157
+      objectReference: {fileID: 0}
+    - target: {fileID: 2704118148653746999, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0013866823
+>>>>>>> Stashed changes
       objectReference: {fileID: 0}
     - target: {fileID: 3704850945823702440, guid: ba0593ff7d9b0f947b83f819182bf60d, type: 3}
       propertyPath: SpawnPoint

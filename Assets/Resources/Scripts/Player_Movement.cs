@@ -668,23 +668,26 @@ public class Player_Movement : MonoBehaviour
     }
     
     public void Collect(YarnType yarnType){
-        incrementMaterial(yarnType);
-        rb.bodyType = RigidbodyType2D.Static;
-        ifCollecting = true;
-        collectTimer = collectTime;
-        //stitchSoundEffect.Play();
-        audioSource.PlayOneShot(collectSFX, 1f);
-        if(yarnType == YarnType.STANDARD){
-            anim.SetBool("Stitch_Normal", true);
+        // if the player isn't trying to place a platform
+        if (!platformCraft.tryingToPlacePlat) {
+            incrementMaterial(yarnType);
+            rb.bodyType = RigidbodyType2D.Static;
+            ifCollecting = true;
+            collectTimer = collectTime;
+            //stitchSoundEffect.Play();
+            audioSource.PlayOneShot(collectSFX, 1f);
+            if(yarnType == YarnType.STANDARD){
+                anim.SetBool("Stitch_Normal", true);
+            }
+            else if(yarnType == YarnType.STICKY){
+                anim.SetBool("Stitch_Sticky", true);
+            }
+            else if(yarnType == YarnType.BOUNCY){
+                anim.SetBool("Stitch_Bouncy", true);
+            }
+            //isCollecting = true;
+            Act = action.collect;
         }
-        else if(yarnType == YarnType.STICKY){
-            anim.SetBool("Stitch_Sticky", true);
-        }
-        else if(yarnType == YarnType.BOUNCY){
-            anim.SetBool("Stitch_Bouncy", true);
-        }
-        //isCollecting = true;
-        Act = action.collect;
     }
 
     void SetPlatformToCraft (Vector3 mousePosition, YarnType yarnType, PlatformType platformType) {
