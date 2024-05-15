@@ -171,7 +171,7 @@ public class Enemy_Controller : MonoBehaviour
                 if (enemyType == EnemyType.STEAL_THREAD && hasYarn) {
                     Player_Movement player = other.transform.parent.GetComponent<Player_Movement>();
                     Debug.Log(player.name);
-                    player.ChangeMaterialCount(+1, yarnType);
+                    player.ChangeMaterialCount(+1, yarnType, enemyType);
                     rightYarn.sprite = null;
                     leftYarn.sprite = null;
                 }
@@ -202,7 +202,7 @@ public class Enemy_Controller : MonoBehaviour
             else if (enemyType == EnemyType.STEAL_THREAD) {
                 if (player.checkMaterial(yarnType) >= 1) {
                     hasYarn = true;
-                    player.ChangeMaterialCount(-1, yarnType);
+                    player.ChangeMaterialCount(-1, yarnType, enemyType);
                 }
             }
         }

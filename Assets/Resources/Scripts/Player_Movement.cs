@@ -34,10 +34,10 @@ public class Player_Movement : MonoBehaviour
     public Inventory playerInventory;
 
     //public bool isCollecting;
-    [SerializeField] private Text materialCount;
-    [SerializeField] private Text standardMaterialCount;
-    [SerializeField] private Text bouncyMaterialCount;
-    [SerializeField] private Text stickyMaterialCount;
+    [SerializeField] private TextMeshProUGUI materialCount;
+    [SerializeField] private TextMeshProUGUI standardMaterialCount;
+    [SerializeField] private TextMeshProUGUI bouncyMaterialCount;
+    [SerializeField] private TextMeshProUGUI stickyMaterialCount;
 
     [SerializeField] int material_count; // Amount of material, can adjust starting amount in editor
     int standard_material_count;
@@ -208,10 +208,16 @@ public class Player_Movement : MonoBehaviour
 
         }
         
+        /*
         materialCount.text = "" + material_count;
         standardMaterialCount.text = "" + standard_material_count;
         bouncyMaterialCount.text = "" + bouncy_material_count;
         stickyMaterialCount.text = "" + sticky_material_count;
+        */
+        materialCount.text = returnNumberText(material_count);
+        standardMaterialCount.text = returnNumberText(standard_material_count);
+        bouncyMaterialCount.text = returnNumberText(bouncy_material_count);
+        stickyMaterialCount.text = returnNumberText(sticky_material_count);
 
         curHealth = maxHealth;
         fullHeart = Resources.Load<Sprite>("Sprites/UI/HealthUIFull");
@@ -586,83 +592,99 @@ public class Player_Movement : MonoBehaviour
         }
     }
 
-    public void ChangeMaterialCount(int amount, YarnType yarnType) 
+    public void ChangeMaterialCount(int amount, YarnType yarnType, EnemyType enemyType) 
     {
         // no material lost if invincible
         // if take damage
-        if (amount < 0) {
+        if (amount < 0 && enemyType != EnemyType.NONE) {
             if (materialIfInvincible) {
+                //Debug.Log(amount + " " + yarnType + " " + bouncy_material_count);
                 return;
             }
 
             materialIfInvincible = true;
             materialInvincibleTimer = materialTimeInvincible;
         }
+        //Debug.Log(yarnType);
+        
 
         if (yarnType == YarnType.STANDARD && standard_material_count >= 0) {
+            //Debug.Log(amount + " " + yarnType);
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
-            materialCount.text = "" + material_count;
-            //Debug.Log("Subtrated Material: " + material_count);
+            //materialCount.text = "" + material_count;
+            materialCount.text = returnNumberText(material_count);
             
             standard_material_count = Mathf.Clamp(standard_material_count + amount, 0, 100);
-            standardMaterialCount.text = "" + standard_material_count;
+            //standardMaterialCount.text = "" + standard_material_count;
+            standardMaterialCount.text = returnNumberText(standard_material_count);
         }
         else if (yarnType == YarnType.BOUNCY && bouncy_material_count >= 0) {
+            //Debug.Log(amount + " " + yarnType);
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
-            materialCount.text = "" + material_count;
-            //Debug.Log("Subtrated Material: " + material_count);
+            //materialCount.text = "" + material_count;
+            materialCount.text = returnNumberText(material_count);
             
             bouncy_material_count = Mathf.Clamp(bouncy_material_count + amount, 0, 100);
-            bouncyMaterialCount.text = "" + bouncy_material_count;
+            //bouncyMaterialCount.text = "" + bouncy_material_count;
+            bouncyMaterialCount.text = returnNumberText(bouncy_material_count);
         }
         else if (yarnType == YarnType.STICKY && sticky_material_count >= 0) {
             // ensures material_count does not go above or below min/max
             material_count = Mathf.Clamp(material_count + amount, 0, 100);
-            materialCount.text = "" + material_count;
-            //Debug.Log("Subtrated Material: " + material_count);
+            //materialCount.text = "" + material_count;
+            materialCount.text = returnNumberText(material_count);
             
             sticky_material_count = Mathf.Clamp(sticky_material_count + amount, 0, 100);
-            stickyMaterialCount.text = "" + sticky_material_count;
+            //stickyMaterialCount.text = "" + sticky_material_count;
+            stickyMaterialCount.text = returnNumberText(sticky_material_count);
         }
     }
 
     public void incrementMaterial(YarnType yarnType){
         material_count++;
-        materialCount.text = "" + material_count;
+        //materialCount.text = "" + material_count;
+        materialCount.text = returnNumberText(material_count);
 
         
         if (yarnType == YarnType.STANDARD) {
             standard_material_count++;
-            standardMaterialCount.text = "" + standard_material_count;
+            //standardMaterialCount.text = "" + standard_material_count;
+            standardMaterialCount.text = returnNumberText(standard_material_count);
         }
         else if (yarnType == YarnType.BOUNCY) {
             bouncy_material_count++;
-            bouncyMaterialCount.text = "" + bouncy_material_count;
+            //bouncyMaterialCount.text = "" + bouncy_material_count;
+            bouncyMaterialCount.text = returnNumberText(bouncy_material_count);
         }
         else if (yarnType == YarnType.STICKY) {
             sticky_material_count++;
-            stickyMaterialCount.text = "" + sticky_material_count;
+            //stickyMaterialCount.text = "" + sticky_material_count;
+            stickyMaterialCount.text = returnNumberText(sticky_material_count);
         }
     }
 
     public void decrementMaterial(YarnType yarnType){
         if(material_count > 0){
             material_count--;
-            materialCount.text = "" + material_count;
+            //materialCount.text = "" + material_count;
+            materialCount.text = returnNumberText(material_count);
             
             if (yarnType == YarnType.STANDARD) {
                 standard_material_count--;
-                standardMaterialCount.text = "" + standard_material_count;
+                //standardMaterialCount.text = "" + standard_material_count;
+                standardMaterialCount.text = returnNumberText(standard_material_count);
             }
             else if (yarnType == YarnType.BOUNCY) {
                 bouncy_material_count--;
-                bouncyMaterialCount.text = "" + bouncy_material_count;
+                //bouncyMaterialCount.text = "" + bouncy_material_count;
+                bouncyMaterialCount.text = returnNumberText(bouncy_material_count);
             }
             else if (yarnType == YarnType.STICKY) {
                 sticky_material_count--;
-                stickyMaterialCount.text = "" + sticky_material_count;
+                //stickyMaterialCount.text = "" + sticky_material_count;
+                stickyMaterialCount.text = returnNumberText(sticky_material_count);
             }
         }
     }
@@ -911,4 +933,73 @@ public class Player_Movement : MonoBehaviour
         GameObject Platform = Instantiate(stickyPlatformPrefab, outline.transform.position, outline.transform.rotation);
     }
     
+    string returnNumberText(int num) {
+        string numText = null;
+
+        if (num == 0) {
+            numText = "<sprite name=\"0\">";
+        }
+        else if (num == 1) {
+            numText = "<sprite name=\"1\">";
+        }
+        else if (num == 2) {
+            numText = "<sprite name=\"2\">";
+        }
+        else if (num == 3) {
+            numText = "<sprite name=\"3\">";
+        }
+        else if (num == 4) {
+            numText = "<sprite name=\"4\">";
+        }
+        else if (num == 5) {
+            numText = "<sprite name=\"5\">";
+        }
+        else if (num == 6) {
+            numText = "<sprite name=\"6\">";
+        }
+        else if (num == 7) {
+            numText = "<sprite name=\"7\">";
+        }
+        else if (num == 8) {
+            numText = "<sprite name=\"8\">";
+        }
+        else if (num == 9) {
+            numText = "<sprite name=\"9\">";
+        }
+        else if (num == 10) {
+            numText = "<sprite name=\"1\"><sprite name=\"0\">";
+        }
+        else if (num == 11) {
+            numText = "<sprite name=\"1\"><sprite name=\"1\">";
+        }
+        else if (num == 12) {
+            numText = "<sprite name=\"1\"><sprite name=\"2\">";
+        }
+        else if (num == 13) {
+            numText = "<sprite name=\"1\"><sprite name=\"3\">";
+        }
+        else if (num == 14) {
+            numText = "<sprite name=\"1\"><sprite name=\"4\">";
+        }
+        else if (num == 15) {
+            numText = "<sprite name=\"1\"><sprite name=\"5\">";
+        }
+        else if (num == 16) {
+            numText = "<sprite name=\"1\"><sprite name=\"6\">";
+        }
+        else if (num == 17) {
+            numText = "<sprite name=\"1\"><sprite name=\"7\">";
+        }
+        else if (num == 18) {
+            numText = "<sprite name=\"1\"><sprite name=\"8\">";
+        }
+        else if (num == 19) {
+            numText = "<sprite name=\"1\"><sprite name=\"9\">";
+        }
+        else if (num == 20) {
+            numText = "<sprite name=\"2\"><sprite name=\"0\">";
+        }
+
+        return numText;
+    }
 }

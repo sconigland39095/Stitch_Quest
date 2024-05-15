@@ -7,7 +7,8 @@ public enum ItemType {
         NONE, 
         YARN,
         BARN_PARTS,
-        HAIR
+        HAIR,
+        PILLOW
 }
 
 public class KeyItem : MonoBehaviour

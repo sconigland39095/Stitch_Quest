@@ -73,7 +73,8 @@ public class DialogueTrigger : MonoBehaviour
                 foreach (QuestItem questItem in messages[dialogueController.getCurrentMessageIndex()].neededItems) {
                     // removing yarn
                     if (questItem.yarnType != YarnType.NONE) {
-                        player.ChangeMaterialCount(-1 * questItem.itemAmount, questItem.yarnType);
+                        player.ChangeMaterialCount(-1 * questItem.itemAmount, questItem.yarnType, EnemyType.NONE);
+                        //Debug.Log(questItem.itemAmount + " " + questItem.yarnType);
                     }
                     // removing key item
                     else {
