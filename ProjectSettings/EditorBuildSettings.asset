@@ -8,12 +8,18 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Resources/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
-  - enabled: 1
-    path: Assets/Resources/Scenes/Main Menu.unity
-    guid: 5be2a29991da0484cb74251cfa843346
   - enabled: 0
     path: Assets/Resources/Scenes/Level 1.unity
     guid: 7ff4f77d230e9224690af4d936f388f1
+  - enabled: 1
+    path: Assets/Resources/Scenes/Main Menu.unity
+    guid: 5be2a29991da0484cb74251cfa843346
+  - enabled: 1
+    path: Assets/Resources/Scenes/Tutorial.unity
+    guid: 1fd8ae1f62ab5554596095ed6256fbbe
+  - enabled: 1
+    path: Assets/Resources/Scenes/Intro CS.unity
+    guid: 569694b28388893438cc60b0d7b9cce5
   - enabled: 1
     path: Assets/Resources/Scenes/Sydnee's.unity
     guid: 7b386ceef219ad048ae2cb2a7fc473f3
@@ -23,7 +29,4 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Resources/Scenes/Boss.unity
     guid: 176cf357d87c2b343914a44af8165e13
-  - enabled: 1
-    path: Assets/Resources/Scenes/Tutorial.unity
-    guid: 1fd8ae1f62ab5554596095ed6256fbbe
   m_configObjects: {}

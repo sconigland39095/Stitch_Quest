@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DialogueController : MonoBehaviour
 {
@@ -152,6 +153,10 @@ public class DialogueController : MonoBehaviour
                 isActive = false;
                 dialogueTrigger.virtualCamera.Follow = dialogueTrigger.player.transform;
                 //dialogueTrigger.triggerTimes -= 1;
+
+                if (boss != null) {
+                    SceneManager.LoadScene("Main Menu");
+                }
             }
         }
     }
