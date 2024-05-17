@@ -697,6 +697,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2419266398623967893, guid: ef630bb0d4fced74e93d508d947cdc86, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419266398623967893, guid: ef630bb0d4fced74e93d508d947cdc86, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1816409493}
+    - target: {fileID: 2419266398623967893, guid: ef630bb0d4fced74e93d508d947cdc86, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 2419266398623967893, guid: ef630bb0d4fced74e93d508d947cdc86, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3097122772230259824, guid: ef630bb0d4fced74e93d508d947cdc86, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
