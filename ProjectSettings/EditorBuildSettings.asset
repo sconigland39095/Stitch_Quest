@@ -29,4 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Resources/Scenes/Boss.unity
     guid: 176cf357d87c2b343914a44af8165e13
+  - enabled: 1
+    path: Assets/Resources/Scenes/Ending CS.unity
+    guid: b783f913e3d7602459008842cf7536f9
   m_configObjects: {}
