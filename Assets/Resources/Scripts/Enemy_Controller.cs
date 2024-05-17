@@ -4,7 +4,7 @@ using System.Linq.Expressions;
 using Pathfinding;
 using Unity.VisualScripting;
 using UnityEditor;
-using UnityEditor.U2D;
+//using UnityEditor.U2D;
 using UnityEngine;
 
 // How Enemy Interacts w/ Wimpa
