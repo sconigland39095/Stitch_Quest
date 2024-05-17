@@ -15,11 +15,11 @@ EditorBuildSettings:
     path: Assets/Resources/Scenes/Main Menu.unity
     guid: 5be2a29991da0484cb74251cfa843346
   - enabled: 1
-    path: Assets/Resources/Scenes/Tutorial.unity
-    guid: 1fd8ae1f62ab5554596095ed6256fbbe
-  - enabled: 1
     path: Assets/Resources/Scenes/Intro CS.unity
     guid: 569694b28388893438cc60b0d7b9cce5
+  - enabled: 1
+    path: Assets/Resources/Scenes/Tutorial.unity
+    guid: 1fd8ae1f62ab5554596095ed6256fbbe
   - enabled: 1
     path: Assets/Resources/Scenes/Sydnee's.unity
     guid: 7b386ceef219ad048ae2cb2a7fc473f3
