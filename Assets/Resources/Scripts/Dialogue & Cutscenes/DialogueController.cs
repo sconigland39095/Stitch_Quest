@@ -155,7 +155,7 @@ public class DialogueController : MonoBehaviour
                 //dialogueTrigger.triggerTimes -= 1;
 
                 if (boss != null) {
-                    SceneManager.LoadScene("Main Menu");
+                    SceneManager.LoadScene("Ending CS");
                 }
             }
         }
